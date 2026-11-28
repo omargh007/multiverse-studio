@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 175 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 179 tests.
 
-What is left is mostly **evidence and release work**: case studies, the usability study, the PyPI and Zenodo release, and the report and slides.
+What is left is mostly **evidence and release work**: the second case study, the usability study, the PyPI and Zenodo release, and the report and slides. 16 bugs found in review are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -28,10 +28,10 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-7, PRODUCT.md, DESIGN.md, README with screenshots
+- [x] Docs: architecture, decisions D-1 to D-10, PRODUCT.md, DESIGN.md, README with screenshots
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
-## Changed since the last update
+## Done since 24 November
 - [x] Interface rebuilt with Streamlit (plan beside evidence), approved by the instructor on 25 November 2026 (D-8). Tests: 113, coverage about 98%.
 - [x] PDF report (`io/export_pdf.py`) behind the **Save .pdf** button, checked by running the app in light and dark mode.
 - [x] Usability study kit (`docs/usability/`): protocol, consent, task and help sheets, SUS, two checked datasets with an answer key, and a scoring script. The Excel steps were run in Excel and give the key's numbers.
@@ -42,6 +42,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 - [x] Bug fixed: the cherry-pick check ignored direction (bug 14 below, decision D-10).
 - [x] Bug fixed: the Display (text size) button could not be clicked (bug 15 below), checked with a real mouse click at three window widths.
 - [x] Bug fixed: analyses were called fair before any fairness question was answered (bug 16 below).
+- [x] Case study 1, hurricane names (`examples/hurricanes/`): adapted re-analysis of Jung et al. (2014) after Simonsohn et al. (2020). None of 96 analyses is significant. No negative binomial or interaction terms, so the original interaction claim is not tested. Data from the R package `multiverse` (GPL-3).
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -56,7 +57,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: the case studies.
+Next: case study 2.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -89,10 +90,9 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 
 | # | Task | Notes |
 |---|---|---|
-| 1 | **Case study 1: hurricane names** (Jung et al. 2014; Simonsohn et al. 2020) | Find the public data and check that its license allows redistribution. Reproduce the published curve with the app and save the script, JSON and screenshots in `examples/`. |
-| 2 | **Case study 2: fertility and religiosity** (Durante et al. 2013; Steegen et al. 2016) | Same as task 1. If redistribution isn't allowed, download the data at runtime instead. |
+| 2 | **Case study 2: fertility and religiosity** (Durante et al. 2013; Steegen et al. 2016) | Data found in the same package (`durante`, 502 rows, GPL-3); adapted re-analysis agreed. Not started. |
 | 3 | **Case study 3 (optional): collider trap simulation** | The simulator shows a false effect without guardrails (−1.66, 65% significant) and none with them (+0.19). This is a strong demo. See D-6. |
-| 4 | **Usability study** (kit ready, sessions not started) | 5–10 people from outside CS. Follow `docs/usability/README.md`: same 4-analysis task in the app and in Excel or PSPP, SUS for each, in person on one laptop. Book participants early. Results go in `docs/usability/results.csv`. Decided 28 November: real participants (3 to 5 at least; the kit and plan ask for 5), invite them now, sessions after bugs 14 to 16. |
+| 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so sessions can start once the ethics answer is in and PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
 | 6 | **Windows `.exe`** (optional) | Harder with Streamlit: PyInstaller needs Streamlit's static files and a small launcher script. Test it on a laptop that doesn't have Python. |
 | 7 | **Report / paper** in SoftwareX structure | Put it in `paper/`. It needs: the code metadata table C1–C10, motivation, a description with the architecture figure, the comparison table (≥ 5 tools, see the novelty search), the case studies, impact (usability results) and limitations. |

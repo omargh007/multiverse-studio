@@ -51,6 +51,10 @@ multiverse-studio = "multiverse_studio.__main__:main"
 Homepage = "https://github.com/omargh007/multiverse-studio"
 Issues = "https://github.com/omargh007/multiverse-studio/issues"
 
+[tool.hatch.build.targets.sdist]
+# example data are GPL-3; the published package stays MIT
+exclude = ["/examples/data"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/multiverse_studio"]
 
@@ -64,6 +68,8 @@ omit = ["*/gui/app.py", "*/gui/launch.py", "*/__main__.py"]
 
 [tool.ruff]
 line-length = 100
+# saved case-study outputs are kept exactly as the app exports them
+extend-exclude = ["examples/*/results"]
 target-version = "py310"
 
 [tool.ruff.lint]

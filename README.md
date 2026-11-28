@@ -71,6 +71,12 @@ results = api.run_multiverse(df, "grade", "sleep_hours", family, decisions, spec
 print(api.summarize(results).explanation)
 ```
 
+## Case studies
+
+- [Are hurricanes with female names deadlier?](examples/hurricanes/README.md) An adapted re-analysis: none of 96 analyses is significant.
+
+The example data are licensed GPL-3; see [examples/data](examples/data/README.md).
+
 ## Development
 
 ```bash
