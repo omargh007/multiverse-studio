@@ -36,7 +36,7 @@ from multiverse_studio.gui.state import (
     Workbench,
 )
 from multiverse_studio.gui.theme import BLOCKS, TEXT_SIZES, css, tokens
-from multiverse_studio.io.wording import ROLE_WORDS, UNIT_WORDS, VERDICT_WORDS
+from multiverse_studio.io.wording import ROLE_WORDS, VERDICT_WORDS, unit_words
 from multiverse_studio.plots.palette import palette
 
 # ------------------------------------------------------------------- icons (inline SVG)
@@ -263,9 +263,16 @@ def summary(wb: Workbench, bid: str) -> str:
         extra = " · example with a known answer" if wb.example else ""
         return f"{esc(wb.data_name)} · {rows:,} rows · {cols} columns{extra}"
     if bid == "question":
-        return f"Does <b>{esc(s.x)}</b> affect <b>{esc(s.y)}</b>? {esc(MODEL_NAMES[s.family])}."
+        text = f"Does <b>{esc(s.x)}</b> affect <b>{esc(s.y)}</b>? {esc(MODEL_NAMES[s.family])}."
+        for d in wb.level_choices():
+            p = d.options[0].params
+            if d.id == "level_x":
+                text += f"<br>Effect of {esc(d.options[0].label)}."
+            else:
+                text += f"<br>Explaining {esc(p['column'])} = {esc(p['value'])}."
+        return text
     if bid == "choices":
-        n = len(s.decisions)
+        n = sum(not d.id.startswith("level_") for d in s.decisions)
         total = wb.n_total()
         sample = f", a sample of {s.max_specs:,}" if total > s.max_specs else ""
         return f"{n} choice{'s' if n != 1 else ''} → {total:,} analyses{sample}"
@@ -350,6 +357,8 @@ def question_editor(wb: Workbench) -> None:
         callout("critical", "Pick different columns.", err)
     elif s.family:
         callout("info", f"Question: does {s.x} affect {s.y}?", f"{s.y} {MODEL_WORDS[s.family]}")
+        for d in wb.level_choices():
+            level_picker(wb, d)
     kb = f"blind_{rev}"
     st.toggle(
         "Blind mode  ·  pre-registration (recommended)",
@@ -364,6 +373,27 @@ def question_editor(wb: Workbench) -> None:
     )
 
 
+def level_picker(wb: Workbench, d) -> None:
+    """For a column holding two words: which one the effect is about."""
+    p = d.options[0].params
+    key = f"{d.id}_{wb.revision}_{p['column']}"
+    st.session_state[key] = p["value"]  # the plan is the source of truth
+    st.radio(
+        f"Which {p['column']} is the effect about?"
+        if d.id == "level_x"
+        else f"Which {p['column']} are you explaining?",
+        sorted([p["value"], p["other"]]),
+        key=key,
+        horizontal=True,
+        on_change=lambda: wb.set_level(d.id, st.session_state[key]),
+    )
+    st.caption(
+        f"The effect describes {d.options[0].label}."
+        if d.id == "level_x"
+        else f"A positive effect means {p['column']} = {p['value']} becomes more likely."
+    )
+
+
 # ------------------------------------------------------------- choices editor
 def choices_editor(wb: Workbench) -> None:
     rev = wb.revision
@@ -372,14 +402,15 @@ def choices_editor(wb: Workbench) -> None:
         "Tick every option a careful researcher could defend. We run every combination and check "
         "whether the answer stays the same. Suggestions come from your data; you decide."
     )
-    if not wb.suggested:
+    choices = [d for d in wb.suggested if not d.id.startswith("level_")]
+    if not choices:
         callout(
             "info",
             "No obvious choices to vary in this data.",
             "We found no extreme values, missing answers, other columns to keep equal, or groups "
             "to compare. You can still run the single standard analysis.",
         )
-    for d in wb.suggested:
+    for d in choices:
         st.html(
             f'<div style="margin-top:6px"><span class="ms-block-title" style="font-size:14.5px">{esc(d.label)}</span> '
             f'<span class="ms-tech">{esc(TECH.get(d.kind.value, d.kind.value))}</span>'
@@ -750,7 +781,7 @@ def results_view(wb: Workbench) -> None:
         digits = 2 if s.n_permutations <= 100 else 3
         luck = f"{'Unlikely' if v.permutation_p < 0.05 else 'Possible'} (p = {v.permutation_p:.{digits}f})"
     n_sig = round(v.share_significant * v.n_valid)
-    unit = UNIT_WORDS[s.family].format(x=s.x, y=s.y)
+    unit = unit_words(s)
     chance = (
         ""
         if v.permutation_p is None
@@ -799,7 +830,7 @@ def results_view(wb: Workbench) -> None:
                 '<div><div style="font-size:17px;font-weight:700">Every analysis, sorted by effect size '
                 '<span class="ms-tech">specification curve</span></div>'
                 '<div class="ms-muted" style="margin-top:2px">Top: the effect each analysis found '
-                f"({esc(UNIT_WORDS[s.family].format(x=s.x, y=s.y))}), with its 95% interval. "
+                f"({esc(unit_words(s))}), with its 95% interval. "
                 "Bottom: the choices it used. Click a dot, or type its position below, to see that "
                 "analysis.</div></div>",
                 width="stretch",

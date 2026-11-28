@@ -103,6 +103,15 @@ def prepare_data(
         elif fn == "z":
             sd = data[col].std(ddof=1)
             data[col] = (data[col] - data[col].mean()) / sd if sd > 0 else 0.0
+        elif fn == "is":
+            words = data[col].astype(str)
+            unknown = sorted(set(words) - {o.params["value"], o.params["other"]})
+            if unknown:
+                raise DataPrepError(
+                    f"{col} now holds '{unknown[0]}', which was not there when you chose what "
+                    "counts as 1."
+                )
+            data[col] = (words == o.params["value"]).astype(float)
 
     return data, controls
 

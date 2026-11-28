@@ -27,7 +27,7 @@ from ..plots.importance import importance_figure
 from ..plots.palette import FONT_FAMILY, palette
 from ..plots.spec_curve import short, spec_curve_figure
 from .export_json import environment_info
-from .wording import ROLE_WORDS, UNIT_WORDS, VERDICT_WORDS
+from .wording import ROLE_WORDS, VERDICT_WORDS, unit_words
 
 PORTRAIT = (8.27, 11.69)  # A4, inches
 LANDSCAPE = (11.69, 8.27)
@@ -112,7 +112,7 @@ class _TextPages:
 def _summary(page: _TextPages, s: Session) -> None:
     v = s.verdict
     word = VERDICT_WORDS[v.label][1]
-    unit = UNIT_WORDS[s.family].format(x=s.x, y=s.y)
+    unit = unit_words(s)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     page.write("Multiverse Studio report", muted=True)
