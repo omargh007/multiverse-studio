@@ -6,8 +6,9 @@ Participant code: ______
 1. Your main area (tick one):   Social sciences   /   Health   /   Business   /   Humanities   /   Natural sciences   /   Engineering, not computing   /   Other
 2. How much have you used Excel?   Never   /   Basic (tables, sums)   /   I have run a regression
 3. Have you taken a statistics course?   Yes   /   No
+4. Have you used SPSS?   Never   /   Some   /   Often
 
-## Rating: first tool, App / Excel
+## Rating: first tool, App / Excel / PSPP
 Circle one number per line. **1 = strongly disagree, 5 = strongly agree.** Answer quickly. If you can't decide, circle 3.
 
 | # | Statement | 1 2 3 4 5 |
@@ -23,7 +24,7 @@ Circle one number per line. **1 = strongly disagree, 5 = strongly agree.** Answe
 | 9 | I felt very confident using the system. | 1 2 3 4 5 |
 | 10 | I needed to learn a lot of things before I could get going with this system. | 1 2 3 4 5 |
 
-## Rating: second tool, App / Excel
+## Rating: second tool, App / Excel / PSPP
 Same scale. **1 = strongly disagree, 5 = strongly agree.**
 
 | # | Statement | 1 2 3 4 5 |

@@ -1,6 +1,6 @@
 # Task sheet
 
-Participant code: ______   Tool: App / Excel   File: study_a.csv / study_b.csv
+Participant code: ______   Tool: App / Excel / PSPP   File: study_a / study_b
 
 ## The question
 A school asks: **do students who sleep more get higher grades?**

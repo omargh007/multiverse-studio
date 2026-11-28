@@ -1,6 +1,9 @@
 """Check results.csv and write summary.md. Standard library only.
 
 Run from the repo root:  python docs/usability/score.py
+
+Each participant uses the app and one other tool (Excel or PSPP), so the two
+comparisons are reported separately.
 """
 
 from __future__ import annotations
@@ -11,8 +14,9 @@ from pathlib import Path
 from statistics import mean, median
 
 HERE = Path(__file__).parent
-TOOLS = ("app", "excel")
-NAMES = {"app": "Multiverse Studio", "excel": "Excel"}
+TOOLS = ("app", "other")
+COMPARATORS = ("excel", "pspp")
+NAMES = {"app": "Multiverse Studio", "excel": "Excel", "pspp": "PSPP"}
 TIME_LIMIT = 900
 TOLERANCE = 0.01  # answers are written with 2 decimals; allows rounding or cutting off
 Q4_ANSWERS = ("extreme values", "study hours", "neither")
@@ -48,12 +52,19 @@ def n_correct(row: dict, tool: str, key: dict) -> int:
 
 def read_row(row: dict, key: dict) -> dict:
     """One participant, checked and scored."""
+    comparator = row["comparator"].strip().lower()
+    if comparator not in COMPARATORS:
+        raise ValueError("comparator must be 'excel' or 'pspp'.")
     if row["first_tool"] not in TOOLS:
-        raise ValueError("first_tool must be 'app' or 'excel'.")
-    if {row["app_set"], row["excel_set"]} != {"A", "B"}:
-        raise ValueError("app_set and excel_set must be A and B, one each.")
+        raise ValueError("first_tool must be 'app' or 'other'.")
+    if {row["app_set"], row["other_set"]} != {"A", "B"}:
+        raise ValueError("app_set and other_set must be A and B, one each.")
     ran = (row["app_analyses"] or "").strip()
-    out = {"participant": row["participant"], "app_analyses": int(ran) if ran else None}
+    out = {
+        "participant": row["participant"],
+        "comparator": comparator,
+        "app_analyses": int(ran) if ran else None,
+    }
     for tool in TOOLS:
         done = row[f"{tool}_completed"].strip().lower()
         if done not in ("yes", "no"):
@@ -79,15 +90,15 @@ def _times(runs: list[dict]) -> str:
     return f"{median(values):.0f} ({min(values)} to {max(values)})"
 
 
-def summarize(people: list[dict]) -> str:
+def compare(people: list[dict], comparator: str) -> list[str]:
+    """The app against one other tool, for the people who used that tool."""
     n = len(people)
+    names = {"app": NAMES["app"], "other": NAMES[comparator]}
     lines = [
-        "# Usability results",
+        f"## {names['app']} and {names['other']} ({n} people)",
         "",
-        f"Participants: {n}. With a group this small these numbers describe these people only.",
-        "",
-        "| Measure | " + " | ".join(NAMES[t] for t in TOOLS) + " |",
-        "|---|" + "---|" * len(TOOLS),
+        f"| Measure | {names['app']} | {names['other']} |",
+        "|---|---|---|",
     ]
 
     def row(name, show):
@@ -110,26 +121,22 @@ def summarize(people: list[dict]) -> str:
         ),
     )
 
-    both = [p for p in people if p["app"]["completed"] and p["excel"]["completed"]]
+    both = [p for p in people if p["app"]["completed"] and p["other"]["completed"]]
     lines.append("")
     if both:
-        diff = median(p["excel"]["seconds"] - p["app"]["seconds"] for p in both)
-        faster = sum(p["app"]["seconds"] < p["excel"]["seconds"] for p in both)
+        diff = median(p["other"]["seconds"] - p["app"]["seconds"] for p in both)
+        faster = sum(p["app"]["seconds"] < p["other"]["seconds"] for p in both)
         lines.append(
             f"Faster with the app: {faster} of the {len(both)} who finished both tasks. "
-            f"Median time of Excel minus app: {diff:+.0f} seconds."
+            f"Median time of {names['other']} minus app: {diff:+.0f} seconds."
         )
     else:
         lines.append("Nobody finished both tasks, so times can't be compared person by person.")
-    ran = [p["app_analyses"] for p in people if p["app_analyses"] is not None]
-    lines.append(
-        f"Ran exactly the four analyses in the app: {ran.count(4)} of the {len(ran)} who ran any."
-    )
 
     lines += [
         "",
-        "## Check for dataset and order effects",
-        "The rows for the first task compare different people who had not yet seen the task.",
+        "Dataset and order check. The first-task rows compare different people who had not yet "
+        "seen the task.",
         "",
         "| Group | Tool | People | Median seconds | Mean correct |",
         "|---|---|---|---|---|",
@@ -145,8 +152,41 @@ def summarize(people: list[dict]) -> str:
             runs = [p[tool] for p in people if wanted(p[tool])]
             seconds = f"{median(r['seconds'] for r in runs):.0f}" if runs else "none"
             correct = f"{mean(r['correct'] for r in runs):.1f}" if runs else "none"
-            lines.append(f"| {label} | {NAMES[tool]} | {len(runs)} | {seconds} | {correct} |")
-    lines += ["", "Times of 900 seconds mean the limit was reached.", ""]
+            lines.append(f"| {label} | {names[tool]} | {len(runs)} | {seconds} | {correct} |")
+    return [*lines, ""]
+
+
+def summarize(people: list[dict]) -> str:
+    lines = [
+        "# Usability results",
+        "",
+        f"Participants: {len(people)}. With groups this small these numbers describe these "
+        "people only.",
+        "",
+        "## Each person",
+        "",
+        "| Person | Other tool | App seconds | Other seconds | App correct | Other correct "
+        "| App SUS | Other SUS |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for p in people:
+        a, o = p["app"], p["other"]
+        lines.append(
+            f"| {p['participant']} | {NAMES[p['comparator']]} | {a['seconds']} | {o['seconds']} "
+            f"| {a['correct']} | {o['correct']} | {a['sus']:g} | {o['sus']:g} |"
+        )
+    lines.append("")
+    for comparator in COMPARATORS:
+        group = [p for p in people if p["comparator"] == comparator]
+        if group:
+            lines += compare(group, comparator)
+    ran = [p["app_analyses"] for p in people if p["app_analyses"] is not None]
+    lines += [
+        f"Ran exactly the four analyses in the app: {ran.count(4)} of the {len(ran)} who ran any.",
+        "",
+        "Times of 900 seconds mean the limit was reached.",
+        "",
+    ]
     return "\n".join(lines)
 
 
