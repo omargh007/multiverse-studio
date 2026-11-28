@@ -6,7 +6,7 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 151 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 164 tests.
 
 What is left is mostly **evidence and release work**: case studies, the usability study, the PyPI and Zenodo release, and the report and slides.
 
@@ -38,6 +38,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 - [x] PSPP added as a second comparison tool: help sheet, data-file script and separate scoring. PSPP 2.1.3 gives the key's numbers; the help sheet's clicks still need one practice run.
 - [x] Bug fixed: blind mode claimed a plan was locked before results were viewed when they had already been seen (bug 3 below).
 - [x] Bug fixed: a two-word column's direction was decided silently; the app now asks and names it (bug 1 below, decision D-9). Adds `api.level_decision`; `core/types.py` unchanged.
+- [x] Bug fixed: Excel, semicolon, decimal-comma, Windows-1252 and UTF-16 text files now load (bug 8 below), checked with files saved by Excel.
 
 ## Found while preparing the study (do these before the first session)
 
@@ -54,7 +55,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 |---|---|---|---|
 | 3 | Blind-mode claim after results were seen | False statement in exports | Fixed |
 | 1 | Text yes/no factors are coded alphabetically, with no hint which level counts as 1 | Effect can come out reversed | Fixed |
-| 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Open |
+| 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Fixed |
 | 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Open |
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Open |
 | 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Open |
@@ -86,6 +87,7 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 - English only.
 - Linear, logistic and Poisson models only. No mixed or panel models.
 - Data must be one row per case.
+- Text files that are neither UTF-8, UTF-16 nor Windows-1252 (for example Arabic Windows-1256) load with garbled letters; save them as UTF-8.
 - Guardrails depend on the user's answers about causal order.
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.

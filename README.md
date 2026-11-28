@@ -42,7 +42,7 @@ One page, two columns. On the left is **the plan**: four blocks that unlock in o
 
 | Plan block | What you do |
 |---|---|
-| 1. Your data | Load a CSV/Excel file, a saved analysis, or an example with a known answer. |
+| 1. Your data | Load a CSV/Excel file, a saved analysis, or an example with a known answer. Files with semicolons and decimal commas work. For letters outside Western European alphabets (for example Arabic), save the file as "CSV UTF-8". |
 | 2. Your question | Pick the outcome (Y) and the factor (X). The model is chosen for you. If a column holds two words, say which one the effect is about. Blind mode is on by default. |
 | 3. Analysis choices | Tick the defensible options: extreme values, things to keep equal, who to include, missing answers. |
 | 4. Fair comparisons | Answer three Yes / No / Not sure questions per variable. Unfair ones are left out. |
