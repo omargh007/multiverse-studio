@@ -37,6 +37,12 @@ from ..io.loaders import SUPPORTED, DataLoadError, load_table
 from .jobs import RunJob
 
 DEFAULT_PERMUTATIONS = 100  # keeps a typical run under a minute
+STEP_WORDS = {
+    "question": "Your question",
+    "choices": "Analysis choices",
+    "fairness": "Fair comparisons",
+    "run": "the run settings",
+}
 DATA_DIR = Path.home() / "Multiverse Studio"
 """Uploaded files and generated examples are copied here, so the exported script
 and the plan fingerprint can point at a real file on this computer."""
@@ -99,6 +105,8 @@ class Workbench:
     suggested: list[Decision] = field(default_factory=list)
     ticked: dict[str, dict[str, bool]] = field(default_factory=dict)
     blind_mode: bool = True
+    results_seen: bool = False
+    """A result has been on screen since the last change recorded in the session notes."""
     choices_confirmed: bool = False
     fairness_confirmed: bool = False
     open_block: BlockId | None = "data"
@@ -122,6 +130,7 @@ class Workbench:
             n_permutations=DEFAULT_PERMUTATIONS,
         )
         self.suggested, self.ticked = [], {}
+        self.results_seen = False
         self.choices_confirmed = self.fairness_confirmed = False
         self.progress = RunProgress()
         self.open_block = "question"
@@ -187,6 +196,7 @@ class Workbench:
         self.ticked = {d.id: {o.id: True for o in d.options} for d in s.decisions}
         self.choices_confirmed = self.fairness_confirmed = True
         self.blind_mode = s.blind is not None
+        self.results_seen = bool(s.results)
         self.open_block = None
         if s.verdict is not None:
             self.progress = RunProgress(total=len(s.results), done=len(s.results), stage="finished")
@@ -360,16 +370,24 @@ class Workbench:
     def invalidate_plan(self, from_step: str) -> None:
         """A plan input changed: drop everything downstream of ``from_step``.
 
-        If the plan had been locked and results were shown, the old lock is recorded
-        in the session notes, so changing the plan after seeing results stays visible.
+        If any result had been shown (even the live preview of a cancelled run), that is
+        recorded in the session notes, so changing the plan after seeing results stays
+        visible and a later lock is never described as coming first.
         """
         self.cancel()
         s = self.session
-        if s.blind is not None and s.results:
-            s.notes += (
-                f"Plan sha256 {s.blind.sha256[:16]}... (locked {s.blind.locked_at}) was changed "
-                f"at '{from_step}' after results had been shown.\n"
-            )
+        if self.results_seen:
+            if s.blind is not None:
+                s.notes += (
+                    f"Plan sha256 {s.blind.sha256[:16]}... (locked {s.blind.locked_at}) was "
+                    f"changed in {STEP_WORDS[from_step]} after results had been shown.\n"
+                )
+            else:
+                s.notes += (
+                    "Results had been shown without a locked plan before something changed in "
+                    f"{STEP_WORDS[from_step]}.\n"
+                )
+            self.results_seen = False
         s.blind = None
         s.specs, s.results, s.verdict, s.cherry_pick = [], [], None, None
         self.progress = RunProgress()
@@ -436,6 +454,7 @@ class Workbench:
                 s.specs = payload
                 p.total = len(payload)
             elif kind == "result":
+                self.results_seen = True
                 p.live.append(payload)
                 p.done = len(p.live)
                 p.current = " · ".join(self.choice_labels(payload))

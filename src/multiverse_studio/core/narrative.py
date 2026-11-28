@@ -57,8 +57,14 @@ def methods_paragraph(session: Session) -> str:
     )
     text.append(f"All random steps used seed {session.seed}.")
     if session.blind:
+        # notes record results seen before this lock (gui/state.py, invalidate_plan)
+        when = (
+            "after earlier results had already been viewed"
+            if session.notes.strip()
+            else "before results were viewed"
+        )
         text.append(
-            "The analysis plan was locked before results were viewed "
+            f"The analysis plan was locked {when} "
             f"(SHA-256 {session.blind.sha256[:12]}..., {session.blind.locked_at})."
         )
     text.append("Analyses were run with Multiverse Studio.")
