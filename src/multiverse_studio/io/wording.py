@@ -2,7 +2,34 @@
 
 from __future__ import annotations
 
+from ..core import api
 from ..core.types import Session
+
+
+def unchecked(session: Session) -> list[str]:
+    """Variables the plan uses whose fairness questions nobody answered."""
+    return [v for v in api.variables_to_assess(session.decisions) if v not in session.guardrails]
+
+
+def fair_word(session: Session) -> str:
+    """ "fair " only once every variable has been checked."""
+    return "" if unchecked(session) else "fair "
+
+
+def honest(text: str, session: Session) -> str:
+    """Drop "fair" from a sentence about analyses that were not all checked."""
+    return text if fair_word(session) else text.replace("fair analyses", "analyses")
+
+
+def unchecked_sentence(session: Session) -> str:
+    names = unchecked(session)
+    if not names:
+        return ""
+    return (
+        f"Fairness not checked for {', '.join(names)}. Analyses using them are counted, even "
+        "if one of them would distort the effect."
+    )
+
 
 VERDICT_WORDS = {
     # label: (callout kind, headline, one-line meaning)
