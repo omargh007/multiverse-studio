@@ -74,6 +74,7 @@ print(api.summarize(results).explanation)
 ## Case studies
 
 - [Are hurricanes with female names deadlier?](examples/hurricanes/README.md) An adapted re-analysis: none of 96 analyses is significant.
+- [Does religiosity change with fertility?](examples/fertility/README.md) An adapted re-analysis: the direction is mostly stable, but significance depends heavily on the choices.
 
 The example data are licensed GPL-3; see [examples/data](examples/data/README.md).
 

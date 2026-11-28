@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 179 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 187 tests.
 
-What is left is mostly **evidence and release work**: the second case study, the usability study, the PyPI and Zenodo release, and the report and slides. 16 bugs found in review are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 17 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -43,6 +43,7 @@ What is left is mostly **evidence and release work**: the second case study, the
 - [x] Bug fixed: the Display (text size) button could not be clicked (bug 15 below), checked with a real mouse click at three window widths.
 - [x] Bug fixed: analyses were called fair before any fairness question was answered (bug 16 below).
 - [x] Case study 1, hurricane names (`examples/hurricanes/`): adapted re-analysis of Jung et al. (2014) after Simonsohn et al. (2020). None of 96 analyses is significant. No negative binomial or interaction terms, so the original interaction claim is not tested. Data from the R package `multiverse` (GPL-3).
+- [x] Case study 2, fertility and religiosity (`examples/fertility/`): adapted re-analysis of Durante et al. (2013) after Steegen et al. (2016), as separate effects for single and partnered women (no interaction terms). Directions mostly stable; 19 of 210 (single) and 78 of 210 (partnered) significant, 14 and 40 of 140 once repeated analyses are removed. Three of 30 run labels change from consistent to fragile without the repeats.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -57,7 +58,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: case study 2.
+Next: bug 4.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -83,14 +84,14 @@ Next: case study 2.
 | 20 | Partial fairness answers name the wrong role | Misleading label | Open |
 | 21 | "Nobody, not even you, can change the analysis" is not true | False claim | Open |
 | 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Open |
+| 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Open |
 
-Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced.
+Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2.
 
 ## To do (priority order)
 
 | # | Task | Notes |
 |---|---|---|
-| 2 | **Case study 2: fertility and religiosity** (Durante et al. 2013; Steegen et al. 2016) | Data found in the same package (`durante`, 502 rows, GPL-3); adapted re-analysis agreed. Not started. |
 | 3 | **Case study 3 (optional): collider trap simulation** | The simulator shows a false effect without guardrails (−1.66, 65% significant) and none with them (+0.19). This is a strong demo. See D-6. |
 | 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so sessions can start once the ethics answer is in and PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
@@ -106,4 +107,5 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 - Text files that are neither UTF-8, UTF-16 nor Windows-1252 (for example Arabic Windows-1256) load with garbled letters; save them as UTF-8.
 - Guardrails depend on the user's answers about causal order.
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
+- The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
 - The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.
