@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The specification curve is interactive (Altair): hover for details, click a dot to see that analysis and copy its code.
 - Exports are browser downloads (script, JSON report, analysis file).
 ### Added
+- Case study 1 (`examples/hurricanes/`): an adapted re-analysis of the hurricane names question, with its data (GPL-3, kept out of the published package), locked plans, results and saved analyses.
 - PDF report under **Save & share**: verdict with every number explained, specification curve, decision importance, fairness answers, cherry-pick check, methods and results text, plan fingerprint and software versions.
 - `gui/state.py`: a `Workbench` controller with no Streamlit import, so the whole interface workflow is unit-tested; `tests/gui/test_app.py` drives the real page with Streamlit's `AppTest`.
 ### Fixed

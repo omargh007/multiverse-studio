@@ -55,6 +55,7 @@ To try the app quickly, pick **Collider trap** under *Or try an example with a k
 | `src/multiverse_studio/plots/` | Matplotlib figures (spec curve, importance) + validated chart palette |
 | `src/multiverse_studio/gui/` | Streamlit app: `app.py` (the page: plan beside evidence), `state.py` (`Workbench` controller, no Streamlit), `jobs.py` (background run), `charts.py` (interactive Altair curve), `theme.py` (design tokens + Streamlit theme), `launch.py` (local server) |
 | `tests/` | pytest: `core/`, `io/`, `plots/`, `gui/` (controller, charts, job, and the page itself via Streamlit `AppTest`; no display needed) |
+| `examples/` | case studies; `examples/data/` is GPL-3 data kept out of the published package |
 | `docs/architecture.md` | layers, workflow, threading |
 | `docs/decisions.md` | verdict rule (D-2), seed (D-3), processing order (D-4), limits (D-5), guardrails (D-6), datasets (D-7) |
 | `docs/planning/` | novelty search and feature plan |

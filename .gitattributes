@@ -1,0 +1,2 @@
+# keep example files byte for byte, so their fingerprints match on every system
+examples/** -text
