@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .cherry import against
+from .guardrails import variables_to_assess
 from .specs import count_specs
 from .types import Session
 
@@ -55,6 +56,12 @@ def methods_paragraph(session: Session) -> str:
         text.append(
             "Following the good- and bad-control criteria of Cinelli, Forney and Pearl (2022), "
             f"specifications adjusting for {roles} were excluded from inference."
+        )
+    unanswered = [v for v in variables_to_assess(session.decisions) if v not in session.guardrails]
+    if unanswered:
+        text.append(
+            f"No fairness answers were given for {_join(unanswered)}, so specifications using "
+            "them were retained."
         )
     text.append(
         f"Significance was assessed at alpha = {session.alpha:g}. "

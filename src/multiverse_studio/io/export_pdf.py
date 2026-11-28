@@ -27,7 +27,14 @@ from ..plots.importance import importance_figure
 from ..plots.palette import FONT_FAMILY, palette
 from ..plots.spec_curve import short, spec_curve_figure
 from .export_json import environment_info
-from .wording import ROLE_WORDS, VERDICT_WORDS, unit_words
+from .wording import (
+    ROLE_WORDS,
+    VERDICT_WORDS,
+    fair_word,
+    honest,
+    unchecked_sentence,
+    unit_words,
+)
 
 PORTRAIT = (8.27, 11.69)  # A4, inches
 LANDSCAPE = (11.69, 8.27)
@@ -124,21 +131,24 @@ def _summary(page: _TextPages, s: Session) -> None:
     )
     page.write(f"Verdict: {word}", size=15, bold=True)
     page.write(v.explanation, size=11, gap=0.3)
+    if warning := unchecked_sentence(s):
+        page.write(warning, size=11, bold=True, gap=0.3)
+    fair = fair_word(s)
 
     page.fact(
         "Typical effect (median)",
         f"{v.median_estimate:+.3g}",
-        f"The middle result of the fair analyses, measured as {unit}.",
+        f"The middle result of the {fair}analyses, measured as {unit}.",
     )
     page.fact(
         "Point the same way",
         f"{round(v.share_same_sign * v.n_valid):,} of {v.n_valid:,} ({v.share_same_sign:.0%})",
-        "Fair analyses whose effect has the same sign as the typical effect.",
+        f"{fair}analyses whose effect has the same sign as the typical effect.".capitalize(),
     )
     page.fact(
         "Significant in that direction",
         f"{round(v.share_significant * v.n_valid):,} of {v.n_valid:,} ({v.share_significant:.0%})",
-        f"Fair analyses with p below {v.alpha:g} in the direction of the typical effect.",
+        f"These {fair}analyses have p below {v.alpha:g} in the direction of the typical effect.",
     )
     if v.permutation_p is None:
         page.fact(
@@ -277,10 +287,11 @@ def _details(page: _TextPages, s: Session) -> None:
 
     page.heading("Cherry-pick check")
     if c := s.cherry_pick:
-        page.write(c.explanation)
+        page.write(honest(c.explanation, s))
+        fair = fair_word(s)
         page.write(
-            f"Percentile among fair analyses: {c.percentile:.0f}. That is the share of fair "
-            f"analyses with an effect at or below {c.reported_estimate:+.3g}."
+            f"Percentile among {fair}analyses: {c.percentile:.0f}. That is the share of "
+            f"{fair}analyses with an effect at or below {c.reported_estimate:+.3g}."
         )
     else:
         page.write("No reported result was entered.")

@@ -36,7 +36,15 @@ from multiverse_studio.gui.state import (
     Workbench,
 )
 from multiverse_studio.gui.theme import BLOCKS, TEXT_SIZES, css, tokens
-from multiverse_studio.io.wording import ROLE_WORDS, VERDICT_WORDS, unit_words
+from multiverse_studio.io.wording import (
+    ROLE_WORDS,
+    VERDICT_WORDS,
+    fair_word,
+    honest,
+    unchecked,
+    unchecked_sentence,
+    unit_words,
+)
 from multiverse_studio.plots.palette import palette
 
 # ------------------------------------------------------------------- icons (inline SVG)
@@ -280,12 +288,20 @@ def summary(wb: Workbench, bid: str) -> str:
     fair, run_n = wb.fair_count()
     if not wb.variables():
         return "Nothing to check: every analysis is fair."
+    missing = unchecked(s)
     if bad:
         names = ", ".join(
             f"<b>{esc(a.variable)}</b> ({esc(a.role.value.replace('_', ' '))})" for a in bad
         )
-        return f"{names} left out. {fair:,} of {run_n:,} analyses are fair."
-    return f"All kept. {fair:,} of {run_n:,} analyses are fair."
+        text = f"{names} left out. {fair:,} of {run_n:,} analyses "
+        text += "will count." if missing else "are fair."
+    elif missing:
+        text = f"{run_n:,} analyses will run."
+    else:
+        return f"All kept. {fair:,} of {run_n:,} analyses are fair."
+    if missing:
+        text += f"<br>Not checked yet: {esc(', '.join(missing))}."
+    return text
 
 
 # ---------------------------------------------------------------- data editor
@@ -529,7 +545,19 @@ def fairness_editor(wb: Workbench) -> None:
 <div class="ms-muted">Based on Cinelli, Forney &amp; Pearl (2022).</div></div>"""
         )
     fair, run_n = wb.fair_count()
-    if fair:
+    # the plan being edited, which may differ from the one already confirmed
+    missing = [v for v in variables if v not in s.guardrails]
+    if fair and missing:
+        callout(
+            "warning",
+            f"{fair:,} of {run_n:,} analyses will count."
+            if fair < run_n
+            else f"{run_n:,} analyses will run.",
+            f"Not checked yet: {', '.join(missing)} ({len(missing)} of {len(variables)}). "
+            "Their analyses are kept."
+            + (" Left-out ones show as hollow dots on the chart." if fair < run_n else ""),
+        )
+    elif fair:
         callout(
             "info",
             f"{fair:,} of {run_n:,} analyses are fair.",
@@ -800,7 +828,7 @@ def results_view(wb: Workbench) -> None:
         f'{icon(kind, 18, t[INK[kind]])}{word}<span style="font-weight:400;font-size:14px;color:{t["text_secondary"]}">· {gloss}</span></div>'
         f'<div style="display:flex;gap:16px;align-items:baseline;margin-top:10px;flex-wrap:wrap">'
         f'<span class="ms-verdict-share">{v.share_significant:.0%}</span>'
-        f'<span style="font-size:15px;max-width:62ch">of the {v.n_valid:,} fair analyses find a '
+        f'<span style="font-size:15px;max-width:62ch">of the {v.n_valid:,} {fair_word(s)}analyses find a '
         f"significant {direction} effect of <b>{esc(s.x)}</b> on <b>{esc(s.y)}</b>.</span></div>"
         f'<p style="margin:8px 0 0;max-width:72ch;color:{t["text"]};font-size:14.5px;line-height:1.5">{explain}</p>'
         f'<dl class="ms-facts">'
@@ -819,6 +847,8 @@ def results_view(wb: Workbench) -> None:
             f"They kept {names} equal or grouped by it, which would distort the effect. They're "
             "still shown as hollow dots on the chart.",
         )
+    if unchecked(s):
+        callout("warning", "Not every comparison was checked.", unchecked_sentence(s))
     if s.notes.strip():
         callout("warning", "The plan was changed after results were seen.", s.notes.strip())
 
@@ -932,9 +962,9 @@ def results_view(wb: Workbench) -> None:
             callout(
                 "critical" if cp.flagged else "good",
                 "Possibly cherry-picked." if cp.flagged else "Within the typical range.",
-                cp.explanation,
+                honest(cp.explanation, s),
             )
-            st.caption(f"Percentile among fair analyses: {cp.percentile:.0f}")
+            st.caption(f"Percentile among {fair_word(s)}analyses: {cp.percentile:.0f}")
 
     # ---------------------------------------------------- ready-to-use text
     from multiverse_studio.core import api
