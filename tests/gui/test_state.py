@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import time
 
 import pytest
 
+from multiverse_studio.core import api
 from multiverse_studio.gui.state import RunProgress, Workbench
 
 
@@ -184,3 +186,68 @@ def test_start_over_keeps_seed(wb):
     plan_collider(wb)
     wb.start_over()
     assert wb.df is None and wb.session.seed == 1 and wb.revision == 2
+
+
+def _assert_lock_not_claimed_as_first(wb: Workbench) -> None:
+    methods = api.methods_paragraph(wb.session)
+    assert wb.session.notes.strip(), "seeing results before the lock must be recorded"
+    assert "locked before results were viewed" not in methods
+    assert "after earlier results had already been viewed" in methods
+
+
+def _rerun(wb: Workbench) -> None:
+    if not wb.choices_confirmed:
+        assert wb.confirm_choices()
+    if not wb.fairness_confirmed:
+        assert wb.confirm_fairness()
+    run_to_end(wb)
+    assert wb.session.blind is not None
+
+
+def test_first_locked_run_claims_the_lock_came_first(wb):
+    plan_collider(wb)
+    run_to_end(wb)
+    assert wb.session.notes == ""
+    assert "locked before results were viewed" in api.methods_paragraph(wb.session)
+
+
+def test_turning_blind_mode_on_after_seeing_results_is_recorded(wb):
+    plan_collider(wb)
+    wb.set_blind(False)
+    run_to_end(wb)
+    wb.set_blind(True)
+    _rerun(wb)
+    _assert_lock_not_claimed_as_first(wb)
+
+
+def test_relocking_after_a_change_is_not_claimed_as_first(wb):
+    plan_collider(wb)
+    run_to_end(wb)
+    wb.set_run_options(0, 0.01, 1)
+    _rerun(wb)
+    _assert_lock_not_claimed_as_first(wb)
+
+
+def test_results_seen_then_cancelled_still_count(wb):
+    plan_collider(wb)
+    wb.set_run_options(500, 0.05, 1)  # long luck check: results arrive, then we cancel
+    wb.start_run()
+    deadline = time.monotonic() + 60
+    while not wb.progress.live and time.monotonic() < deadline:
+        time.sleep(0.05)
+        wb.poll()
+    assert wb.progress.live, "expected live results before cancelling"
+    wb.cancel()
+    wb.set_run_options(0, 0.05, 1)
+    _rerun(wb)
+    _assert_lock_not_claimed_as_first(wb)
+
+
+def test_new_data_starts_with_a_clean_record(wb):
+    plan_collider(wb)
+    wb.set_blind(False)
+    run_to_end(wb)
+    wb.set_blind(True)
+    plan_collider(wb)  # loads the example again: a new analysis
+    run_to_end(wb)
+    assert wb.session.notes == ""
