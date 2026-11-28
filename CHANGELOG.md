@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - PDF report under **Save & share**: verdict with every number explained, specification curve, decision importance, fairness answers, cherry-pick check, methods and results text, plan fingerprint and software versions.
 - `gui/state.py`: a `Workbench` controller with no Streamlit import, so the whole interface workflow is unit-tested; `tests/gui/test_app.py` drives the real page with Streamlit's `AppTest`.
 ### Fixed
+- The **Display** button (text size) can be clicked again; Streamlit's invisible header was covering it.
 - The cherry-pick check now looks at direction. When most fair analyses point the other way from the reported number it is flagged and the counts are stated, instead of calling the number "stronger than all" or "within the typical range".
 - Text files from spreadsheet programs now load: Excel's "CSV UTF-8" (the first column name no longer starts with a hidden mark), older Windows-1252 and UTF-16 files, and semicolon or tab files that write 6,5 for six and a half.
 - A two-word column (such as drug / placebo) no longer has its direction decided silently: the question step asks which word the effect is about, and the results, report, methods text, script and plan fingerprint name it. The default is unchanged (the alphabetically last word).

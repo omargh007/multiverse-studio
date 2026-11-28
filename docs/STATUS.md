@@ -6,7 +6,7 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 169 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 170 tests.
 
 What is left is mostly **evidence and release work**: case studies, the usability study, the PyPI and Zenodo release, and the report and slides.
 
@@ -40,6 +40,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 - [x] Bug fixed: a two-word column's direction was decided silently; the app now asks and names it (bug 1 below, decision D-9). Adds `api.level_decision`; `core/types.py` unchanged.
 - [x] Bug fixed: Excel, semicolon, decimal-comma, Windows-1252 and UTF-16 text files now load (bug 8 below), checked with files saved by Excel.
 - [x] Bug fixed: the cherry-pick check ignored direction (bug 14 below, decision D-10).
+- [x] Bug fixed: the Display (text size) button could not be clicked (bug 15 below), checked with a real mouse click at three window widths.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -54,7 +55,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: bugs 15 and 16, then the case studies.
+Next: bug 16, then the case studies.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -72,7 +73,7 @@ Next: bugs 15 and 16, then the case studies.
 | 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Open, not reproduced by us |
 | 13 | Choice rows under the chart overlap when there are only two | Labels unreadable | Open |
 | 14 | Cherry-pick check ignores direction | Wrong verdict on a reported result | Fixed |
-| 15 | The Display (text size) button cannot be clicked | Projector text size unusable | Open |
+| 15 | The Display (text size) button cannot be clicked | Projector text size unusable | Fixed |
 | 16 | "N of N analyses are fair" before any fairness question is answered | False reassurance | Open |
 | 17 | Cherry-pick result disappears after Run again | Looks broken | Open |
 | 18 | Saved script: no record of a post-result change; absolute data path; no data | False claim; hard to share | Open |

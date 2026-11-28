@@ -126,6 +126,9 @@ def css(dark: bool = False, scale: float = 1.0) -> str:
 .stApp *:focus-visible {{ outline: 2px solid {t["accent"]}; outline-offset: 2px; }}
 * {{ scrollbar-color: {t["border"]} transparent; }}
 [data-testid="stHeader"] {{ background: transparent; height: 3rem; }}
+/* Streamlit's header lies over our top bar: let clicks through it, except on its own buttons */
+[data-testid="stHeader"], [data-testid="stHeader"] div {{ pointer-events: none; }}
+[data-testid="stHeader"] button, [data-testid="stHeader"] a {{ pointer-events: auto; }}
 [data-testid="stMainBlockContainer"] {{ padding: 0.5rem 2rem 3rem; max-width: 1600px; }}
 [data-testid="stDecoration"] {{ display: none; }}
 .stApp .tabular, .stApp table, .stApp code {{ font-variant-numeric: tabular-nums; }}
