@@ -162,6 +162,43 @@ def _missing(profile: DataProfile, used: list[str]) -> Decision | None:
     )
 
 
+def level_decision(role: str, column: str, one: str, zero: str) -> Decision:
+    """Which of two words counts as 1 in ``column`` (``role`` is "x" or "y").
+
+    It has a single option on purpose: the two codings are mirror images, so running
+    both in one multiverse would be meaningless. To switch, replace the decision.
+    """
+    return Decision(
+        id=f"level_{role}",
+        kind=DecisionKind.TRANSFORM,
+        label=f"Which {column} counts",
+        explanation=f"{column} holds two words. The effect describes {one} compared with {zero}.",
+        options=(
+            Option(
+                f"{column}={one}",
+                f"{one} compared with {zero}",
+                {"column": column, "fn": "is", "value": one, "other": zero},
+            ),
+        ),
+    )
+
+
+def _levels(y: str, x: str, df: pd.DataFrame | None) -> list[Decision]:
+    """One level choice for each of X and Y that holds exactly two words."""
+    out: list[Decision] = []
+    if df is None:
+        return out
+    for role, column in (("x", x), ("y", y)):
+        values = df[column]
+        if pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
+            continue
+        words = sorted(values.dropna().astype(str).unique())
+        if len(words) == 2:
+            # default: the alphabetically last word, as before the choice existed
+            out.append(level_decision(role, column, words[1], words[0]))
+    return out
+
+
 def suggest_decisions(
     profile: DataProfile, y: str, x: str, df: pd.DataFrame | None = None
 ) -> list[Decision]:
@@ -178,6 +215,8 @@ def suggest_decisions(
         values > 0 (needs ``df``): as is / log. Y only for linear models.
       * MISSING ("missing"): if X, Y or a candidate control has missing values:
         leave rows out / fill numbers with the average.
+      * TRANSFORM ("level_x"/"level_y"): if X or Y holds exactly two words (needs
+        ``df``): a single option naming which word counts as 1 (see level_decision).
 
     Raises ValueError (plain language) when X -> Y cannot be modelled.
     """
@@ -197,4 +236,4 @@ def suggest_decisions(
     missing = _missing(profile, [y, x, *candidates])
     if missing:
         decisions.append(missing)
-    return decisions
+    return decisions + _levels(y, x, df)

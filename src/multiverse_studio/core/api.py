@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from .blind import blind_view, lock_plan, plan_dict, plan_hash, verify_plan
 from .cherry import cherry_pick_check
-from .choices import suggest_decisions, validate_question
+from .choices import level_decision, suggest_decisions, validate_question
 from .guardrails import (
     assess_control,
     assess_controls,
@@ -56,6 +56,7 @@ __all__ = [
     "detect_kind",
     "fit_one",
     "iter_multiverse",
+    "level_decision",
     "lock_plan",
     "mark_validity",
     "methods_paragraph",

@@ -9,6 +9,7 @@ import pytest
 
 from multiverse_studio.core import api
 from multiverse_studio.gui.state import RunProgress, Workbench
+from multiverse_studio.io.wording import unit_words
 
 
 @pytest.fixture
@@ -251,3 +252,67 @@ def test_new_data_starts_with_a_clean_record(wb):
     plan_collider(wb)  # loads the example again: a new analysis
     run_to_end(wb)
     assert wb.session.notes == ""
+
+
+TRIAL_CSV = (
+    "group,score\n"
+    + "".join(
+        f"{'drug' if i % 2 else 'placebo'},{50 + 2 * (i % 2) + (i % 7) * 0.3:.1f}\n"
+        for i in range(80)
+    )
+).encode()
+
+
+def _trial(wb: Workbench) -> None:
+    assert wb.load_upload("trial.csv", TRIAL_CSV)
+    wb.set_question("score", "group")
+
+
+def test_two_word_factor_asks_which_word_and_stays_on_the_question(wb):
+    _trial(wb)
+    (choice,) = wb.level_choices()
+    assert choice.options[0].params["value"] == "placebo" and wb.open_block == "question"
+    wb.set_level(choice.id, "drug")
+    assert wb.level_choices()[0].options[0].label == "drug compared with placebo"
+    wb.set_question("score", None)  # changing the question must not forget the pick
+    wb.set_question("score", "group")
+    assert wb.level_choices()[0].options[0].params["value"] == "drug"
+
+
+def test_the_chosen_word_reaches_results_wording_and_exports(wb):
+    _trial(wb)
+    wb.set_level("level_x", "drug")
+    assert wb.confirm_choices() and wb.confirm_fairness()
+    wb.set_run_options(0, 0.05, 1)
+    run_to_end(wb)
+    s = wb.session
+    assert s.verdict.median_estimate > 1.5
+    assert unit_words(s) == "points of score, group = drug compared with placebo"
+    assert "value': 'drug'" in wb.script_text()
+    assert "compares group = drug with placebo" in api.methods_paragraph(s)
+
+
+def test_changing_the_word_after_results_is_recorded(wb):
+    _trial(wb)
+    assert wb.confirm_choices() and wb.confirm_fairness()
+    wb.set_run_options(0, 0.05, 1)
+    run_to_end(wb)
+    before = wb.session.verdict.median_estimate
+    wb.set_level("level_x", "drug")
+    s = wb.session
+    assert s.results == [] and s.blind is None and "Your question" in s.notes
+    assert wb.choices_confirmed and wb.fairness_confirmed and wb.ready_to_run()
+    run_to_end(wb)
+    assert wb.session.verdict.median_estimate == pytest.approx(-before)
+
+
+def test_number_factor_still_goes_straight_to_the_choices(wb):
+    wb.load_example("real_effect")
+    wb.set_question("grade", "sleep_hours")
+    assert wb.level_choices() == [] and wb.open_block == "choices"
+    assert unit_words_for(wb) == "points of grade for each one-unit increase in sleep_hours"
+
+
+def unit_words_for(wb: Workbench) -> str:
+    wb.confirm_choices()
+    return unit_words(wb.session)

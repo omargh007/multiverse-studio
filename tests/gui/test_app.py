@@ -62,3 +62,20 @@ def test_bad_upload_shows_error(at):
     wb.load_upload("data.pdf", b"x")
     at.run()
     assert not at.exception and wb.notice[0] == "critical"
+
+
+def test_two_word_factor_shows_the_choice_and_applies_it(at):
+    wb: Workbench = at.session_state["wb"]
+    rows = "".join(
+        f"{'drug' if i % 2 else 'placebo'},{50 + 2 * (i % 2) + i % 5}\n" for i in range(60)
+    )
+    assert wb.load_upload("trial.csv", ("group,score\n" + rows).encode())
+    at.run()
+    at.selectbox(key="q_y_1").set_value("score").run()
+    at.selectbox(key="q_x_1").set_value("group").run()
+    radio = at.radio(key="level_x_1_group")
+    assert radio.value == "placebo" and not at.exception
+    radio.set_value("drug").run()
+    assert wb.level_choices()[0].options[0].label == "drug compared with placebo"
+    assert at.radio(key="level_x_1_group").value == "drug" and not at.exception
+    assert any("drug compared with placebo" in c.value for c in at.caption)

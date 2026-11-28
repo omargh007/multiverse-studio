@@ -42,6 +42,7 @@ STEP_WORDS = {
     "choices": "Analysis choices",
     "fairness": "Fair comparisons",
     "run": "the run settings",
+    "level": "Your question",
 }
 DATA_DIR = Path.home() / "Multiverse Studio"
 """Uploaded files and generated examples are copied here, so the exported script
@@ -104,6 +105,8 @@ class Workbench:
     session: Session = field(default_factory=lambda: Session(n_permutations=DEFAULT_PERMUTATIONS))
     suggested: list[Decision] = field(default_factory=list)
     ticked: dict[str, dict[str, bool]] = field(default_factory=dict)
+    picks: dict[str, str] = field(default_factory=dict)
+    """Column -> the word the user chose to count as 1, kept when the question changes."""
     blind_mode: bool = True
     results_seen: bool = False
     """A result has been on screen since the last change recorded in the session notes."""
@@ -129,7 +132,7 @@ class Workbench:
             seed=self.session.seed,
             n_permutations=DEFAULT_PERMUTATIONS,
         )
-        self.suggested, self.ticked = [], {}
+        self.suggested, self.ticked, self.picks = [], {}, {}
         self.results_seen = False
         self.choices_confirmed = self.fairness_confirmed = False
         self.progress = RunProgress()
@@ -227,7 +230,8 @@ class Workbench:
                 pass
             if s.family is not None:
                 self.ensure_suggestions()
-                self.open_block = "choices"
+                # stay here when there is a word to choose, so it isn't folded away unseen
+                self.open_block = "question" if self.level_choices() else "choices"
         return self.question_error()
 
     def question_error(self) -> str | None:
@@ -249,8 +253,35 @@ class Workbench:
     def ensure_suggestions(self) -> None:
         s = self.session
         if not self.suggested and s.family is not None:
-            self.suggested = api.suggest_decisions(s.profile, s.y, s.x, self.df)
+            suggested = api.suggest_decisions(s.profile, s.y, s.x, self.df)
+            self.suggested = [self._with_pick(d) for d in suggested]
             self.ticked = {d.id: {o.id: True for o in d.options} for d in self.suggested}
+
+    def level_choices(self) -> list[Decision]:
+        """The "which word counts as 1" choices for the current question."""
+        return [d for d in self.suggested if d.id.startswith("level_")]
+
+    def _with_pick(self, d: Decision) -> Decision:
+        if not d.id.startswith("level_"):
+            return d
+        p = d.options[0].params
+        if self.picks.get(p["column"]) != p["other"]:
+            return d
+        role = d.id.removeprefix("level_")
+        return api.level_decision(role, p["column"], p["other"], p["value"])
+
+    def set_level(self, decision_id: str, one: str) -> None:
+        old = next(d for d in self.level_choices() if d.id == decision_id)
+        column = old.options[0].params["column"]
+        if one == old.options[0].params["value"]:
+            return
+        self.invalidate_plan("level")
+        self.picks[column] = one
+        new = self._with_pick(old)
+        self.suggested = [new if d.id == decision_id else d for d in self.suggested]
+        self.ticked[decision_id] = {new.options[0].id: True}
+        if self.choices_confirmed:
+            self.session.decisions = self.selected_decisions()
 
     def set_ticked(self, decision_id: str, option_ids: list[str]) -> None:
         d = next(d for d in self.suggested if d.id == decision_id)

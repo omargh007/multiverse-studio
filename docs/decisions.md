@@ -62,3 +62,6 @@ The interface was rebuilt with **Streamlit** instead of CustomTkinter (November 
 - **Privacy kept:** the launcher binds the server to `localhost` only and turns off usage statistics, so the app stays offline and data never leaves the computer.
 - **Structure kept:** `core/`, `io/` and `plots/` are unchanged. The GUI still only calls `core.api`, and long runs still go to a worker thread (`gui/jobs.py`), polled by the page on a timer.
 - **Brief:** the course brief asks for Tkinter / ttk / CustomTkinter with `FigureCanvasTkAgg`. The instructor approved Streamlit instead on 25 November 2026. The CustomTkinter interface remains in the Git history before this change.
+
+## D-9: Two-word columns
+When X or Y holds exactly two words, one is counted as 1 and the effect describes it against the other. The choice is stored as a decision with a **single** option (`level_x` / `level_y`, transform `is`): the two codings are mirror images, so running both in one multiverse would be meaningless. It is therefore part of the plan fingerprint, the script and the saved analysis. The default is the alphabetically last word, which keeps earlier saved analyses unchanged.

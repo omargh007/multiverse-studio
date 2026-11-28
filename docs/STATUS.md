@@ -6,7 +6,7 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 139 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 151 tests.
 
 What is left is mostly **evidence and release work**: case studies, the usability study, the PyPI and Zenodo release, and the report and slides.
 
@@ -37,6 +37,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 - [x] Usability study kit (`docs/usability/`): protocol, consent, task and help sheets, SUS, two checked datasets with an answer key, and a scoring script. The Excel steps were run in Excel and give the key's numbers.
 - [x] PSPP added as a second comparison tool: help sheet, data-file script and separate scoring. PSPP 2.1.3 gives the key's numbers; the help sheet's clicks still need one practice run.
 - [x] Bug fixed: blind mode claimed a plan was locked before results were viewed when they had already been seen (bug 3 below).
+- [x] Bug fixed: a two-word column's direction was decided silently; the app now asks and names it (bug 1 below, decision D-9). Adds `api.level_decision`; `core/types.py` unchanged.
 
 ## Found while preparing the study (do these before the first session)
 
@@ -52,7 +53,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 | # | Bug | Effect | State |
 |---|---|---|---|
 | 3 | Blind-mode claim after results were seen | False statement in exports | Fixed |
-| 1 | Text yes/no factors are coded alphabetically, with no hint which level counts as 1 | Effect can come out reversed | Open |
+| 1 | Text yes/no factors are coded alphabetically, with no hint which level counts as 1 | Effect can come out reversed | Fixed |
 | 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Open |
 | 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Open |
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Open |
@@ -63,6 +64,7 @@ What is left is mostly **evidence and release work**: case studies, the usabilit
 | 10 | Cancel during the luck check | Page freezes about 10 s | Open |
 | 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Open, not reproduced by us |
 | 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Open, not reproduced by us |
+| 13 | Choice rows under the chart overlap when there are only two | Labels unreadable | Open |
 
 Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only.
 

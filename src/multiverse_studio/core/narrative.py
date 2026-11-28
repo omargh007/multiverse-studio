@@ -23,12 +23,21 @@ def methods_paragraph(session: Session) -> str:
     if not (session.x and session.y):
         raise ValueError("Pick an outcome and a factor first.")
     n_specs = len(session.specs) or count_specs(session.decisions)
-    forks = [f"{d.label.lower()} ({len(d.options)} options)" for d in session.decisions]
+    levels = {d.id: d.options[0].params for d in session.decisions if d.id.startswith("level_")}
+    forks = [
+        f"{d.label.lower()} ({len(d.options)} options)"
+        for d in session.decisions
+        if d.id not in levels
+    ]
     text = [
         "We conducted a specification curve (multiverse) analysis (Simonsohn, Simmons & "
         f"Nelson, 2020) of the association between {session.x} and {session.y}, "
         f"using {MODEL_NAMES.get(session.family or '', 'regression')}."
     ]
+    if p := levels.get("level_x"):
+        text.append(f"The estimate compares {session.x} = {p['value']} with {p['other']}.")
+    if p := levels.get("level_y"):
+        text.append(f"The outcome {session.y} = {p['value']} was counted as 1, {p['other']} as 0.")
     if forks:
         text.append(f"Specifications varied {_join(forks)}, giving {n_specs} specifications.")
     else:
