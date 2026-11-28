@@ -1,0 +1,503 @@
+worker,religiosity,fertility_F1_NMO1,fertility_F2_NMO1,fertility_F3_NMO1,fertility_F4_NMO1,fertility_F5_NMO1,fertility_F1_NMO2,fertility_F2_NMO2,fertility_F3_NMO2,fertility_F4_NMO2,fertility_F5_NMO2,fertility_F1_NMO3,fertility_F2_NMO3,fertility_F3_NMO3,fertility_F4_NMO3,fertility_F5_NMO3,status_R1,status_R2,status_R3,keep_computed_25_35,keep_reported_25_35,keep_certain
+1,7.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+2,7.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+3,4.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+4,7.0,,,high,low,high,,,high,low,high,high,high,high,high,high,partnered,partnered,partnered,no,no,yes
+5,7.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,no,no
+6,9.0,,low,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+7,6.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+8,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,no,no,yes
+9,7.0,high,high,,high,low,,,,,,,high,,low,low,single,single,single,no,no,no
+10,6.0,high,high,high,high,high,high,high,high,high,high,,high,,low,low,partnered,partnered,partnered,yes,yes,no
+11,5.0,,high,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+12,7.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+13,9.0,,,,low,low,,high,,low,low,,,,,,partnered,partnered,partnered,yes,yes,yes
+14,3.6666666667,,high,,low,low,,,,low,low,,high,,low,low,partnered,partnered,partnered,no,yes,yes
+15,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,no,yes,yes
+16,8.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,yes
+17,5.0,high,high,,high,low,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+18,9.0,,,,low,low,high,high,,low,low,,,,low,low,single,single,single,yes,yes,yes
+19,1.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+20,5.6666666667,,,,low,low,high,high,high,high,high,high,high,,low,low,single,single,single,yes,no,no
+21,9.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+22,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+23,1.0,high,high,,low,low,,,,,,high,high,high,high,high,partnered,partnered,partnered,yes,no,yes
+24,4.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+25,1.0,low,low,low,low,low,,,,,,,low,,low,low,single,partnered,left out,yes,no,yes
+26,8.6666666667,,low,,low,low,,low,,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+27,9.0,,,high,low,high,,,,,,,,high,low,high,partnered,partnered,partnered,yes,no,yes
+28,9.0,,high,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+29,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,no
+30,9.0,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+31,7.6666666667,,high,,low,low,high,high,,low,low,high,high,,low,low,single,partnered,left out,yes,yes,yes
+32,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+33,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+34,2.3333333333,,low,,low,low,,,,low,low,,low,,low,low,single,partnered,left out,yes,yes,no
+35,2.3333333333,low,low,low,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,no,yes,yes
+36,2.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+37,6.6666666667,low,low,low,low,low,,,,low,low,low,low,low,low,low,single,partnered,left out,yes,no,no
+38,5.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+39,1.3333333333,,,high,low,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+40,1.6666666667,low,low,high,low,high,,,,,,low,low,low,low,low,single,single,single,no,no,yes
+41,2.0,,high,,low,low,low,low,low,low,low,,,,low,low,single,partnered,left out,yes,no,no
+42,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+43,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,no
+44,6.3333333333,,low,,low,low,,,,,,low,low,low,low,low,single,partnered,left out,yes,no,yes
+45,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+46,8.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,single,single,single,yes,yes,no
+47,3.0,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,no
+48,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+49,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,no,no
+50,7.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+51,9.0,,,high,low,high,,,,,,low,low,low,low,low,single,single,single,no,no,yes
+52,2.0,,high,,low,low,,,,,,,,,low,low,partnered,partnered,partnered,yes,no,no
+53,8.6666666667,low,low,low,low,low,,,,,,,low,,low,low,single,single,single,yes,no,yes
+54,8.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+55,5.0,high,high,,high,low,,,,,,high,high,,high,low,partnered,partnered,partnered,yes,no,no
+56,9.0,high,high,high,high,high,,,,,,high,high,high,high,high,single,partnered,left out,yes,no,yes
+57,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+58,8.6666666667,,,high,low,high,,,high,low,high,,,high,low,high,partnered,partnered,partnered,yes,yes,no
+59,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,no
+60,6.6666666667,low,low,low,low,low,,,,,,,low,,low,low,single,single,single,yes,no,yes
+61,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+62,4.3333333333,,low,,low,low,,,,,,,low,,low,low,partnered,partnered,partnered,yes,no,yes
+63,9.0,,low,,low,low,,,,,,low,low,low,low,low,single,single,single,no,no,yes
+64,6.3333333333,,,,low,low,,,,,,high,high,high,high,high,partnered,partnered,partnered,yes,no,yes
+65,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+66,9.0,,low,,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,no,yes,yes
+67,7.6666666667,high,high,,high,low,high,high,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+68,1.6666666667,high,high,,low,low,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+69,7.0,low,low,low,low,low,,low,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+70,6.0,,,,low,low,,high,,low,low,high,high,high,high,high,partnered,partnered,partnered,no,yes,yes
+71,4.0,,low,,low,low,,low,,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+72,4.0,low,low,low,low,low,,,,low,low,,low,,low,low,single,single,single,no,no,no
+73,9.0,low,low,low,low,low,,,,,,,,,,,single,partnered,left out,yes,no,no
+74,2.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+75,8.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,single,single,single,yes,no,yes
+76,8.6666666667,,,,low,low,high,high,,low,low,high,high,,low,low,single,single,single,yes,yes,yes
+77,1.0,,high,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,no,yes
+78,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+79,5.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+80,8.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+81,7.6666666667,,low,,low,low,,,,low,low,,,,,,partnered,partnered,partnered,yes,yes,yes
+82,5.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+83,5.0,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,partnered,partnered,partnered,yes,yes,yes
+84,1.3333333333,high,high,high,high,high,,,,,,,,,low,low,single,single,single,yes,no,no
+85,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+86,7.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,no
+87,3.0,,low,,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,no
+88,8.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+89,1.0,high,high,high,high,high,high,high,high,high,high,high,high,,high,low,partnered,partnered,partnered,yes,yes,yes
+90,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+91,1.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+92,9.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+93,8.6666666667,,,high,low,high,,,high,low,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+94,2.0,,,,low,low,,,,,,,,,low,low,single,single,single,yes,no,no
+95,7.6666666667,low,low,low,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+96,5.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,no,yes
+97,6.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+98,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,no
+99,7.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,single,partnered,left out,yes,yes,yes
+100,8.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+101,9.0,,low,,low,low,low,low,low,low,low,,,high,low,high,single,partnered,left out,no,yes,yes
+102,9.0,,,,low,low,high,high,high,high,high,,high,,low,low,partnered,partnered,partnered,yes,no,yes
+103,5.3333333333,,,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+104,1.0,low,low,low,low,low,,,,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+105,5.0,high,high,high,high,high,,,high,low,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+106,9.0,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+107,8.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+108,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+109,1.0,,,high,low,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+110,8.3333333333,low,low,high,low,high,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+111,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+112,8.6666666667,,,,low,low,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,yes,no,yes
+113,6.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,no
+114,1.0,high,high,high,high,high,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,no,yes,no
+115,3.6666666667,low,low,low,low,low,,,,,,high,high,high,high,high,single,partnered,left out,yes,no,no
+116,6.6666666667,,low,,low,low,low,low,low,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+117,7.6666666667,high,high,,high,low,,,,,,high,high,high,high,high,single,single,single,yes,no,yes
+118,8.0,,high,,low,low,,,,,,high,high,high,high,high,single,single,single,no,no,yes
+119,6.3333333333,,,,low,low,high,high,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+120,1.0,high,high,high,high,high,low,low,low,low,low,low,low,low,low,low,single,single,single,no,yes,no
+121,7.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+122,9.0,low,low,low,low,low,,,,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+123,3.3333333333,,,high,low,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+124,3.6666666667,high,high,high,high,high,,,high,low,high,,,high,low,high,partnered,partnered,partnered,yes,yes,no
+125,7.3333333333,high,high,high,high,high,,,high,low,high,,,high,low,high,single,partnered,left out,yes,yes,yes
+126,9.0,,,high,low,high,high,high,,high,low,,,,low,low,partnered,partnered,partnered,no,yes,no
+127,8.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+128,1.0,high,high,high,high,high,high,high,high,high,high,,,,,,single,single,single,yes,yes,yes
+129,8.6666666667,high,high,high,high,high,,high,,low,low,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+130,1.0,,low,,low,low,,,,low,low,,,,,,single,partnered,left out,yes,yes,yes
+131,3.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+132,6.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+133,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,no
+134,2.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+135,3.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+136,8.0,,low,,low,low,low,low,low,low,low,,low,,low,low,partnered,partnered,partnered,no,yes,no
+137,9.0,,low,,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,no
+138,9.0,,,high,low,high,,,,,,,,,low,low,partnered,partnered,partnered,no,no,no
+139,1.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+140,2.0,high,high,high,high,high,,,,,,high,high,high,high,high,partnered,partnered,partnered,yes,no,no
+141,7.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,no
+142,2.3333333333,high,high,high,high,high,high,high,,low,low,high,high,,low,low,single,partnered,left out,yes,no,yes
+143,8.6666666667,high,high,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,no
+144,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+145,1.0,high,high,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+146,2.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+147,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+148,7.6666666667,high,high,,high,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+149,1.0,high,high,high,high,high,high,high,high,high,high,high,high,,high,low,single,single,single,yes,yes,no
+150,8.6666666667,,,,low,low,,high,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+151,1.3333333333,,,high,low,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+152,4.0,,high,,low,low,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+153,9.0,high,high,high,high,high,,,high,low,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+154,8.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+155,1.6666666667,,,high,low,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,no
+156,1.0,high,high,high,high,high,high,high,,high,low,high,high,high,high,high,single,partnered,left out,yes,yes,no
+157,9.0,,low,,low,low,,,,,,low,low,low,low,low,single,single,single,no,no,no
+158,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+159,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+160,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,no
+161,1.0,low,low,high,low,high,low,low,high,low,high,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+162,1.0,high,high,high,high,high,,,,low,low,high,high,high,high,high,single,partnered,left out,no,yes,yes
+163,4.6666666667,,,high,low,high,low,low,low,low,low,,,high,low,high,partnered,partnered,partnered,yes,yes,no
+164,6.3333333333,,,,low,low,,,,,,,,,,,single,single,single,yes,no,yes
+165,8.3333333333,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+166,6.6666666667,low,low,low,low,low,,,,,,,,high,low,high,single,single,single,yes,no,no
+167,9.0,low,low,low,low,low,,,,,,,low,,low,low,single,single,single,yes,no,no
+168,9.0,,high,,low,low,high,high,,high,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+169,1.0,low,low,high,low,high,low,low,high,low,high,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+170,3.3333333333,low,low,low,low,low,,,,,,low,low,low,low,low,single,partnered,left out,yes,no,no
+171,5.0,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,partnered,partnered,partnered,yes,yes,yes
+172,9.0,high,high,high,high,high,,,,,,,,,,,partnered,partnered,partnered,no,no,yes
+173,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,no,no,yes
+174,7.6666666667,low,low,low,low,low,,,,,,,,high,low,high,single,single,single,yes,no,no
+175,5.3333333333,high,high,high,high,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+176,5.3333333333,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+177,1.0,,high,,low,low,high,high,,low,low,,,,low,low,single,single,single,yes,no,yes
+178,3.3333333333,,low,,low,low,,low,,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+179,3.0,high,high,high,high,high,high,high,high,high,high,,,,low,low,single,single,single,yes,yes,no
+180,7.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+181,1.0,,low,,low,low,,low,,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+182,9.0,,low,,low,low,,low,,low,low,low,low,low,low,low,single,partnered,left out,no,no,yes
+183,5.6666666667,high,high,high,high,high,,,,,,high,high,high,high,high,partnered,partnered,partnered,yes,no,no
+184,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,no
+185,6.6666666667,high,high,high,high,high,high,high,high,high,high,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+186,9.0,,,high,low,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,no
+187,7.3333333333,low,low,high,low,high,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+188,7.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+189,3.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,single,partnered,left out,yes,no,no
+190,9.0,high,high,high,high,high,high,high,high,high,high,high,high,,high,low,partnered,partnered,partnered,yes,yes,no
+191,5.6666666667,high,high,high,high,high,high,high,,low,low,high,high,high,high,high,partnered,partnered,partnered,no,yes,no
+192,7.3333333333,low,low,high,low,high,low,low,high,low,high,low,low,high,low,high,partnered,partnered,partnered,yes,yes,yes
+193,9.0,,,,low,low,,,,,,high,high,high,high,high,single,single,single,no,no,no
+194,1.0,high,high,high,high,high,,,,,,,,high,low,high,single,partnered,left out,yes,no,yes
+195,5.3333333333,high,high,,low,low,high,high,high,high,high,,high,,low,low,single,single,single,yes,yes,no
+196,9.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+197,8.0,high,high,high,high,high,,,,,,,,,low,low,single,single,single,yes,no,no
+198,6.6666666667,low,low,low,low,low,,,,low,low,high,high,high,high,high,partnered,partnered,partnered,no,yes,yes
+199,8.3333333333,,,,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,no,yes,yes
+200,5.0,high,high,,low,low,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+201,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+202,5.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,single,single,single,yes,yes,yes
+203,6.3333333333,low,low,low,low,low,high,high,high,high,high,,,,,,partnered,partnered,partnered,yes,yes,no
+204,7.6666666667,,,,low,low,,high,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+205,8.3333333333,low,low,low,low,low,,low,,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,no
+206,2.0,high,high,high,high,high,,high,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+207,7.6666666667,,,high,low,high,low,low,high,low,high,low,low,high,low,high,single,partnered,left out,yes,yes,yes
+208,1.0,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,partnered,partnered,partnered,yes,yes,no
+209,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+210,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+211,8.3333333333,low,low,low,low,low,,,,low,low,,low,,low,low,single,single,single,yes,yes,no
+212,7.3333333333,,,high,low,high,low,low,high,low,high,low,low,high,low,high,single,partnered,left out,yes,yes,no
+213,9.0,,,,low,low,,,,,,,,,low,low,single,single,single,yes,no,no
+214,9.0,high,high,,high,low,,,,,,,,,low,low,partnered,partnered,partnered,yes,no,no
+215,7.6666666667,low,low,low,low,low,low,low,low,low,low,,low,,low,low,single,partnered,left out,no,yes,yes
+216,8.0,high,high,high,high,high,high,high,high,high,high,,,,,,single,single,single,yes,yes,yes
+217,4.6666666667,low,low,low,low,low,,,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+218,1.0,low,low,low,low,low,low,low,low,low,low,,,,,,single,single,single,yes,yes,yes
+219,7.0,high,high,high,high,high,low,low,high,low,high,,,high,low,high,single,partnered,left out,yes,no,yes
+220,4.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+221,6.0,high,high,high,high,high,,,,,,high,high,high,high,high,single,single,single,yes,no,yes
+222,5.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+223,6.3333333333,,,high,low,high,,,high,low,high,,,high,low,high,single,single,single,yes,yes,yes
+224,1.0,,,high,low,high,high,high,high,high,high,high,high,,low,low,single,single,single,yes,yes,no
+225,8.6666666667,,,high,low,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,no
+226,8.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+227,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+228,1.0,low,low,low,low,low,,,,low,low,,,,,,single,partnered,left out,no,yes,yes
+229,1.0,high,high,,high,low,,high,,low,low,high,high,high,high,high,single,single,single,yes,yes,yes
+230,9.0,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+231,1.6666666667,,,high,low,high,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+232,1.6666666667,high,high,high,high,high,high,high,,high,low,,,,,,single,single,single,no,no,yes
+233,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+234,3.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+235,2.3333333333,low,low,low,low,low,,,high,low,high,low,low,high,low,high,single,partnered,left out,yes,yes,no
+236,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,no
+237,8.3333333333,high,high,high,high,high,,,high,low,high,low,low,low,low,low,single,single,single,yes,yes,yes
+238,4.3333333333,,,high,low,high,,,high,low,high,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+239,7.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,single,partnered,left out,yes,no,no
+240,5.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+241,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+242,6.3333333333,high,high,,high,low,,,high,low,high,high,high,high,high,high,single,single,single,yes,yes,yes
+243,1.0,high,high,high,high,high,high,high,,high,low,high,high,,low,low,partnered,partnered,partnered,yes,yes,no
+244,1.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+245,1.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+246,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+247,9.0,high,high,high,high,high,,,,,,low,low,low,low,low,single,partnered,left out,no,no,no
+248,7.0,,,high,low,high,,,high,low,high,,,high,low,high,partnered,partnered,partnered,yes,yes,no
+249,1.6666666667,,low,,low,low,,low,,low,low,,,,low,low,partnered,partnered,partnered,no,no,yes
+250,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+251,9.0,,,,low,low,,,,,,,high,,low,low,single,single,single,yes,no,no
+252,8.6666666667,,,,low,low,,,,low,low,,,,,,single,single,single,yes,no,yes
+253,8.0,high,high,high,high,high,,,,,,high,high,high,high,high,single,single,single,yes,no,yes
+254,7.6666666667,high,high,,low,low,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+255,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,partnered,left out,yes,no,yes
+256,1.3333333333,,,high,low,high,high,high,high,high,high,,,,,,partnered,partnered,partnered,yes,yes,yes
+257,7.6666666667,,,high,low,high,low,low,high,low,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+258,6.3333333333,low,low,low,low,low,,low,,low,low,,low,,low,low,partnered,partnered,partnered,no,no,yes
+259,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+260,5.0,,high,,low,low,high,high,,low,low,high,high,,high,low,single,single,single,yes,yes,yes
+261,9.0,low,low,low,low,low,,,,,,high,high,high,high,high,single,single,single,yes,no,no
+262,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+263,6.3333333333,low,low,low,low,low,,low,,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,no
+264,7.3333333333,,low,,low,low,,,,low,low,,,,,,partnered,partnered,partnered,yes,yes,yes
+265,6.0,high,high,,low,low,high,high,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+266,6.3333333333,high,high,high,high,high,high,high,high,high,high,,,,,,single,single,single,yes,yes,yes
+267,9.0,low,low,high,low,high,low,low,high,low,high,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+268,4.3333333333,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,no
+269,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,yes
+270,8.3333333333,high,high,high,high,high,high,high,high,high,high,,,,,,partnered,partnered,partnered,yes,yes,yes
+271,4.3333333333,,,high,low,high,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+272,5.3333333333,low,low,low,low,low,,low,,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+273,1.0,,,,low,low,,low,,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+274,7.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+275,2.6666666667,high,high,high,high,high,,,,,,high,high,,high,low,single,partnered,left out,yes,no,yes
+276,4.0,,,high,low,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,no
+277,1.0,high,high,,high,low,,,,,,high,high,,low,low,single,partnered,left out,yes,no,yes
+278,6.0,,,high,low,high,,,,,,high,high,high,high,high,single,partnered,left out,yes,no,no
+279,8.3333333333,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+280,2.0,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,no
+281,3.0,,low,,low,low,,low,,low,low,,low,,low,low,single,partnered,left out,yes,yes,no
+282,1.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,no
+283,3.6666666667,low,low,low,low,low,,,,low,low,low,low,low,low,low,single,partnered,left out,no,yes,no
+284,9.0,high,high,high,high,high,,,,,,,low,,low,low,partnered,partnered,partnered,no,no,no
+285,8.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+286,9.0,low,low,low,low,low,,,,,,,,,,,partnered,partnered,partnered,yes,no,yes
+287,7.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+288,7.3333333333,low,low,low,low,low,,low,,low,low,,low,,low,low,single,partnered,left out,yes,yes,yes
+289,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+290,8.3333333333,high,high,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,no,yes,yes
+291,6.0,,,,low,low,high,high,high,high,high,high,high,,high,low,partnered,partnered,partnered,no,yes,yes
+292,5.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+293,1.0,high,high,high,high,high,,,,low,low,,,,low,low,partnered,partnered,partnered,no,yes,yes
+294,1.0,,,high,low,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+295,1.3333333333,high,high,high,high,high,high,high,high,high,high,high,high,,high,low,partnered,partnered,partnered,yes,yes,yes
+296,2.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+297,2.0,high,high,high,high,high,high,high,high,high,high,high,high,,high,low,partnered,partnered,partnered,yes,yes,no
+298,9.0,high,high,high,high,high,high,high,,high,low,high,high,,high,low,partnered,partnered,partnered,yes,yes,no
+299,1.0,,,,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,yes
+300,6.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,no,yes,no
+301,9.0,,,,low,low,,high,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+302,6.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+303,7.6666666667,high,high,high,high,high,high,high,high,high,high,low,low,high,low,high,partnered,partnered,partnered,yes,yes,yes
+304,2.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+305,6.3333333333,low,low,low,low,low,low,low,low,low,low,,,high,low,high,single,partnered,left out,yes,yes,yes
+306,5.0,low,low,low,low,low,,,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+307,8.6666666667,,low,,low,low,low,low,low,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+308,9.0,high,high,high,high,high,,,,,,,,,low,low,partnered,partnered,partnered,no,no,no
+309,8.3333333333,low,low,low,low,low,,low,,low,low,,low,,low,low,single,partnered,left out,yes,yes,yes
+310,4.6666666667,,low,,low,low,,,,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,no
+311,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+312,4.0,high,high,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+313,8.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+314,1.0,low,low,low,low,low,,,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+315,8.0,high,high,,high,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+316,9.0,high,high,,high,low,,,,,,high,high,,high,low,partnered,partnered,partnered,yes,no,yes
+317,1.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+318,1.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,no,yes,no
+319,1.0,low,low,low,low,low,low,low,low,low,low,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+320,2.6666666667,,,high,low,high,,,,,,high,high,high,high,high,single,single,single,yes,no,no
+321,2.3333333333,,,,low,low,high,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+322,8.6666666667,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+323,1.0,,high,,low,low,high,high,,low,low,,,,low,low,single,partnered,left out,yes,yes,no
+324,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+325,8.6666666667,,low,,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,no,yes,no
+326,5.0,,,high,low,high,low,low,low,low,low,low,low,high,low,high,single,partnered,left out,yes,yes,yes
+327,5.6666666667,low,low,low,low,low,,,high,low,high,low,low,high,low,high,partnered,partnered,partnered,yes,yes,no
+328,7.0,,,high,low,high,,,,,,high,high,high,high,high,single,single,single,yes,no,yes
+329,9.0,low,low,low,low,low,low,low,low,low,low,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+330,1.0,,high,,low,low,,,high,low,high,high,high,high,high,high,single,single,single,yes,no,yes
+331,4.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+332,6.3333333333,,high,,low,low,,high,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,no
+333,9.0,low,low,low,low,low,low,low,low,low,low,,,high,low,high,single,partnered,left out,yes,no,yes
+334,8.3333333333,high,high,high,high,high,,,,low,low,high,high,,high,low,single,single,single,no,yes,yes
+335,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+336,9.0,,,,low,low,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,yes,yes,no
+337,1.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+338,8.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+339,3.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+340,5.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+341,6.6666666667,low,low,low,low,low,,,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+342,7.0,low,low,high,low,high,,,,,,low,low,low,low,low,single,single,single,yes,no,yes
+343,5.6666666667,low,low,high,low,high,,,high,low,high,high,high,high,high,high,single,single,single,yes,yes,yes
+344,8.3333333333,,,,low,low,,high,,low,low,,high,,low,low,single,single,single,yes,yes,yes
+345,2.6666666667,,low,,low,low,low,low,low,low,low,,low,,low,low,single,single,single,yes,yes,yes
+346,3.6666666667,high,high,high,high,high,high,high,,high,low,high,high,,low,low,single,single,single,yes,yes,yes
+347,4.0,,,,low,low,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,no
+348,5.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+349,1.0,,high,,low,low,high,high,,low,low,high,high,,high,low,single,partnered,left out,yes,yes,no
+350,8.6666666667,,,high,low,high,high,high,high,high,high,high,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+351,3.6666666667,low,low,low,low,low,low,low,low,low,low,,,,,,single,partnered,left out,yes,yes,yes
+352,1.0,high,high,,high,low,,high,,low,low,,,,low,low,single,single,single,yes,yes,yes
+353,3.6666666667,,,high,low,high,,,,,,,high,,low,low,partnered,partnered,partnered,yes,no,yes
+354,9.0,high,high,high,high,high,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+355,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+356,1.0,low,low,low,low,low,low,low,low,low,low,,low,,low,low,single,partnered,left out,no,no,no
+357,1.0,,,,low,low,,,,low,low,,low,,low,low,single,partnered,left out,yes,yes,yes
+358,8.3333333333,,high,,low,low,,,,,,,,,low,low,partnered,partnered,partnered,no,no,yes
+359,6.0,,,,low,low,high,high,,low,low,,,,low,low,single,single,single,yes,yes,yes
+360,2.6666666667,,high,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+361,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,no,no,yes
+362,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,no
+363,6.0,low,low,low,low,low,low,low,low,low,low,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+364,9.0,,,,low,low,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,no,yes,yes
+365,2.0,,,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+366,5.0,high,high,high,high,high,high,high,,high,low,high,high,,high,low,single,partnered,left out,yes,yes,yes
+367,6.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+368,9.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+369,3.0,low,low,high,low,high,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+370,2.0,,,,low,low,,,,low,low,,,,,,single,partnered,left out,yes,yes,yes
+371,9.0,,,high,low,high,,,high,low,high,,,high,low,high,single,single,single,yes,yes,yes
+372,6.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+373,8.3333333333,,high,,low,low,high,high,high,high,high,,high,,low,low,single,single,single,yes,no,yes
+374,3.3333333333,low,low,high,low,high,,,,,,,,high,low,high,partnered,partnered,partnered,yes,no,yes
+375,2.3333333333,low,low,low,low,low,,low,,low,low,,,,low,low,single,partnered,left out,no,yes,yes
+376,8.6666666667,high,high,high,high,high,high,high,high,high,high,,,,low,low,partnered,partnered,partnered,yes,yes,no
+377,9.0,high,high,high,high,high,low,low,low,low,low,high,high,high,high,high,partnered,partnered,partnered,yes,no,yes
+378,3.0,low,low,low,low,low,low,low,low,low,low,low,low,high,low,high,single,partnered,left out,yes,yes,no
+379,8.0,low,low,low,low,low,low,low,low,low,low,high,high,high,high,high,single,partnered,left out,yes,no,yes
+380,9.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+381,1.0,,,,low,low,high,high,high,high,high,,,,,,partnered,partnered,partnered,no,yes,yes
+382,5.6666666667,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+383,6.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+384,8.6666666667,,low,,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+385,1.0,,,high,low,high,,,,,,low,low,low,low,low,single,single,single,yes,no,yes
+386,7.6666666667,high,high,high,high,high,high,high,high,high,high,,,,low,low,single,single,single,yes,yes,yes
+387,5.3333333333,,low,,low,low,,,,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+388,2.6666666667,high,high,,low,low,high,high,,low,low,,,,low,low,single,single,single,yes,yes,yes
+389,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+390,2.3333333333,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+391,1.0,,,,low,low,,,,,,,,,low,low,single,partnered,left out,yes,no,yes
+392,9.0,high,high,,low,low,high,high,,low,low,,,,,,single,partnered,left out,yes,yes,yes
+393,9.0,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+394,8.3333333333,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+395,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,yes
+396,3.6666666667,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+397,8.6666666667,low,low,high,low,high,low,low,high,low,high,,,,,,single,partnered,left out,yes,yes,yes
+398,7.3333333333,,,,low,low,high,high,high,high,high,high,high,high,high,high,single,single,single,no,yes,yes
+399,2.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,yes
+400,1.0,high,high,,high,low,high,high,,low,low,high,high,,high,low,single,partnered,left out,yes,yes,yes
+401,9.0,high,high,high,high,high,high,high,high,high,high,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+402,9.0,,,,low,low,,,,,,high,high,,high,low,partnered,partnered,partnered,no,no,yes
+403,8.3333333333,high,high,high,high,high,,,,,,high,high,,high,low,partnered,partnered,partnered,yes,no,yes
+404,1.0,low,low,low,low,low,low,low,low,low,low,,low,,low,low,partnered,partnered,partnered,yes,yes,yes
+405,9.0,,,high,low,high,high,high,high,high,high,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+406,6.3333333333,high,high,high,high,high,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+407,9.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,no,yes,yes
+408,8.0,,,,low,low,high,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+409,8.3333333333,,,,low,low,,,,,,,,,low,low,partnered,partnered,partnered,yes,no,yes
+410,1.0,high,high,,low,low,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+411,9.0,,high,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+412,8.6666666667,high,high,high,high,high,,,high,low,high,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+413,5.3333333333,low,low,low,low,low,,low,,low,low,,low,,low,low,single,partnered,left out,yes,yes,yes
+414,3.3333333333,high,high,,high,low,,,,low,low,,,,,,single,single,single,yes,yes,yes
+415,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+416,8.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,no
+417,7.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+418,8.6666666667,low,low,low,low,low,low,low,low,low,low,,,,,,partnered,partnered,partnered,yes,yes,yes
+419,7.6666666667,high,high,high,high,high,high,high,high,high,high,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+420,2.3333333333,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+421,3.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+422,7.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+423,5.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,yes
+424,9.0,high,high,high,high,high,,,,,,,,,,,partnered,partnered,partnered,no,no,yes
+425,7.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,no,no,no
+426,6.6666666667,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+427,2.0,low,low,low,low,low,,,,,,low,low,high,low,high,single,partnered,left out,yes,no,yes
+428,5.0,,,high,low,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+429,9.0,high,high,high,high,high,high,high,high,high,high,,,high,low,high,single,single,single,yes,yes,yes
+430,8.6666666667,,low,,low,low,,low,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,no
+431,1.0,,high,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+432,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+433,2.3333333333,,,,low,low,,,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+434,9.0,low,low,low,low,low,,,,low,low,,low,,low,low,single,partnered,left out,yes,yes,yes
+435,9.0,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+436,4.3333333333,high,high,high,high,high,low,low,low,low,low,,high,,low,low,single,partnered,left out,yes,no,yes
+437,8.0,high,high,,high,low,high,high,high,high,high,high,high,,low,low,single,single,single,yes,yes,yes
+438,4.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,yes
+439,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+440,7.0,,,,low,low,high,high,,high,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+441,9.0,,,high,low,high,low,low,low,low,low,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+442,1.0,low,low,low,low,low,,,,,,,,,,,single,single,single,yes,no,no
+443,9.0,low,low,low,low,low,low,low,high,low,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+444,8.6666666667,,,,low,low,,high,,low,low,,,,,,single,partnered,left out,yes,yes,yes
+445,3.3333333333,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,yes
+446,1.0,low,low,low,low,low,,,,,,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+447,1.0,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,yes,yes,yes
+448,9.0,,,high,low,high,,,high,low,high,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+449,9.0,high,high,high,high,high,low,low,low,low,low,low,low,high,low,high,single,single,single,yes,yes,yes
+450,8.3333333333,low,low,low,low,low,low,low,high,low,high,low,low,low,low,low,single,single,single,yes,yes,yes
+451,6.0,low,low,high,low,high,low,low,high,low,high,,,high,low,high,single,single,single,yes,yes,yes
+452,5.0,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,yes,yes
+453,3.0,,,,low,low,low,low,low,low,low,,,high,low,high,single,partnered,left out,no,no,no
+454,9.0,,high,,low,low,,,,,,,,,,,single,partnered,left out,yes,no,yes
+455,2.0,low,low,high,low,high,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,no
+456,9.0,,,,low,low,,,,,,high,high,,low,low,partnered,partnered,partnered,yes,no,yes
+457,1.3333333333,,,,low,low,,,,low,low,,,,low,low,single,single,single,yes,yes,yes
+458,7.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,single,single,yes,yes,no
+459,9.0,,,,low,low,,,,low,low,high,high,,high,low,single,partnered,left out,yes,yes,yes
+460,1.0,,,high,low,high,,,,,,,,high,low,high,partnered,partnered,partnered,yes,no,no
+461,8.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+462,6.3333333333,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+463,6.6666666667,,,,low,low,,,,,,,,,low,low,partnered,partnered,partnered,yes,no,no
+464,9.0,low,low,low,low,low,,low,,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+465,9.0,high,high,high,high,high,,,high,low,high,high,high,high,high,high,single,partnered,left out,yes,yes,yes
+466,1.0,high,high,,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,no
+467,9.0,,,high,low,high,,,,,,,,high,low,high,partnered,partnered,partnered,yes,no,yes
+468,2.6666666667,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,no,no,yes
+469,4.3333333333,,,,low,low,,,,low,low,,,,low,low,single,partnered,left out,no,no,yes
+470,5.6666666667,high,high,high,high,high,,,,,,high,high,high,high,high,partnered,partnered,partnered,no,no,yes
+471,7.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,no,yes,no
+472,6.3333333333,,,,low,low,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,no,yes,yes
+473,1.0,,,,low,low,,low,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+474,5.6666666667,high,high,,high,low,high,high,,high,low,high,high,high,high,high,partnered,partnered,partnered,yes,yes,yes
+475,7.6666666667,low,low,low,low,low,,,,,,,,,low,low,partnered,partnered,partnered,no,no,no
+476,5.3333333333,,low,,low,low,,low,,low,low,,low,,low,low,single,single,single,yes,yes,no
+477,3.6666666667,,,,low,low,,,,low,low,,,,low,low,partnered,partnered,partnered,no,yes,yes
+478,2.0,low,low,low,low,low,,,high,low,high,,,high,low,high,single,partnered,left out,yes,yes,yes
+479,8.3333333333,low,low,low,low,low,,,,,,low,low,low,low,low,single,single,single,yes,no,no
+480,9.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,no
+481,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,no,no,no
+482,4.6666666667,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,no
+483,9.0,low,low,low,low,low,low,low,low,low,low,high,high,high,high,high,single,partnered,left out,no,yes,no
+484,9.0,low,low,low,low,low,high,high,high,high,high,,,high,low,high,partnered,partnered,partnered,yes,yes,yes
+485,5.0,,high,,low,low,,high,,low,low,,high,,low,low,partnered,partnered,partnered,yes,yes,yes
+486,1.3333333333,high,high,,low,low,high,high,high,high,high,,high,,low,low,single,single,single,yes,yes,no
+487,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,partnered,left out,yes,yes,no
+488,5.3333333333,,high,,low,low,,,,low,low,,,,,,single,single,single,yes,yes,no
+489,7.6666666667,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,partnered,partnered,partnered,yes,yes,no
+490,8.6666666667,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,yes,no,no
+491,5.0,,,,low,low,,high,,low,low,,,,low,low,partnered,partnered,partnered,yes,yes,no
+492,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+493,8.3333333333,low,low,low,low,low,,low,,low,low,low,low,high,low,high,partnered,partnered,partnered,yes,no,no
+494,9.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,single,single,single,yes,yes,yes
+495,8.6666666667,low,low,low,low,low,,,,low,low,,low,,low,low,single,single,single,no,yes,no
+496,1.0,,low,,low,low,,,,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,yes,yes
+497,9.0,high,high,,high,low,high,high,,high,low,high,high,,high,low,single,single,single,yes,yes,yes
+498,1.0,low,low,low,low,low,low,low,low,low,low,low,low,low,low,low,partnered,partnered,partnered,yes,no,yes
+499,2.0,high,high,high,high,high,high,high,high,high,high,high,high,high,high,high,single,partnered,left out,yes,yes,no
+500,8.3333333333,low,low,low,low,low,low,low,high,low,high,low,low,high,low,high,single,single,single,yes,yes,yes
+501,1.0,,,,low,low,high,high,high,high,high,,,,low,low,single,partnered,left out,no,yes,yes
+502,1.0,high,high,high,high,high,,,,,,high,high,,low,low,partnered,partnered,partnered,yes,no,yes
