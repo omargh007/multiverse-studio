@@ -10,7 +10,7 @@ About 45 minutes, in person. You answer a few questions about a small made-up da
 
 ## What we record
 - Your time on each task, your answers and your ratings.
-- Your main area in general words, whether you have taken a statistics course, and how much you have used Excel.
+- Your main area in general words, whether you have taken a statistics course, and how much you have used Excel and SPSS.
 - Written notes about your comments.
 
 We record no audio, no video and no screen capture. Your name appears only on this form, which is kept on paper and apart from the results. Results are filed under a code. After the withdrawal date below we remove the code from this form, so your results can no longer be linked to you.

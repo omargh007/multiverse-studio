@@ -32,3 +32,6 @@ Thumbs.db
 # User sessions / exports created while testing
 *.msession
 exports/
+
+# PSPP data files, made by docs/usability/make_sav.sps
+docs/usability/data/*.sav
