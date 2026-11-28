@@ -82,3 +82,42 @@ def test_importance_finds_the_decision_that_matters():
     assert api.decision_importance([], decs) == {"A": 0.0, "B": 0.0}
     flat = [make_result(i, 1.0, 0.01, choices={"A": "x", "B": "p"}) for i in range(3)]
     assert api.decision_importance(flat, decs)["A"] == 0.0
+
+
+def _mix(n_negative, n_positive):
+    estimates = [-0.6] * n_negative + [0.32] * n_positive
+    return [make_result(i, e, 0.01) for i, e in enumerate(estimates)]
+
+
+@pytest.mark.parametrize(
+    "negative, positive, reported, says",
+    [
+        (9, 0, 0.3, "None of the 9 fair analyses points the same way as the reported +0.3"),
+        (9, 3, 0.3, "Only 3 of the 12 fair analyses point the same way as the reported +0.3"),
+        (0, 9, -0.3, "None of the 9 fair analyses points the same way as the reported -0.3"),
+    ],
+)
+def test_cherry_pick_flags_a_report_that_goes_against_most_analyses(
+    negative, positive, reported, says
+):
+    check = api.cherry_pick_check(_mix(negative, positive), reported)
+    assert check.flagged and says in check.explanation
+    assert "opposite direction" in check.explanation and "Check the sign" in check.explanation
+    assert "stronger than" not in check.explanation and "weaker" not in check.explanation
+
+
+def test_cherry_pick_does_not_call_an_even_split_opposite():
+    check = api.cherry_pick_check(_mix(6, 6), 0.3)
+    assert not check.flagged and "opposite" not in check.explanation
+
+
+def test_results_text_does_not_call_an_opposite_report_stronger():
+    results = _mix(9, 3)
+    s = Session(y="y", x="x", family="linear", results=results)
+    s.verdict = api.summarize(results)
+    s.cherry_pick = api.cherry_pick_check(results, 0.3)
+    text = api.results_paragraph(s)
+    assert "opposite sign to 9 of 12 retained specifications" in text
+    assert "exceeded" not in text
+    s.cherry_pick = api.cherry_pick_check(results, -2.0)
+    assert "exceeded" in api.results_paragraph(s)

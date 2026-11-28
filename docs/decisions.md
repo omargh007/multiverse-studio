@@ -65,3 +65,6 @@ The interface was rebuilt with **Streamlit** instead of CustomTkinter (November 
 
 ## D-9: Two-word columns
 When X or Y holds exactly two words, one is counted as 1 and the effect describes it against the other. The choice is stored as a decision with a **single** option (`level_x` / `level_y`, transform `is`): the two codings are mirror images, so running both in one multiverse would be meaningless. It is therefore part of the plan fingerprint, the script and the saved analysis. The default is the alphabetically last word, which keeps earlier saved analyses unchanged.
+
+## D-10: Cherry-pick check and direction
+When more than half of the valid universes have the opposite sign to the reported effect, the check is flagged and says how many agree and how many disagree. "Stronger" and "weaker" are not used there. An exact half does not count as most. Otherwise the check flags a reported effect in the most favourable 5%.

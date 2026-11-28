@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .cherry import against
 from .specs import count_specs
 from .types import Session
 
@@ -104,9 +105,16 @@ def results_paragraph(session: Session) -> str:
     )
     if session.cherry_pick is not None:
         c = session.cherry_pick
-        text.append(
-            f"A reported estimate of {c.reported_estimate:+.3g} exceeded "
-            f"{c.share_weaker:.0%} of retained specifications"
-            + ("; it lies in the extreme tail of the specification curve." if c.flagged else ".")
-        )
+        opposite, n = against(session.results, c.reported_estimate)
+        if 2 * opposite > n:
+            text.append(
+                f"A reported estimate of {c.reported_estimate:+.3g} had the opposite sign to "
+                f"{opposite} of {n} retained specifications."
+            )
+        else:
+            tail = "; it lies in the extreme tail of the specification curve."
+            text.append(
+                f"A reported estimate of {c.reported_estimate:+.3g} exceeded "
+                f"{c.share_weaker:.0%} of retained specifications" + (tail if c.flagged else ".")
+            )
     return " ".join(text)
