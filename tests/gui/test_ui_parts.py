@@ -20,6 +20,16 @@ def test_tokens_and_css():
     assert "zoom: 1.3" in sheet and dark["panel"] in sheet and "color-scheme: dark" in sheet
 
 
+def test_streamlit_header_does_not_swallow_clicks():
+    """The header lies over the top bar; without this the Display button is dead."""
+    sheet = css()
+    assert '[data-testid="stHeader"] div { pointer-events: none; }' in sheet
+    assert (
+        '[data-testid="stHeader"] button, [data-testid="stHeader"] a { pointer-events: auto; }'
+        in sheet
+    )
+
+
 def test_launch_is_local_and_themed():
     args = streamlit_args(["--server.port", "8600"])
     assert args[0] == "run" and args[1].endswith("app.py")
