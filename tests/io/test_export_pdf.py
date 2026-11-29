@@ -93,7 +93,7 @@ def test_empty_states_and_changed_plan(pages):
     text = _flat(pages)
     assert "No locked plan" in text and "No reported result was entered." in text
     assert "Not checked" in text and "Not answered: kept" in text
-    assert "The plan was changed after results were seen" in text
+    assert "Something changed after results were seen" in text
     assert len(pages) >= 6
 
 

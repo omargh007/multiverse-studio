@@ -850,7 +850,7 @@ def results_view(wb: Workbench) -> None:
     if unchecked(s):
         callout("warning", "Not every comparison was checked.", unchecked_sentence(s))
     if s.notes.strip():
-        callout("warning", "The plan was changed after results were seen.", s.notes.strip())
+        callout("warning", "Something changed after results were seen.", s.notes.strip())
 
     # ---------------------------------------------------------------- curve
     pal = palette(dark)

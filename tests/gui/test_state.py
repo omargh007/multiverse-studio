@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import time
+from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from multiverse_studio.core import api
@@ -316,3 +318,129 @@ def test_number_factor_still_goes_straight_to_the_choices(wb):
 def unit_words_for(wb: Workbench) -> str:
     wb.confirm_choices()
     return unit_words(wb.session)
+
+
+# ------------------------------------------------ reopening when the data changed
+
+
+def saved_run(wb: Workbench, blind: bool) -> bytes:
+    wb.set_blind(blind)
+    plan_collider(wb)
+    run_to_end(wb)
+    return wb.session_text().encode("utf-8")
+
+
+def rewrite_data(path: str, change) -> None:
+    change(pd.read_csv(path)).to_csv(path, index=False)
+
+
+@pytest.mark.parametrize("blind", [True, False])
+def test_reopen_with_changed_data_drops_the_results(wb, tmp_path, blind):
+    saved = saved_run(wb, blind)
+    old_lock = wb.session.blind
+    rewrite_data(wb.session.data_path, lambda df: df.iloc[:-20])
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    s = other.session
+    assert s.results == [] and s.verdict is None and s.blind is None
+    assert other.progress.stage == "idle" and other.ready_to_run()
+    assert other.notice[0] == "warning" and "has changed" in other.notice[1]
+    assert "data file changed" in s.notes and s.profile.n_rows == len(other.df)
+    if blind:
+        assert old_lock.sha256[:16] in s.notes
+    run_to_end(other)
+    assert max(r.n_obs for r in s.results) == len(other.df)
+    if blind:
+        assert s.blind.sha256 != old_lock.sha256
+        assert "after earlier results had already been viewed" in api.methods_paragraph(s)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda df: df.drop(columns="scholarship"),  # a choice needs this column
+        lambda df: df.assign(grade=(df.grade > df.grade.median()).astype(int)),  # now yes/no
+        lambda df: df.assign(grade=df.year.map(lambda y: f"class {y}")),  # now words
+    ],
+)
+def test_reopen_when_the_plan_no_longer_fits(wb, tmp_path, change):
+    saved = saved_run(wb, True)
+    rewrite_data(wb.session.data_path, change)
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert other.session.results == [] and other.session.decisions == []
+    assert other.open_block == "question" and not other.ready_to_run()
+    assert "no longer fits" in other.notice[2]
+    assert other.set_question("study_hours", "sleep_hours") is None  # the way forward works
+    assert other.confirm_choices() and other.confirm_fairness()
+    other.set_run_options(0, 0.05, 1)
+    run_to_end(other)
+    assert other.session.verdict is not None and "data file changed" in other.session.notes
+
+
+def test_reopen_when_the_two_words_changed(wb, tmp_path):
+    trial = pd.DataFrame(
+        {"score": [i % 7 + i / 100 for i in range(60)], "group": ["drug", "placebo"] * 30}
+    )
+    assert wb.load_upload("trial.csv", trial.to_csv(index=False).encode())
+    wb.set_question("score", "group")
+    assert wb.confirm_choices() and wb.confirm_fairness()
+    wb.set_run_options(0, 0.05, 1)
+    run_to_end(wb)
+    saved = wb.session_text().encode("utf-8")
+    rewrite_data(wb.session.data_path, lambda df: df.replace("placebo", "control"))
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert "no longer fits" in other.notice[2] and other.session.decisions == []
+
+
+def test_changed_data_without_results_adds_no_note(wb, tmp_path):
+    plan_collider(wb)
+    saved = wb.session_text().encode("utf-8")
+    rewrite_data(wb.session.data_path, lambda df: df.iloc[:-5])
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert other.session.notes == "" and "has changed" in other.notice[1]
+
+
+@pytest.mark.parametrize("blind", [True, False])
+def test_reopen_with_unchanged_data(wb, tmp_path, blind):
+    saved = saved_run(wb, blind)
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert other.session.results and other.session.notes == ""
+    assert other.notice[0] == "good" and "unchanged" in other.notice[2]
+
+
+def test_old_file_without_a_fingerprint_stays_unchecked(wb, tmp_path):
+    old = json.loads(saved_run(wb, False))
+    del old["data_sha256"]
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", json.dumps(old).encode("utf-8"))
+    assert other.session.results and other.notice[0] == "warning"
+    assert "can't check" in other.notice[2]
+    # saving again must not vouch for data that was never compared with these results
+    assert json.loads(other.session_text())["data_sha256"] is None
+    run_to_end(other)
+    assert json.loads(other.session_text())["data_sha256"]
+
+
+def test_a_changed_upload_does_not_overwrite_the_earlier_copy(wb, tmp_path):
+    first, second = b"a,b\n1,2\n3,4\n5,7\n", b"a,b\n9,9\n8,8\n7,6\n"
+    assert wb.load_upload("study.csv", first)
+    old_path = wb.session.data_path
+    assert wb.load_upload("study.csv", second)
+    new_path = wb.session.data_path
+    assert old_path != new_path and Path(new_path).name == "study.csv"
+    assert Path(old_path).read_bytes() == first and Path(new_path).read_bytes() == second
+    assert wb.load_upload("study.csv", second) and wb.session.data_path == new_path
+    assert wb.load_upload("study.csv", first) and wb.session.data_path == old_path
+
+
+def test_an_example_with_another_seed_keeps_the_earlier_copy(wb):
+    wb.load_example("collider")
+    first = Path(wb.session.data_path)
+    before = first.read_bytes()
+    wb.session.seed += 1
+    wb.load_example("collider")
+    assert Path(wb.session.data_path) != first and first.read_bytes() == before

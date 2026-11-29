@@ -1,12 +1,12 @@
 # Project status
 
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29
 **Presentation:** about 7 December 2026
 
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 187 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 199 tests.
 
 What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 17 known bugs are still open (table below).
 
@@ -28,7 +28,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-10, PRODUCT.md, DESIGN.md, README with screenshots
+- [x] Docs: architecture, decisions D-1 to D-11, PRODUCT.md, DESIGN.md, README with screenshots
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -44,6 +44,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: analyses were called fair before any fairness question was answered (bug 16 below).
 - [x] Case study 1, hurricane names (`examples/hurricanes/`): adapted re-analysis of Jung et al. (2014) after Simonsohn et al. (2020). None of 96 analyses is significant. No negative binomial or interaction terms, so the original interaction claim is not tested. Data from the R package `multiverse` (GPL-3).
 - [x] Case study 2, fertility and religiosity (`examples/fertility/`): adapted re-analysis of Durante et al. (2013) after Steegen et al. (2016), as separate effects for single and partnered women (no interaction terms). Directions mostly stable; 19 of 210 (single) and 78 of 210 (partnered) significant, 14 and 40 of 140 once repeated analyses are removed. Three of 30 run labels change from consistent to fragile without the repeats.
+- [x] Bug fixed: a reopened analysis showed old results over changed data (bug 4 below, decision D-11). A changed file with the same name now gets its own copy. Checked in the app in light and dark mode.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -58,14 +59,14 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: bug 4.
+Next: bug 5.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
 | 3 | Blind-mode claim after results were seen | False statement in exports | Fixed |
 | 1 | Text yes/no factors are coded alphabetically, with no hint which level counts as 1 | Effect can come out reversed | Fixed |
 | 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Fixed |
-| 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Open |
+| 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Fixed |
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Open |
 | 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Open |
 | 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Open |
@@ -85,8 +86,9 @@ Next: bug 4.
 | 21 | "Nobody, not even you, can change the analysis" is not true | False claim | Open |
 | 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Open |
 | 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Open |
+| 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Open |
 
-Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2.
+Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced.
 
 ## To do (priority order)
 
@@ -107,5 +109,6 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 - Text files that are neither UTF-8, UTF-16 nor Windows-1252 (for example Arabic Windows-1256) load with garbled letters; save them as UTF-8.
 - Guardrails depend on the user's answers about causal order.
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
+- The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
 - The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
 - The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.

@@ -10,6 +10,7 @@ One ``Workbench`` lives in each browser session (``st.session_state``).
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from dataclasses import dataclass, field, replace
@@ -20,11 +21,12 @@ import pandas as pd
 
 from ..core import api
 from ..core.choices import PREDICTOR_KINDS
-from ..core.serialize import session_from_dict, session_to_dict
+from ..core.serialize import session_from_dict
 from ..core.specs import count_specs
 from ..core.types import (
     ColumnKind,
     ControlAssessment,
+    DataProfile,
     Decision,
     GuardrailAnswers,
     Session,
@@ -34,6 +36,8 @@ from ..io.export_json import report_dict
 from ..io.export_pdf import render_pdf
 from ..io.export_script import render_script
 from ..io.loaders import SUPPORTED, DataLoadError, load_table
+from ..io.session_store import data_unchanged, file_sha256
+from ..io.session_store import session_text as msession_text
 from .jobs import RunJob
 
 DEFAULT_PERMUTATIONS = 100  # keeps a typical run under a minute
@@ -110,6 +114,10 @@ class Workbench:
     blind_mode: bool = True
     results_seen: bool = False
     """A result has been on screen since the last change recorded in the session notes."""
+    data_sha256: str | None = None
+    """Fingerprint of the data file, taken when it was loaded."""
+    results_unchecked: bool = False
+    """The results came from a reopened file that could not be matched to the data."""
     choices_confirmed: bool = False
     fairness_confirmed: bool = False
     open_block: BlockId | None = "data"
@@ -134,6 +142,8 @@ class Workbench:
         )
         self.suggested, self.ticked, self.picks = [], {}, {}
         self.results_seen = False
+        self.data_sha256 = file_sha256(path) if path else None
+        self.results_unchecked = False
         self.choices_confirmed = self.fairness_confirmed = False
         self.progress = RunProgress()
         self.open_block = "question"
@@ -141,9 +151,8 @@ class Workbench:
 
     def load_example(self, scenario: str) -> None:
         df = api.simulate(scenario, n=300, seed=self.session.seed)  # type: ignore[arg-type]
-        self.data_dir.mkdir(parents=True, exist_ok=True)
-        path = self.data_dir / f"example_{scenario}.csv"
-        df.to_csv(path, index=False)
+        name = f"example_{scenario}.csv"
+        path = self._keep_copy(name, df.to_csv(index=False).encode())
         self.set_data(df, path.name, str(path))
         self.example = scenario
         truth = df.attrs.get("description", "")
@@ -163,9 +172,7 @@ class Workbench:
                 f"'{safe}' is not a supported file. Please use CSV or Excel (.xlsx).",
             )
             return False
-        self.data_dir.mkdir(parents=True, exist_ok=True)
-        path = self.data_dir / safe
-        path.write_bytes(data)
+        path = self._keep_copy(safe, data)
         try:
             df = load_table(path)
         except DataLoadError as exc:
@@ -176,24 +183,39 @@ class Workbench:
         self.notice = (
             "good",
             f"Loaded {safe}: {len(df):,} rows, {df.shape[1]} columns.",
-            f"A copy is kept in {self.data_dir} so the exported script can find it.",
+            f"A copy is kept in {path.parent} so the exported script can find it.",
         )
         return True
 
+    def _keep_copy(self, name: str, data: bytes) -> Path:
+        """Store a data file without overwriting a different one of the same name."""
+        path = self.data_dir / name
+        if path.is_file() and path.read_bytes() != data:
+            path = self.data_dir / hashlib.sha256(data).hexdigest()[:12] / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        return path
+
     def load_session_file(self, name: str, data: bytes) -> bool:
-        """Reopen a saved analysis (.msession). The data file must still exist."""
+        """Reopen a saved analysis (.msession). The data file must still exist.
+
+        If the data file has changed, the plan is opened but the saved results are not.
+        """
         try:
-            s = session_from_dict(json.loads(data.decode("utf-8")))
+            saved = json.loads(data.decode("utf-8"))
+            s = session_from_dict(saved)
             if not s.data_path or not Path(s.data_path).exists():
                 raise ValueError(
                     "The data file used by this analysis was not found at "
                     f"{s.data_path or 'its saved location'}."
                 )
             df = load_table(s.data_path)
+            unchanged = data_unchanged(saved, s.data_path)
         except Exception as exc:
             self.notice = ("critical", f"'{Path(name).name}' could not be opened.", str(exc))
             return False
         self.set_data(df, Path(s.data_path).name, s.data_path)
+        old_profile, new_profile = s.profile, self.session.profile
         self.session = s
         self.suggested = list(s.decisions)
         self.ticked = {d.id: {o.id: True for o in d.options} for d in s.decisions}
@@ -201,9 +223,72 @@ class Workbench:
         self.blind_mode = s.blind is not None
         self.results_seen = bool(s.results)
         self.open_block = None
+        if unchanged is False:
+            self._data_changed(Path(name).name, old_profile, new_profile)
+            return True
         if s.verdict is not None:
             self.progress = RunProgress(total=len(s.results), done=len(s.results), stage="finished")
-        self.notice = ("good", f"Reopened {Path(name).name}.", "")
+        self.results_unchecked = unchanged is None
+        detail = "The data file is unchanged."
+        if unchanged is None:
+            detail = (
+                "It was saved without a data fingerprint, so the app can't check that the "
+                "data file is the same as before."
+            )
+        kind = "warning" if unchanged is None else "good"
+        self.notice = (kind, f"Reopened {Path(name).name}.", detail)
+        return True
+
+    def _data_changed(self, name: str, old: DataProfile | None, new: DataProfile) -> None:
+        """Set the saved results aside and keep as much of the plan as still fits the data."""
+        s = self.session
+        if s.results:
+            lock = ""
+            if s.blind is not None:
+                lock = f" (plan sha256 {s.blind.sha256[:16]}..., locked {s.blind.locked_at})"
+            s.notes += (
+                f"The data file changed after results had been shown{lock}. "
+                "Those results were set aside.\n"
+            )
+        self.results_seen = False  # the note above records it
+        self.invalidate_plan("run")
+        s.reported_estimate = None
+        fits = self._plan_fits(old, new)
+        s.profile = new
+        if not fits:
+            s.y = s.x = s.family = None
+            s.decisions, self.suggested, self.ticked = [], [], {}
+            self.choices_confirmed = self.fairness_confirmed = False
+            self.open_block = "question"
+        advice = (
+            "Check your plan, then run it again."
+            if fits
+            else "The saved plan no longer fits the data, so choose your question again."
+        )
+        self.notice = (
+            "warning",
+            f"The data file has changed since {name} was saved.",
+            f"The saved results are not shown. {advice}",
+        )
+
+    def _plan_fits(self, old: DataProfile | None, new: DataProfile) -> bool:
+        """Can the saved question and choices still be used on the data now loaded?"""
+        s = self.session
+        try:
+            api.validate_question(new, s.y, s.x)
+            model = api.suggest_family(new, s.y)
+            if old is None or model != api.suggest_family(old, s.y):
+                return False  # the outcome is a different kind of value now
+        except (ValueError, KeyError):
+            return False
+        for option in (o for d in s.decisions for o in d.options):
+            columns = [option.params.get("column"), *option.params.get("columns", [])]
+            if any(c is not None and c not in new.names for c in columns):
+                return False
+            if option.params.get("fn") == "is":  # the two words the user chose between
+                words = set(self.df[option.params["column"]].dropna().astype(str))
+                if not words <= {option.params["value"], option.params["other"]}:
+                    return False
         return True
 
     # ============================================================ question
@@ -422,6 +507,7 @@ class Workbench:
         s.blind = None
         s.specs, s.results, s.verdict, s.cherry_pick = [], [], None, None
         self.progress = RunProgress()
+        self.results_unchecked = False
         if from_step == "question":
             self.suggested, self.ticked = [], {}
             s.decisions = []
@@ -451,6 +537,7 @@ class Workbench:
             return
         s = self.session
         s.specs, s.results, s.verdict, s.cherry_pick = [], [], None, None
+        self.results_unchecked = False
         if self.blind_mode and (s.blind is None or not api.verify_plan(s, s.blind)):
             s.blind = api.lock_plan(s)
         params = {
@@ -574,7 +661,8 @@ class Workbench:
         return json.dumps(report_dict(self.session), indent=2)
 
     def session_text(self) -> str:
-        return json.dumps(session_to_dict(self.session), indent=2)
+        sha = None if self.results_unchecked else self.data_sha256
+        return msession_text(self.session, sha)
 
     def pdf_bytes(self) -> bytes:
         return render_pdf(self.session)
