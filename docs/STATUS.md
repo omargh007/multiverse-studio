@@ -8,7 +8,7 @@ Update this file when you finish a task: tick it off and move it to Done.
 ## Where we are
 The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 214 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 15 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, the report, and rehearsing the presentation. 15 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -101,7 +101,7 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
 | 6 | **Windows `.exe`** (optional) | Harder with Streamlit: PyInstaller needs Streamlit's static files and a small launcher script. Test it on a laptop that doesn't have Python. |
 | 7 | **Report / paper** in SoftwareX structure | Put it in `paper/`. It needs: the code metadata table C1–C10, motivation, a description with the architecture figure, the comparison table (≥ 5 tools, see the novelty search), the case studies, impact (usability results) and limitations. |
-| 8 | **Slides and demo script** | Demo with the Mediator and Collider examples, then a real case study. Rehearse it. |
+| 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
 | 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. |
 
 ## Known limitations (say these honestly in the report)
