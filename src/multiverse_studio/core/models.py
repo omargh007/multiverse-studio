@@ -139,6 +139,21 @@ def _error(spec: Spec, n: int, msg: str) -> SpecResult:
     return SpecResult(spec.id, dict(spec.choices), None, None, None, None, None, n, error=msg)
 
 
+def _zero_group(data: pd.DataFrame, counts: pd.Series, columns: list[str]) -> str | None:
+    """A yes/no or word column with a group whose counts are all zero, if there is one.
+
+    A count model has no finite estimate then, although the optimiser reports success.
+    """
+    # shortcut: looks at one column at a time, so zeros caused only by several columns
+    # together or by a cut in a number go unnoticed; test the fitted values if that matters
+    for col in columns:
+        s = data[col]
+        if s.nunique() == 2 or not pd.api.types.is_numeric_dtype(s):
+            if (counts.groupby(s).sum() == 0).any():
+                return col
+    return None
+
+
 def fit_one(
     df: pd.DataFrame,
     y: str,
@@ -167,7 +182,11 @@ def fit_one(
         return _error(spec, n, f"'{x}' has only one value in these rows.")
     if family == "logistic" and endog.nunique() < 2:
         return _error(spec, n, f"'{y}' has only one value in these rows.")
+    if family == "poisson" and (col := _zero_group(data, endog, [x, *controls])):
+        why = f"Every row in one group of '{col}' has a count of 0, "
+        return _error(spec, n, why + "so no effect can be estimated.")
 
+    unit = 1.0  # what one unit of the fitted factor column is, in units of X
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -175,14 +194,29 @@ def fit_one(
                 res = sm.OLS(endog, exog).fit()
             elif family == "logistic":
                 res = sm.Logit(endog, exog).fit(disp=0, maxiter=200)
+                if not res.mle_retvals["converged"]:
+                    # very large or small values can stall the optimiser, so try the same
+                    # model on standardised columns before calling it unfittable
+                    spread = exog.std()
+                    centre = exog.mean().where(spread > 0, 0.0)
+                    spread = spread.where(spread > 0, 1.0)
+                    res = sm.Logit(endog, (exog - centre) / spread).fit(disp=0, maxiter=200)
+                    unit = float(spread[x])
             elif family == "poisson":
                 res = sm.GLM(endog, exog, family=sm.families.Poisson()).fit()
             else:
                 return _error(spec, n, f"Unknown model family '{family}'.")
-        est = float(res.params[x])
-        se = float(res.bse[x])
+        if family == "logistic" and not res.mle_retvals["converged"]:
+            return _error(
+                spec,
+                n,
+                "The model did not converge. A group may always give the same answer, so "
+                "no sensible effect exists.",
+            )
+        est = float(res.params[x]) / unit
+        se = float(res.bse[x]) / unit
         p = float(res.pvalues[x])
-        lo, hi = (float(v) for v in res.conf_int(alpha=alpha).loc[x])
+        lo, hi = (float(v) / unit for v in res.conf_int(alpha=alpha).loc[x])
     except Exception as exc:  # statsmodels raises many types (separation, singular matrix...)
         return _error(spec, n, f"The model could not be fitted: {exc}")
 
