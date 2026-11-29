@@ -35,13 +35,14 @@ multiverse analysis \sep specification curve \sep robustness \sep reproducibilit
 
 \end{frontmatter}
 
+\clearpage
 \section*{Required Metadata}
 
 \section*{Current code version}
 
 \begin{table}[!h]
 \footnotesize
-\begin{tabular}{|l|p{5.2cm}|p{7.2cm}|}
+\begin{tabular}{|l|p{4.9cm}|p{6.8cm}|}
 \hline
 \textbf{Nr.} & \textbf{Code metadata description} & \textbf{Information} \\
 \hline
@@ -145,12 +146,13 @@ The interface is a page served by Streamlit on \texttt{localhost} only, with usa
 
 \subsection{Availability and installation}
 
-The source code is public at \url{https://github.com/omargh007/multiverse-studio} under the MIT licence. \ph{PYPI-RELEASE} The archived release has the identifier \ph{ZENODO-DOI}. After installation, \texttt{python -m multiverse\_studio} starts the application. Continuous integration lints the code and runs the tests on Windows and Linux with Python 3.10 and 3.12, and builds the package. More than 200 automated tests cover about 98\% of the lines of the library and the interface controller; the page-drawing and launcher modules are excluded from that figure.
+{\sloppy The source code is public at \url{https://github.com/omargh007/multiverse-studio} under the MIT licence. \ph{PYPI-RELEASE} The archived release has the identifier \ph{ZENODO-DOI}. After installation, \texttt{python -m multiverse\_studio} starts the application. Continuous integration lints the code and runs the tests on Windows and Linux with Python 3.10 and 3.12, and builds the package. More than 200 automated tests cover about 98\% of the lines of the library and the interface controller; the page-drawing and launcher modules are excluded from that figure.\par}
 
 \subsection{Sample code}
 
 The engine can be used without the interface. The following script builds a simulated data set in which a variable is caused by both the factor and the outcome, and excludes the analyses that adjust for it or select on it:
 
+\medskip\noindent\begin{minipage}{\linewidth}
 \begin{footnotesize}
 \begin{verbatim}
 from multiverse_studio.core import api
@@ -170,6 +172,7 @@ results = api.mark_validity(results, decisions,
 print(api.summarize(results).explanation)
 \end{verbatim}
 \end{footnotesize}
+\end{minipage}
 
 \section{Illustrative examples}
 
@@ -197,7 +200,7 @@ For the coders' femininity rating, the median estimate was 0.020 per rating poin
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.85\linewidth]{figures/hurricanes.png}
+\includegraphics[width=\linewidth]{figures/hurricanes.pdf}
 \caption{Specification curve for the femininity rating (48 analyses). Hollow points are analyses left out because they select storms by the number of deaths.}
 \label{fig:hurricane}
 \end{figure}
@@ -208,10 +211,11 @@ Durante et al. \cite{durante2013} reported that around ovulation single women we
 
 \begin{table}[!htb]
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{|l|c|c|c|c|c|}
 \hline
-\textbf{Group} & \textbf{Analyses} & \textbf{Median} & \textbf{Same sign} & \textbf{Significant} & \textbf{Runs labelled} \\
- & & \textbf{effect} & & & \textbf{consistent} \\
+\textbf{Group} & \textbf{Analyses} & \textbf{Median} & \textbf{Same} & \textbf{Signif-} & \textbf{Consistent} \\
+ & & \textbf{effect} & \textbf{sign} & \textbf{icant} & \textbf{runs} \\
 \hline
 Single & 210 & $-0.76$ & 193 & 19 & 2 of 15 \\
 Partnered & 210 & $+0.98$ & 208 & 78 & 8 of 15 \\
@@ -227,9 +231,8 @@ The directions matched the original report in most analyses, but significance de
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/fertility_single.png}\\
-\includegraphics[width=0.72\linewidth]{figures/fertility_partnered.png}
-\caption{Specification curves for single women (top) and women in relationships (bottom), 210 analyses each.}
+\includegraphics[width=\linewidth]{figures/fertility.pdf}
+\caption{All 210 estimates for single women and for women in relationships, by definition of the fertile window (F1 to F5). Filled points are significant at 0.05; the vertical line marks no difference.}
 \label{fig:fertility}
 \end{figure}
 

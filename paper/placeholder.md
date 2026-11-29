@@ -47,4 +47,4 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 - The course brief lists metadata items C1 to C10. The journal's current template, used here, has C1 to C8. Ask the instructor if the extra items (reproducible capsule and archive DOI) are still wanted; both are described in section 2.3 and the examples.
 
 ## Building the PDF
-Upload the `paper` folder to Overleaf and compile `multiverse-studio.tex`, or with a LaTeX installation run `latexmk -pdf multiverse-studio.tex` inside `paper`. The class `elsarticle` is included in both.
+The draft builds with [Tectonic](https://tectonic-typesetting.github.io/): run `tectonic multiverse-studio.tex` inside `paper`. Otherwise upload the `paper` folder to Overleaf and compile `multiverse-studio.tex`, or with a LaTeX installation run `latexmk -pdf multiverse-studio.tex` inside `paper`. The class `elsarticle` is included in both.

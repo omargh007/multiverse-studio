@@ -15,7 +15,9 @@ from matplotlib.patches import FancyBboxPatch
 
 from multiverse_studio.core import api
 from multiverse_studio.core.types import GuardrailAnswers
+from multiverse_studio.io.session_store import load_session
 from multiverse_studio.plots.palette import palette
+from multiverse_studio.plots.spec_curve import spec_curve_figure
 
 OUT = Path("paper/figures")
 SEEDS = range(1, 201)
@@ -27,12 +29,7 @@ SCENARIOS = {
     "mediated": "Mediator trap",
     "collider": "Collider trap",
 }
-COPIES = {
-    "interface.png": "docs/screenshots/guide/results.png",
-    "hurricanes.png": "examples/hurricanes/results/rating_curve.png",
-    "fertility_single.png": "examples/fertility/results/single_curve.png",
-    "fertility_partnered.png": "examples/fertility/results/partnered_curve.png",
-}
+SCREENSHOT = "docs/screenshots/guide/results.png"
 
 
 def answers(variable: str, scenario: str) -> GuardrailAnswers:
@@ -95,7 +92,7 @@ def simulation() -> pd.DataFrame:
 
 def simulation_figure(summary: pd.DataFrame) -> None:
     colors = palette(False)
-    figure = Figure(figsize=(8, 3.8), layout="constrained")
+    figure = Figure(figsize=(6.4, 3.3), layout="constrained")
     ax = figure.subplots()
     for i, scenario in enumerate(SCENARIOS):
         part = summary[summary.scenario == scenario].set_index("guardrails")
@@ -124,8 +121,49 @@ def simulation_figure(summary: pd.DataFrame) -> None:
     figure.savefig(OUT / "simulation.pdf", metadata={"CreationDate": None})
 
 
+def hurricane_figure() -> None:
+    session = load_session("examples/hurricanes/results/rating.msession")
+    figure = spec_curve_figure(
+        session.results,
+        session.decisions,
+        y_label="Effect on log(deaths + 1)",
+        figsize=(8.4, 5.8),
+    )
+    figure.savefig(OUT / "hurricanes.pdf", metadata={"CreationDate": None})
+
+
+def fertility_figure() -> None:
+    every = pd.read_csv("examples/fertility/results/all_analyses.csv")
+    colors = palette(False)
+    figure = Figure(figsize=(6.4, 3.4), layout="constrained")
+    axes = figure.subplots(1, 2, sharex=True, sharey=True)
+    rules = sorted(every.fertility.unique())
+    groups = (("single", "Single"), ("partnered", "In a relationship"))
+    for ax, (group, title) in zip(axes, groups, strict=True):
+        for i, rule in enumerate(rules):
+            part = every[(every.group == group) & (every.fertility == rule)]
+            part = part.sort_values("estimate")
+            # spread the points of one rule so they can be told apart
+            y = i + ((np.arange(len(part)) * 17) % len(part) / len(part) - 0.5) * 0.7
+            sig = (part.p_value < 0.05).to_numpy()
+            for mask, face, edge in (
+                (~sig, "white", colors.not_significant),
+                (sig, colors.sig_same, colors.sig_same),
+            ):
+                ax.scatter(
+                    part.estimate[mask], y[mask], s=13, facecolor=face, edgecolor=edge, lw=0.8
+                )
+        ax.axvline(0, color="black", linewidth=1)
+        ax.set_title(title, fontsize=10)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_yticks(range(len(rules)), rules)
+    axes[0].invert_yaxis()
+    figure.supxlabel("Religiosity, high minus low fertility (points)", fontsize=9)
+    figure.savefig(OUT / "fertility.pdf", metadata={"CreationDate": None})
+
+
 def architecture_figure() -> None:
-    figure = Figure(figsize=(8, 4.2))
+    figure = Figure(figsize=(6.4, 3.6))
     ax = figure.add_axes((0, 0, 1, 1))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 56)
@@ -137,8 +175,8 @@ def architecture_figure() -> None:
                 (x, y), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=fill, ec="#44546a"
             )
         )
-        ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="center", weight="bold", size=10)
-        ax.text(x + w / 2, y + (h - 4.5) / 2, body, ha="center", va="center", size=8.5)
+        ax.text(x + w / 2, y + h - 2.6, title, ha="center", va="center", weight="bold", size=9)
+        ax.text(x + w / 2, y + (h - 4.5) / 2, body, ha="center", va="center", size=7.5)
 
     def arrow(start, end):
         ax.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "->", "color": "#44546a"})
@@ -193,9 +231,10 @@ def main() -> None:
     if not Path("paper").is_dir():
         raise SystemExit("Run this from the repository root.")
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, source in COPIES.items():
-        shutil.copyfile(source, OUT / name)
+    shutil.copyfile(SCREENSHOT, OUT / "interface.png")
     architecture_figure()
+    hurricane_figure()
+    fertility_figure()
     summary = simulation()
     simulation_figure(summary)
     print(summary.to_string(index=False))
