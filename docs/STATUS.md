@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 221 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 228 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. 15 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. 14 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -49,6 +49,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] First draft of the paper (`paper/`): journal template, five figures made by `paper/make_figures.py`, a related-tools table and a check on simulated data with known answers over 200 seeds. A test checks its limits, blanks, references and numbers. Builds to PDF; not yet reviewed by the authors.
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
+- [x] Bug fixed: a yes/no outcome stored as 1 and 2 (or other numbers) stopped every analysis (bug 7 below, decision D-9). Checked in the app in light and dark mode.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -56,13 +57,13 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 | # | Task | Notes |
 |---|---|---|
-| A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
+| A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. Seen again on 29 November: a very strong yes/no effect with only 3 analyses was labelled fragile with 100 shuffles (p = 0.069) and consistent with 500 (p = 0.032). |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
 | D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: bug 7.
+Next: bug 6.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -71,14 +72,14 @@ Next: bug 7.
 | 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Fixed |
 | 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Fixed |
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Fixed |
-| 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Open |
+| 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Fixed |
 | 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Open |
 | 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Open |
 | 9 | Same column used as subgroup and control | Some analyses fail | Open |
 | 10 | Cancel during the luck check | Page freezes about 10 s | Open |
 | 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Open, not reproduced by us |
 | 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Open, not reproduced by us |
-| 13 | Choice rows under the chart overlap when there are only two | Labels unreadable | Open |
+| 13 | Choice rows under the chart overlap when there are only two or three | Labels unreadable | Open |
 | 14 | Cherry-pick check ignores direction | Wrong verdict on a reported result | Fixed |
 | 15 | The Display (text size) button cannot be clicked | Projector text size unusable | Fixed |
 | 16 | "N of N analyses are fair" before any fairness question is answered | False reassurance | Fixed |

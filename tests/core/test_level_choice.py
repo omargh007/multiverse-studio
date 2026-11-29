@@ -104,3 +104,42 @@ def test_choice_survives_save_and_changes_the_fingerprint(trial, tmp_path):
     s.decisions = [api.level_decision("x", "group", "drug", "placebo")]
     assert api.plan_hash(s) != default
     assert api.session_from_dict(api.session_to_dict(s)).decisions == s.decisions
+
+
+# ------------------------------------------------ a yes/no outcome written as numbers
+
+
+@pytest.mark.parametrize(
+    "high, low, default",
+    [(2, 1, "2"), (1, -1, "1"), (10, 5, "10"), (2.0, 1.0, "2"), (1.5, 0.5, "1.5")],
+)
+def test_a_yes_no_outcome_in_other_numbers_gets_a_choice_and_fits(trial, high, low, default):
+    coded = trial.assign(recovered=np.where(trial.recovered == "recovered", high, low))
+    coded.loc[:4, "recovered"] = np.nan  # gaps turn whole numbers into decimals
+    decisions = [d for d in _decisions(coded, "recovered") if d.id.startswith("level_")]
+    level = _level(decisions, "y")
+    assert level.options[0].params["value"] == default
+    assert "two numbers" in level.explanation
+    words = [
+        _level(decisions, "x"),
+        api.level_decision("y", "recovered", "recovered", "still ill"),
+    ]
+    reference = _fit(trial.iloc[5:], "recovered", "logistic", words)
+    result = _fit(coded, "recovered", "logistic", decisions)
+    assert result.ok, result.error
+    assert result.estimate == pytest.approx(reference.estimate)
+
+    p = level.options[0].params
+    swapped = [
+        _level(decisions, "x"),
+        api.level_decision("y", "recovered", p["other"], p["value"]),
+    ]
+    assert _fit(coded, "recovered", "logistic", swapped).estimate == pytest.approx(-result.estimate)
+
+
+def test_zero_one_outcomes_and_numeric_factors_need_no_choice(trial):
+    coded = trial.assign(
+        recovered=(trial.recovered == "recovered").astype(float),
+        group=np.where(trial.group == "drug", 2, 1),
+    )
+    assert not [d for d in _decisions(coded, "recovered") if d.id.startswith("level_")]

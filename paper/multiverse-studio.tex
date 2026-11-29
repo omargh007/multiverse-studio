@@ -117,7 +117,7 @@ The interface is a page served by Streamlit on \texttt{localhost} only, with usa
 
 \subsection{Software functionalities}
 
-\textbf{Data and question.} The user loads a file or one of five simulated examples. Each column is classified, and the type of the outcome selects linear, logistic or Poisson regression. When a column holds two words, the user states which word the effect is about.
+\textbf{Data and question.} The user loads a file or one of five simulated examples. Each column is classified, and the type of the outcome selects linear, logistic or Poisson regression. When a column holds two words, or a yes/no outcome is stored as two numbers other than 0 and 1, the user states which value the effect is about.
 
 \medskip
 \textbf{Suggested choices.} The software proposes alternatives that fit the data: keeping extreme values or dropping them beyond three standard deviations or 1.5 interquartile ranges; nested sets of up to four variables to keep equal; restriction to the groups of up to two categorical variables; a log scale for strongly skewed variables; and two treatments of missing values. The user can untick any of them. The number of combinations is shown, and above a limit (1,000 by default) a seeded random sample is run.

@@ -6,6 +6,7 @@ import json
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -497,3 +498,29 @@ def test_answers_return_after_reopening_data_the_plan_no_longer_fits(wb, tmp_pat
     assert other.session.y is None and other.session.guardrails == {}
     other.set_question("grade", "sleep_hours")
     assert answered(other) == ["No", "Yes", "Yes"]
+
+
+# ------------------------------------------------ a yes/no outcome written as 1 and 2
+
+
+def test_an_outcome_coded_one_and_two_asks_which_and_runs(wb, tmp_path):
+    rng = np.random.default_rng(1)
+    hours = rng.normal(5, 1.5, 200).round(2)
+    passed = 1 + (rng.random(200) < 1 / (1 + np.exp(-(hours - 5)))).astype(int)
+    table = pd.DataFrame({"hours": hours, "passed": passed})
+    assert wb.load_upload("school.csv", table.to_csv(index=False).encode())
+    wb.set_question("passed", "hours")
+    assert wb.open_block == "question"  # stays open so the choice is seen
+    assert [d.options[0].params["value"] for d in wb.level_choices()] == ["2"]
+    assert wb.confirm_choices() and wb.confirm_fairness()
+    wb.set_run_options(0, 0.05, 1)
+    run_to_end(wb)
+    assert wb.session.verdict is not None and wb.session.verdict.median_estimate > 0
+    wb.set_level("level_y", "1")
+    run_to_end(wb)
+    assert wb.session.verdict.median_estimate < 0
+    saved = wb.session_text().encode("utf-8")
+    rewrite_data(wb.session.data_path, lambda df: df.iloc[:-10])
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert "Check your plan" in other.notice[2]  # the two numbers are still the same

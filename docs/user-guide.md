@@ -17,7 +17,7 @@ For light or dark mode, open the **⋮** menu at the top right, then Settings. *
 - A CSV, text or Excel file (`.xlsx`). Only the first Excel sheet is read.
 - One row per person or case, one column per measurement, column names in the first row.
 - Delete names and ID numbers. The app may otherwise suggest keeping an ID equal, which means nothing.
-- Store a yes/no column as 0 and 1, or as two words. Do not use 1 and 2.
+- A yes/no column can hold 0 and 1, two words, or two other numbers such as 1 and 2.
 - Put the columns that matter most early: the app suggests keeping equal the first four other columns it can use.
 
 How the app reads a column:
@@ -42,7 +42,7 @@ Under **Or try an example with a known answer**, pick **Hidden common cause**, t
 To use your own file instead, upload it under **Load your table (CSV or Excel)**.
 
 ### Your question
-Choose `grade` under **What do you want to explain?** and `sleep_hours` under **What might affect it?** If a column holds two words, the app also asks which word the effect is about.
+Choose `grade` under **What do you want to explain?** and `sleep_hours` under **What might affect it?** If a column holds two words, or a yes/no outcome holds two numbers other than 0 and 1, the app also asks which value the effect is about.
 
 Leave **Blind mode** on. Your plan is then locked, with a fingerprint, before any result is shown.
 

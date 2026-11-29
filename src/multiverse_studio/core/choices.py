@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from .models import as_words
 from .types import ColumnKind, DataProfile, Decision, DecisionKind, Option
 
 MAX_CONTROLS = 4
@@ -163,16 +164,21 @@ def _missing(profile: DataProfile, used: list[str]) -> Decision | None:
 
 
 def level_decision(role: str, column: str, one: str, zero: str) -> Decision:
-    """Which of two words counts as 1 in ``column`` (``role`` is "x" or "y").
+    """Which of two values counts as 1 in ``column`` (``role`` is "x" or "y").
 
     It has a single option on purpose: the two codings are mirror images, so running
     both in one multiverse would be meaningless. To switch, replace the decision.
     """
+    try:
+        float(one), float(zero)
+        kind = "numbers"
+    except ValueError:
+        kind = "words"
     return Decision(
         id=f"level_{role}",
         kind=DecisionKind.TRANSFORM,
         label=f"Which {column} counts",
-        explanation=f"{column} holds two words. The effect describes {one} compared with {zero}.",
+        explanation=f"{column} holds two {kind}. The effect describes {one} compared with {zero}.",
         options=(
             Option(
                 f"{column}={one}",
@@ -184,17 +190,21 @@ def level_decision(role: str, column: str, one: str, zero: str) -> Decision:
 
 
 def _levels(y: str, x: str, df: pd.DataFrame | None) -> list[Decision]:
-    """One level choice for each of X and Y that holds exactly two words."""
+    """A level choice for X or Y holding two words, or a Y holding two numbers but 0 and 1."""
     out: list[Decision] = []
     if df is None:
         return out
     for role, column in (("x", x), ("y", y)):
-        values = df[column]
-        if pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
+        values = df[column].dropna()
+        if pd.api.types.is_bool_dtype(values):
             continue
-        words = sorted(values.dropna().astype(str).unique())
+        numeric = pd.api.types.is_numeric_dtype(values)
+        # a numeric factor is used as it is, and so is an outcome already coded 0 and 1
+        if numeric and (role == "x" or set(values.unique()) <= {0, 1}):
+            continue
+        words = sorted(as_words(values).unique(), key=float if numeric else None)
         if len(words) == 2:
-            # default: the alphabetically last word, as before the choice existed
+            # default: the larger number, or the alphabetically last word
             out.append(level_decision(role, column, words[1], words[0]))
     return out
 
@@ -215,8 +225,9 @@ def suggest_decisions(
         values > 0 (needs ``df``): as is / log. Y only for linear models.
       * MISSING ("missing"): if X, Y or a candidate control has missing values:
         leave rows out / fill numbers with the average.
-      * TRANSFORM ("level_x"/"level_y"): if X or Y holds exactly two words (needs
-        ``df``): a single option naming which word counts as 1 (see level_decision).
+      * TRANSFORM ("level_x"/"level_y"): if X or Y holds exactly two words, or Y holds
+        two numbers other than 0 and 1 (needs ``df``): a single option naming which
+        value counts as 1 (see level_decision).
 
     Raises ValueError (plain language) when X -> Y cannot be modelled.
     """
