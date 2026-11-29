@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - PDF report under **Save & share**: verdict with every number explained, specification curve, decision importance, fairness answers, cherry-pick check, methods and results text, plan fingerprint and software versions.
 - `gui/state.py`: a `Workbench` controller with no Streamlit import, so the whole interface workflow is unit-tested; `tests/gui/test_app.py` drives the real page with Streamlit's `AppTest`.
 ### Fixed
+- Reopening a saved analysis checks that its data file is unchanged. If it changed, the old results are not shown, a note records it and the plan must be run again. Loading a different file with the same name no longer overwrites the stored copy of the earlier one.
 - Analyses are no longer called "fair" while a fairness question is unanswered. The fairness step, verdict, report and methods text name what was not checked.
 - The **Display** button (text size) can be clicked again; Streamlit's invisible header was covering it.
 - The cherry-pick check now looks at direction. When most fair analyses point the other way from the reported number it is flagged and the counts are stated, instead of calling the number "stronger than all" or "within the typical range".

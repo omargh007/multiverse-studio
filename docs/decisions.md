@@ -68,3 +68,6 @@ When X or Y holds exactly two words, one is counted as 1 and the effect describe
 
 ## D-10: Cherry-pick check and direction
 When more than half of the valid universes have the opposite sign to the reported effect, the check is flagged and says how many agree and how many disagree. "Stronger" and "weaker" are not used there. An exact half does not count as most. Otherwise the check flags a reported effect in the most favourable 5%.
+
+## D-11: Reopening when the data changed
+A saved analysis records a SHA-256 of its data file (a locked plan's fingerprint is used first). If the file differs on reopening, the saved results are not shown: a new run is needed, and the session notes record the change. The plan is kept when its columns, the kind of outcome and any chosen words still match, and otherwise the question is asked again. A file saved without a fingerprint opens with a warning that it could not be checked. The app never overwrites a stored data copy with different contents; the new one goes in its own subfolder.

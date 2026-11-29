@@ -177,7 +177,7 @@ def _summary(page: _TextPages, s: Session) -> None:
         "They are not counted above.",
     )
     if s.notes.strip():
-        page.heading("The plan was changed after results were seen", size=12)
+        page.heading("Something changed after results were seen", size=12)
         page.write(s.notes.strip())
 
 
