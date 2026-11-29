@@ -107,3 +107,82 @@ def test_errors_are_returned_not_raised():
         "not found"
         in fit_one(_data(), "y", "x", "linear", [missing_col], Spec(0, {"c": "q"})).error
     )
+
+
+# ------------------------------------------------ models with no finite estimate
+
+
+def _one(df, family, controls=()):
+    option = Option("c", "c", {"columns": list(controls)})
+    decisions = [Decision("controls", DecisionKind.CONTROLS, "c", (option,))] if controls else []
+    return fit_one(df, "y", "x", family, decisions, Spec(0, {"controls": "c"} if controls else {}))
+
+
+def _numbers(seed=1, n=80):
+    return np.random.default_rng(seed).normal(0, 1, n)
+
+
+@pytest.mark.parametrize(
+    "data, controls",
+    [
+        # the factor splits yes from no exactly
+        (pd.DataFrame({"x": _numbers(), "y": (_numbers() > 0).astype(int)}), ()),
+        # one group of the factor always answers yes
+        (pd.DataFrame({"x": [0] * 40 + [1] * 40, "y": [0, 1] * 20 + [1] * 40}), ()),
+        # a kept-equal column splits the answer, so the whole model does not converge
+        (
+            pd.DataFrame({"x": _numbers(2), "c": _numbers(), "y": (_numbers() > 0.2).astype(int)}),
+            ("c",),
+        ),
+    ],
+)
+def test_a_logistic_model_that_does_not_converge_is_not_counted(data, controls):
+    r = _one(data, "logistic", controls)
+    assert not r.ok and r.estimate is None and "did not converge" in r.error
+
+
+@pytest.mark.parametrize("tiny", ["control", "factor"])
+def test_very_small_values_do_not_make_a_healthy_model_unfittable(tiny):
+    rng = np.random.default_rng(17)
+    x, c = rng.normal(0, 1, 500), rng.normal(0, 1, 500)
+    y = (rng.random(500) < 1 / (1 + np.exp(-0.7 * x - 0.3 * c))).astype(int)
+    plain = sm.Logit(y, sm.add_constant(np.column_stack([x, c]))).fit(disp=0)
+    small = 1e-6 if tiny == "factor" else 1.0
+    shrink = 1e-6 if tiny == "control" else 1.0
+    df = pd.DataFrame({"x": 3 * small + x * small, "c": 3 * shrink + c * shrink, "y": y})
+    r = _one(df, "logistic", ("c",))
+    assert r.ok, r.error
+    assert r.estimate * small == pytest.approx(plain.params[1], rel=1e-5)
+    assert r.std_error * small == pytest.approx(plain.bse[1], rel=1e-4)
+    assert r.p_value == pytest.approx(plain.pvalues[1], rel=1e-3)
+    assert r.ci_low < r.estimate < r.ci_high
+
+
+def test_a_strong_logistic_effect_still_counts():
+    x = _numbers(n=200)
+    p = 1 / (1 + np.exp(-3 * x))
+    df = pd.DataFrame({"x": x, "y": (np.random.default_rng(5).random(200) < p).astype(int)})
+    r = _one(df, "logistic")
+    assert r.ok and 1.5 < r.estimate < 6
+
+
+@pytest.mark.parametrize(
+    "data, controls, column",
+    [
+        (pd.DataFrame({"x": [0] * 20 + [1] * 20, "y": [1, 2, 3, 4] * 5 + [0] * 20}), (), "x"),
+        (
+            pd.DataFrame({"x": _numbers(n=60), "town": ["a", "b", "c"] * 20, "y": [1, 2, 0] * 20}),
+            ("town",),
+            "town",
+        ),
+    ],
+)
+def test_a_count_model_with_an_all_zero_group_is_not_counted(data, controls, column):
+    r = _one(data, "poisson", controls)
+    assert not r.ok and f"'{column}'" in r.error and "count of 0" in r.error
+
+
+def test_rare_counts_without_an_empty_group_still_count():
+    df = pd.DataFrame({"x": [0, 1] * 40, "y": [0] * 77 + [1, 1, 1]})
+    r = _one(df, "poisson")
+    assert r.ok and abs(r.estimate) < 5

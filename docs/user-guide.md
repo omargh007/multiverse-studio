@@ -60,7 +60,7 @@ For each variable, answer three questions: does it happen before the factor, cou
 
 Keeping equal something that the factor or the outcome causes distorts the effect, so those analyses are left out of the verdict. If you skip a question, the analyses are kept and the results say what was not checked. Press **Use these answers**.
 
-**If you later change your question, check every answer again.** Earlier answers stay filled in, although they were about the old factor and outcome.
+Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
 ### Run
 Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 100 shuffles to keep runs quick. For a result you will report, choose 500: with 100, a real effect is sometimes labelled fragile.
@@ -123,6 +123,5 @@ The script, JSON and analysis files contain the location of your data file on yo
 |---|---|
 | The file could not be loaded | Save it as "CSV UTF-8" or `.xlsx` and load it again |
 | Your column is not in the list | It was read as category, text or date. Recode it as numbers or two values |
-| Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), or the same column is used to keep equal and to pick who to include |
-| A huge effect in a yes/no analysis | One group may always give the same answer, so the model cannot be fitted properly. Remove that choice |
+| Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), the same column is used to keep equal and to pick who to include, or a group always gives the same yes/no answer or has only zero counts |
 | The run takes long | Untick some choices, lower **Most analyses to run**, or use fewer shuffles while exploring |
