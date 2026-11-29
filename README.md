@@ -38,6 +38,8 @@ Requires Python 3.10 or newer on Windows, Linux or macOS. The app runs on a loca
 
 ## Using the app
 
+Step by step, with pictures: the [user guide](docs/user-guide.md).
+
 One page, two columns. On the left is **the plan**: four blocks that unlock in order, each folding into a one-line summary you can reopen with **Edit**. On the right is **the evidence**: your data before a run, live progress during it, then the results.
 
 | Plan block | What you do |

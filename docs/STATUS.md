@@ -6,7 +6,7 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 199 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 201 tests.
 
 What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 17 known bugs are still open (table below).
 
@@ -28,7 +28,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-11, PRODUCT.md, DESIGN.md, README with screenshots
+- [x] Docs: architecture, decisions D-1 to D-11, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -45,6 +45,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Case study 1, hurricane names (`examples/hurricanes/`): adapted re-analysis of Jung et al. (2014) after Simonsohn et al. (2020). None of 96 analyses is significant. No negative binomial or interaction terms, so the original interaction claim is not tested. Data from the R package `multiverse` (GPL-3).
 - [x] Case study 2, fertility and religiosity (`examples/fertility/`): adapted re-analysis of Durante et al. (2013) after Steegen et al. (2016), as separate effects for single and partnered women (no interaction terms). Directions mostly stable; 19 of 210 (single) and 78 of 210 (partnered) significant, 14 and 40 of 140 once repeated analyses are removed. Three of 30 run labels change from consistent to fragile without the repeats.
 - [x] Bug fixed: a reopened analysis showed old results over changed data (bug 4 below, decision D-11). A changed file with the same name now gets its own copy. Checked in the app in light and dark mode.
+- [x] Short user guide (`docs/user-guide.md`), required by the course brief. Its example was followed step by step in the app, and a test checks its pictures and on-screen labels.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -54,7 +55,6 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 |---|---|---|
 | A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
-| C | **Short user guide** | The course brief requires one next to the README. |
 | D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
 
 ## Bugs found on 28 November (fix order, one pull request each)

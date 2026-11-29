@@ -1,0 +1,128 @@
+# User guide
+
+Multiverse Studio answers one question: **does a finding hold up** when you make the other reasonable choices in analysing it? You need a table of data and a question of the form "does X affect Y?". No code.
+
+## 1. Start the app
+Install it once (see [Install](../README.md#install)), then run:
+
+```bash
+python -m multiverse_studio
+```
+
+The app opens in your browser. It runs only on your computer, and your data does not leave it. To stop it, close the terminal window or press `Ctrl+C` in it.
+
+For light or dark mode, open the **⋮** menu at the top right, then Settings. **Display** makes the text larger, for example on a projector.
+
+## 2. Prepare your table
+- A CSV, text or Excel file (`.xlsx`). Only the first Excel sheet is read.
+- One row per person or case, one column per measurement, column names in the first row.
+- Delete names and ID numbers. The app may otherwise suggest keeping an ID equal, which means nothing.
+- Store a yes/no column as 0 and 1, or as two words. Do not use 1 and 2.
+- Put the columns that matter most early: the app suggests keeping equal the first four other columns it can use.
+
+How the app reads a column:
+
+| It shows | Meaning | As the outcome |
+|---|---|---|
+| Number | any numbers | linear regression |
+| Yes / no | exactly two values | logistic regression |
+| Count | whole numbers from 0, with 3 to 50 different values | Poisson regression |
+| Category, Text, Date | words or dates | cannot be the outcome or the factor |
+
+A score that holds only whole numbers, such as a rating from 1 to 10, is read as a count, and the app cannot change this. Mention it when you report the result.
+
+## 3. Walk through an example
+The examples are made-up data where the true answer is known, so you can see whether the method finds it.
+
+### Your data
+Under **Or try an example with a known answer**, pick **Hidden common cause**, then **Use this example**. In this data, sleep has no direct effect on grades: study time drives both.
+
+![Start screen with the data block open](screenshots/guide/start.png)
+
+To use your own file instead, upload it under **Load your table (CSV or Excel)**.
+
+### Your question
+Choose `grade` under **What do you want to explain?** and `sleep_hours` under **What might affect it?** If a column holds two words, the app also asks which word the effect is about.
+
+Leave **Blind mode** on. Your plan is then locked, with a fingerprint, before any result is shown.
+
+### Analysis choices
+Every option you leave ticked is one that a careful person could defend. The app runs every combination, here 90.
+
+![Suggested analysis choices](screenshots/guide/choices.png)
+
+Untick what you could not defend, then press **Use these choices**. Do not tick both "As is" and "Log scale" for the factor: the typical effect would mix two scales.
+
+### Fair comparisons
+For each variable, answer three questions: does it happen before the factor, could the factor cause it, and could the outcome cause it? For the example, answer Yes, No, No for `study_hours`, `has_job` and `year`, and Not sure, No, No for `tiredness`.
+
+![Fairness questions](screenshots/guide/fairness.png)
+
+Keeping equal something that the factor or the outcome causes distorts the effect, so those analyses are left out of the verdict. If you skip a question, the analyses are kept and the results say what was not checked. Press **Use these answers**.
+
+**If you later change your question, check every answer again.** Earlier answers stay filled in, although they were about the old factor and outcome.
+
+### Run
+Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 100 shuffles to keep runs quick. For a result you will report, choose 500: with 100, a real effect is sometimes labelled fragile.
+
+Press **Lock plan and run**. You can cancel while it runs.
+
+## 4. Read the results
+![Verdict and specification curve](screenshots/guide/results.png)
+
+### The verdict
+| Label | Meaning |
+|---|---|
+| **Consistent** | The luck check is passed (p below 0.05) and at least 90% of analyses point the same way |
+| **Depends on choices** | The luck check is passed, but the direction changes with the choices |
+| **Fragile** | The luck check is not passed |
+
+If you skip the luck check, "passed" instead means that at least half of the analyses are significant. Read the numbers under the label, not only the label.
+
+The example is **Fragile**, which is right: there is no direct effect to find.
+
+### The curve
+Each dot is one analysis, sorted by the effect it found, with its 95% interval. Blue is significant in the typical direction, orange is significant in the opposite direction, grey is not significant, and a hollow dot is left out. The rows underneath show the choices behind each dot. Click a dot to see that analysis and its code. The number after "Analysis #" is its own number, not its position on the curve.
+
+In the example, 12 of the 18 analyses that keep nothing equal find a significant link between more sleep and higher grades. The other 72 analyses keep study time equal, and none of them is significant.
+
+### Which choice matters most, and cherry-picking
+![Which choice matters most, and the cherry-pick check](screenshots/guide/checks.png)
+
+**Which choice matters most?** shows how much of the variation in the effect each choice explains. Here it is what you keep equal.
+
+Under **Cherry-pick check**, type an effect that someone reported (here 2.5). The app says whether it is typical of the fair analyses or one of the most favourable, and whether most analyses point the other way.
+
+### Ready-to-use text
+Methods and results paragraphs written from your run. Read them before you use them.
+
+## 5. Save, share and reopen
+![Save and share](screenshots/guide/save.png)
+
+| Button | You get |
+|---|---|
+| `Save .py` | A script that repeats the analysis. It needs Python with Multiverse Studio installed |
+| `Save .json` | Every analysis, the verdict, the plan and software versions |
+| `Save .msession` | A file to reopen the analysis in the app |
+| `Save .pdf` | A report to print or send |
+
+The script, JSON and analysis files contain the location of your data file on your computer, which can include your user name. Check before you share them. To run the script elsewhere, copy the data file too and change `DATA_FILE` near the top.
+
+**Reopen** with **Reopen a saved analysis** in the data block. The data file must still be where it was. If it has changed, the old results are not shown and you run the plan again; the change is recorded. The app keeps copies of the files you load in a folder named `Multiverse Studio` in your home folder.
+
+**Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results and in the saved report and analysis files, but not yet in the script.
+
+## 6. Before you report
+- Use 500 shuffles.
+- Report the numbers (how many analyses, typical effect, how many significant), not only the label.
+- A consistent result means the answer does not depend on these choices. It does not prove that X causes Y.
+- The fairness rules are only as good as your answers about what causes what.
+
+## If something goes wrong
+| You see | What to do |
+|---|---|
+| The file could not be loaded | Save it as "CSV UTF-8" or `.xlsx` and load it again |
+| Your column is not in the list | It was read as category, text or date. Recode it as numbers or two values |
+| Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), or the same column is used to keep equal and to pick who to include |
+| A huge effect in a yes/no analysis | One group may always give the same answer, so the model cannot be fitted properly. Remove that choice |
+| The run takes long | Untick some choices, lower **Most analyses to run**, or use fewer shuffles while exploring |
