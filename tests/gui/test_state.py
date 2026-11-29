@@ -444,3 +444,56 @@ def test_an_example_with_another_seed_keeps_the_earlier_copy(wb):
     wb.session.seed += 1
     wb.load_example("collider")
     assert Path(wb.session.data_path) != first and first.read_bytes() == before
+
+
+# ------------------------------------------------ fairness answers belong to a question
+
+
+def answered(wb: Workbench) -> list[str | None]:
+    return [wb.answer_word("scholarship", i) for i in range(3)]
+
+
+def test_a_new_question_starts_blank_and_an_old_one_comes_back(wb):
+    plan_collider(wb)
+    first = answered(wb)
+    assert first == ["No", "Yes", "Yes"]
+    wb.set_question("study_hours", "coffee_cups")
+    assert answered(wb) == [None, None, None] and wb.session.assessments == []
+    assert wb.confirm_choices() and "scholarship" in wb.variables()
+    assert wb.assessment("scholarship") is None
+    assert wb.fair_count()[0] == wb.fair_count()[1]  # nothing left out on old answers
+    wb.set_answer("scholarship", 0, "Yes")
+    wb.set_question("grade", "sleep_hours")
+    assert answered(wb) == first
+    wb.set_question("study_hours", "coffee_cups")
+    # one answer given: the shared type reads the other two as "Not sure"
+    assert answered(wb) == ["Yes", "Not sure", "Not sure"]
+
+
+def test_changing_one_column_at_a_time_keeps_pairs_apart(wb):
+    plan_collider(wb)
+    wb.set_question("grade", None)  # the factor box emptied on the way to another pair
+    assert answered(wb) == [None, None, None]
+    wb.set_question("grade", "coffee_cups")
+    assert answered(wb) == [None, None, None]
+    wb.set_question("grade", "sleep_hours")
+    assert answered(wb) == ["No", "Yes", "Yes"]
+
+
+def test_loading_other_data_forgets_the_answers(wb):
+    plan_collider(wb)
+    wb.load_example("collider")
+    wb.set_question("grade", "sleep_hours")
+    assert answered(wb) == [None, None, None]
+
+
+def test_answers_return_after_reopening_data_the_plan_no_longer_fits(wb, tmp_path):
+    saved = saved_run(wb, True)
+    rewrite_data(
+        wb.session.data_path, lambda df: df.drop(columns="tiredness")
+    )  # a column the plan uses
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", saved)
+    assert other.session.y is None and other.session.guardrails == {}
+    other.set_question("grade", "sleep_hours")
+    assert answered(other) == ["No", "Yes", "Yes"]

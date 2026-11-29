@@ -111,6 +111,8 @@ class Workbench:
     ticked: dict[str, dict[str, bool]] = field(default_factory=dict)
     picks: dict[str, str] = field(default_factory=dict)
     """Column -> the word the user chose to count as 1, kept when the question changes."""
+    answers: dict[tuple[str, str], dict[str, GuardrailAnswers]] = field(default_factory=dict)
+    """(Y, X) -> fairness answers given for that question, for when the user comes back."""
     blind_mode: bool = True
     results_seen: bool = False
     """A result has been on screen since the last change recorded in the session notes."""
@@ -140,7 +142,7 @@ class Workbench:
             seed=self.session.seed,
             n_permutations=DEFAULT_PERMUTATIONS,
         )
-        self.suggested, self.ticked, self.picks = [], {}, {}
+        self.suggested, self.ticked, self.picks, self.answers = [], {}, {}, {}
         self.results_seen = False
         self.data_sha256 = file_sha256(path) if path else None
         self.results_unchecked = False
@@ -256,6 +258,7 @@ class Workbench:
         fits = self._plan_fits(old, new)
         s.profile = new
         if not fits:
+            self._switch_answers(None, None)
             s.y = s.x = s.family = None
             s.decisions, self.suggested, self.ticked = [], [], {}
             self.choices_confirmed = self.fairness_confirmed = False
@@ -306,6 +309,7 @@ class Workbench:
         if (y, x) == (s.y, s.x):
             return self.question_error()
         self.invalidate_plan("question")
+        self._switch_answers(y, x)
         s.y, s.x, s.family = y, x, None
         if y and x:
             try:
@@ -318,6 +322,17 @@ class Workbench:
                 # stay here when there is a word to choose, so it isn't folded away unseen
                 self.open_block = "question" if self.level_choices() else "choices"
         return self.question_error()
+
+    def _switch_answers(self, y: str | None, x: str | None) -> None:
+        """Fairness answers describe one Y and X: keep them, and bring back the new pair's.
+
+        Call before the session's question changes.
+        """
+        s = self.session
+        if s.y and s.x:
+            self.answers[(s.y, s.x)] = s.guardrails
+        s.guardrails = dict(self.answers.get((y, x), {}))
+        s.assessments = []
 
     def question_error(self) -> str | None:
         s = self.session
