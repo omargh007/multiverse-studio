@@ -74,3 +74,6 @@ A saved analysis records a SHA-256 of its data file (a locked plan's fingerprint
 
 ## D-12: Fairness answers belong to a question
 The three answers describe a variable relative to one outcome and one factor. When either changes, the questions start blank; returning to an earlier pair brings its answers back. This memory lasts while the same data are loaded and is not saved in the analysis file, which holds the answers of its own question only.
+
+## D-13: Models with no finite estimate
+A logistic universe whose optimiser does not converge, even after a second try on standardised columns (very large or small values can stall it), and a Poisson universe in which one group of a yes/no or word column has only zero counts, count as "could not be fitted": they stay out of the median, the shares and the luck check. The logistic rule also drops universes where only a kept-equal variable causes the problem, which is the safer choice. The count rule looks at one column at a time.

@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 205 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 214 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 16 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 15 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -28,7 +28,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-12, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
+- [x] Docs: architecture, decisions D-1 to D-13, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -47,6 +47,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: a reopened analysis showed old results over changed data (bug 4 below, decision D-11). A changed file with the same name now gets its own copy. Checked in the app in light and dark mode.
 - [x] Short user guide (`docs/user-guide.md`), required by the course brief. Its example was followed step by step in the app, and a test checks its pictures and on-screen labels.
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
+- [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -60,7 +61,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: bug 5.
+Next: bug 7.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -68,7 +69,7 @@ Next: bug 5.
 | 1 | Text yes/no factors are coded alphabetically, with no hint which level counts as 1 | Effect can come out reversed | Fixed |
 | 8 | Semicolon, comma-decimal, cp1252 and BOM CSV files | Columns unusable or file refused | Fixed |
 | 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Fixed |
-| 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Open |
+| 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Fixed |
 | 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Open |
 | 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Open |
 | 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Open |

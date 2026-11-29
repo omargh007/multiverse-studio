@@ -123,6 +123,5 @@ The script, JSON and analysis files contain the location of your data file on yo
 |---|---|
 | The file could not be loaded | Save it as "CSV UTF-8" or `.xlsx` and load it again |
 | Your column is not in the list | It was read as category, text or date. Recode it as numbers or two values |
-| Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), or the same column is used to keep equal and to pick who to include |
-| A huge effect in a yes/no analysis | One group may always give the same answer, so the model cannot be fitted properly. Remove that choice |
+| Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), the same column is used to keep equal and to pick who to include, or a group always gives the same yes/no answer or has only zero counts |
 | The run takes long | Untick some choices, lower **Most analyses to run**, or use fewer shuffles while exploring |
