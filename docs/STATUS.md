@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 214 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 221 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, the report, and rehearsing the presentation. 15 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. 15 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -46,6 +46,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Case study 2, fertility and religiosity (`examples/fertility/`): adapted re-analysis of Durante et al. (2013) after Steegen et al. (2016), as separate effects for single and partnered women (no interaction terms). Directions mostly stable; 19 of 210 (single) and 78 of 210 (partnered) significant, 14 and 40 of 140 once repeated analyses are removed. Three of 30 run labels change from consistent to fragile without the repeats.
 - [x] Bug fixed: a reopened analysis showed old results over changed data (bug 4 below, decision D-11). A changed file with the same name now gets its own copy. Checked in the app in light and dark mode.
 - [x] Short user guide (`docs/user-guide.md`), required by the course brief. Its example was followed step by step in the app, and a test checks its pictures and on-screen labels.
+- [x] First draft of the paper (`paper/`): journal template, five figures made by `paper/make_figures.py`, a related-tools table and a check on simulated data with known answers over 200 seeds. A test checks its limits, blanks, references and numbers. Builds to PDF; not yet reviewed by the authors.
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 
@@ -100,9 +101,9 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 | 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so sessions can start once the ethics answer is in and PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
 | 6 | **Windows `.exe`** (optional) | Harder with Streamlit: PyInstaller needs Streamlit's static files and a small launcher script. Test it on a laptop that doesn't have Python. |
-| 7 | **Report / paper** in SoftwareX structure | Put it in `paper/`. It needs: the code metadata table C1–C10, motivation, a description with the architecture figure, the comparison table (≥ 5 tools, see the novelty search), the case studies, impact (usability results) and limitations. |
+| 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
 | 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
-| 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. |
+| 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. Last checked 29 November: open, nothing released. |
 
 ## Known limitations (say these honestly in the report)
 - English only.

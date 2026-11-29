@@ -53,7 +53,7 @@ Issues = "https://github.com/omargh007/multiverse-studio/issues"
 
 [tool.hatch.build.targets.sdist]
 # example data are GPL-3; the published package stays MIT
-exclude = ["/examples/data"]
+exclude = ["/examples/data", "/paper"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/multiverse_studio"]

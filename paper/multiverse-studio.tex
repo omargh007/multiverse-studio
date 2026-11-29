@@ -1,0 +1,333 @@
+%% Original Software Publication for SoftwareX, based on the journal's LaTeX template
+%% (softwarex-osp-template.tex, Elsevier's elsarticle class).
+%% Blanks to fill in are written \ph{NAME}; every one is described in placeholder.md.
+%% Build in this folder: latexmk -pdf multiverse-studio.tex   (or upload the folder to Overleaf)
+\documentclass[preprint,12pt, a4paper]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+
+\newcommand{\ph}[1]{\textbf{[\texttt{#1}]}}
+
+\journal{SoftwareX}
+
+\begin{document}
+\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+
+\begin{frontmatter}
+
+\title{Multiverse Studio: a no-code workbench for checking whether a finding survives defensible analysis choices}
+
+\author[inst]{\ph{AUTHOR-1}\corref{cor}}
+\author[inst]{\ph{AUTHOR-2}}
+\author[inst]{\ph{AUTHOR-3}}
+\cortext[cor]{Corresponding author. Email address: \ph{CORRESPONDING-EMAIL}}
+\address[inst]{\ph{AFFILIATION}}
+
+\begin{abstract}
+A finding can change with choices that careful analysts could each defend, such as which extreme values to drop or which variables to keep equal. Multiverse analysis runs all of those combinations, but the tools we found that run it require programming. Multiverse Studio is a free, open-source application that runs on the user's own computer and takes a non-programmer from a spreadsheet to a specification curve. It suggests choices from the data, fits every combination with linear, logistic or Poisson regression, and summarises the result in plain language. Three further functions address common ways of going wrong: short questions about each variable leave out analyses that adjust for, or select on, something the factor or outcome causes; the plan, including a fingerprint of the data, can be locked before results are shown; and a reported estimate can be compared with all admissible analyses. Every run can be exported as a Python script. Simulated data with known answers and re-analyses of two published questions illustrate what the software does and where it can mislead.
+\end{abstract}
+
+\begin{keyword}
+multiverse analysis \sep specification curve \sep robustness \sep reproducibility \sep causal inference \sep preregistration \sep research software
+\end{keyword}
+
+\end{frontmatter}
+
+\clearpage
+\section*{Required Metadata}
+
+\section*{Current code version}
+
+\begin{table}[!h]
+\footnotesize
+\begin{tabular}{|l|p{4.9cm}|p{6.8cm}|}
+\hline
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Information} \\
+\hline
+C1 & Current code version & \ph{VERSION} \\
+\hline
+C2 & Permanent GitHub link to code/repository used for this code version & \ph{RELEASE-LINK} \\
+\hline
+C3 & Legal Code License & MIT \\
+\hline
+C4 & Code versioning system used & git \\
+\hline
+C5 & Software code languages, tools, and services used & Python; Streamlit, statsmodels, pandas, NumPy, Matplotlib, Altair, openpyxl \\
+\hline
+C6 & Compilation requirements, operating environments \& dependencies & Python 3.10 or later; dependencies are installed by pip. Tested automatically on Windows and Linux; macOS is not tested. A web browser on the same computer \\
+\hline
+C7 & If available Link to developer documentation/manual & \url{https://github.com/omargh007/multiverse-studio/blob/main/docs/user-guide.md} \\
+\hline
+C8 & Support email for questions & \ph{SUPPORT-EMAIL} \\
+\hline
+\end{tabular}
+\caption{Code metadata (mandatory)}
+\end{table}
+
+\section{Motivation and significance}
+
+An analysis of observational data is a chain of decisions: how to treat extreme or missing values, which variables to adjust for, whom to include and how to measure each quantity. Several answers are often reasonable, and the conclusion can depend on which were taken \cite{gelman2014}. Undisclosed flexibility of this kind makes false-positive findings much easier to obtain \cite{simmons2011}. In one study, 29 teams analysed the same data to answer the same question; their estimated odds ratios ranged from 0.89 to 2.93, and 20 teams found a significant positive effect while nine did not \cite{silberzahn2018}.
+
+Multiverse analysis \cite{steegen2016} and specification-curve analysis \cite{simonsohn2020} respond by running every defensible combination of choices and reporting the whole set. The reader sees how the estimate moves, which decisions move it and whether the pattern is stronger than chance would produce.
+
+Existing software that runs such analyses is mostly used from code, for example the R packages specr \cite{specr} and multiverse \cite{sarma2023}, the Boba language with its result viewer \cite{liu2021}, and the Python libraries RobustiPy \cite{robustipy}, specification-curve \cite{speccurve} and multiversum \cite{multiversum}. Graphical tools cover parts of the task: SMART helps researchers define and document a multiverse but does not run it \cite{short2025}, and metaMultiverse targets meta-analyses of study-level effect sizes \cite{metamultiverse}. A browser view that would fit and show a specification curve has been proposed for the Scatterize application but was not released when we last checked, on 29 November 2026 \cite{scatterize}. In a search of SoftwareX, the Journal of Open Source Software, package indexes, GitHub, and the jamovi and JASP module lists (22 November 2026), we found no free tool that lets a non-programmer run a multiverse on their own individual-level data through a graphical interface. Table~\ref{tab:related} compares the closest tools.
+
+\begin{table}[!htb]
+\footnotesize
+\begin{tabular}{|l|p{3.1cm}|c|c|c|c|}
+\hline
+\textbf{Tool} & \textbf{Used through} & \textbf{Runs} & \textbf{Causal} & \textbf{Plan} & \textbf{Code} \\
+ & & \textbf{models} & \textbf{checks} & \textbf{lock} & \textbf{export} \\
+\hline
+specr \cite{specr} & R code & yes & -- & -- & is code \\
+multiverse \cite{sarma2023} & R code & yes & -- & -- & is code \\
+Boba \cite{liu2021} & Boba code; viewer & yes & -- & -- & yes \\
+RobustiPy \cite{robustipy} & Python code & yes & -- & -- & is code \\
+specification-curve \cite{speccurve} & Python code & yes & -- & -- & is code \\
+multiversum \cite{multiversum} & Python code, config & yes & -- & -- & is code \\
+SMART \cite{short2025} & web forms & no & -- & -- & -- \\
+metaMultiverse \cite{metamultiverse} & R code; graphical & meta & -- & -- & -- \\
+Multiverse Studio & graphical; Python & yes & yes & yes & yes \\
+\hline
+\end{tabular}
+\caption{Related tools. ``Causal checks'': analyses with unsuitable adjustment or selection variables are identified and excluded. ``Plan lock'': the software fingerprints the plan before showing results. A dash means we found no such function in the sources consulted in November 2026. ``meta'': meta-analytic models only.}
+\label{tab:related}
+\end{table}
+
+Running many analyses does not by itself make a conclusion sound. A multiverse contains whatever the analyst ticks, and adjusting for a variable that the factor or the outcome causes can create or hide an effect \cite{cinelli2024}; such analyses should not be counted alongside valid ones. The choices can also be revised after the results are seen, which preregistration is meant to prevent \cite{nosek2018}. Finally, a published estimate may be one of the most favourable of all the defensible versions. Multiverse Studio puts a simple instrument for each of these three problems into the same workflow.
+
+The intended users are students, researchers, analysts and reviewers who work with tables of data and do not program. A user loads a CSV or Excel file, asks whether one column affects another, ticks the choices they can defend, answers three questions about each adjustment or selection variable, runs the analyses and reads or exports the results.
+
+\section{Software description}
+
+\subsection{Software architecture}
+
+Figure~\ref{fig:arch} shows the layers. The analysis engine (\texttt{core}) and the file and figure modules (\texttt{io}, \texttt{plots}) never import the interface, which an automated test enforces, so they can be used from scripts. The interface reaches the analyses through one public module, \texttt{core.api}. A single \texttt{Session} data class holds the question, choices, fairness answers, seed, plan fingerprint and results, and every export starts from it. One seed drives all random steps, with a separate random stream for each purpose.
+
+The interface is a page served by Streamlit on \texttt{localhost} only, with usage statistics turned off: it opens in a browser, but no data leave the computer. Analyses run in a worker thread, so the page stays usable, shows progress and can cancel. Models are fitted with statsmodels \cite{seabold2010}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/architecture.pdf}
+\caption{Layers of Multiverse Studio. The engine has no dependency on the interface.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Software functionalities}
+
+\textbf{Data and question.} The user loads a file or one of five simulated examples. Each column is classified, and the type of the outcome selects linear, logistic or Poisson regression. When a column holds two words, the user states which word the effect is about.
+
+\medskip
+\textbf{Suggested choices.} The software proposes alternatives that fit the data: keeping extreme values or dropping them beyond three standard deviations or 1.5 interquartile ranges; nested sets of up to four variables to keep equal; restriction to the groups of up to two categorical variables; a log scale for strongly skewed variables; and two treatments of missing values. The user can untick any of them. The number of combinations is shown, and above a limit (1,000 by default) a seeded random sample is run.
+
+\medskip
+\textbf{Causal guardrails.} For each variable that an analysis adjusts for or selects on, the user is asked whether it happens before the factor, whether the factor could cause it and whether the outcome could cause it. The answers classify it following the account of good and bad controls in \cite{cinelli2024}. Analyses that adjust for, or restrict the data to one level of, a mediator, a collider or a consequence of the outcome are marked as unfair and left out of the verdict, although they remain visible. ``Not sure'' answers keep the analysis and flag it, and the results name any variable that was not assessed.
+
+\medskip
+\textbf{Plan lock.} By default, results are hidden until the user locks the plan. The software stores a SHA-256 fingerprint of the question, choices, answers, settings and data file with the time. Changing the plan after results have been seen is recorded and reported in later results and reports. On reopening a saved analysis, the data file is compared with its fingerprint, and old results are not shown if it has changed.
+
+\medskip
+\textbf{Verdict.} Analyses that cannot be fitted, including logistic models that do not converge and count models in which a whole group has only zeros, are counted separately and left out. Over the remaining admissible analyses the software reports the median estimate, the share with the same sign and the share significant in that direction. Following \cite{simonsohn2020}, a permutation test shuffles the factor and counts how often chance gives at least as many significant analyses. A result is labelled \emph{consistent} if this test gives $p < 0.05$ and at least 90\% of estimates share the sign, \emph{fragile} if $p \geq 0.05$, and \emph{depends on choices} otherwise. The interface starts at 100 shuffles for speed, while 500 is the library default and is advised for reported results.
+
+\medskip
+\textbf{Which choice matters, and cherry-picking.} For each decision the software shows the share of variance in the estimates explained by that decision alone. A user can enter a reported estimate; it is flagged if it falls among the most favourable 5\% of admissible analyses, or if most of them point the other way.
+
+\medskip
+\textbf{Reporting.} The page shows an interactive specification curve (Figure~\ref{fig:interface}), in which a click shows an analysis and its code. It drafts methods and results paragraphs and exports a Python script, a JSON report with software versions, a PDF report and a file that reopens the analysis.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/interface.png}
+\caption{Results page for a simulated example in which the true effect is zero. The plan stays on the left; the verdict and the specification curve are on the right.}
+\label{fig:interface}
+\end{figure}
+
+\subsection{Availability and installation}
+
+{\sloppy The source code is public at \url{https://github.com/omargh007/multiverse-studio} under the MIT licence. \ph{PYPI-RELEASE} The archived release has the identifier \ph{ZENODO-DOI}. After installation, \texttt{python -m multiverse\_studio} starts the application. Continuous integration lints the code and runs the tests on Windows and Linux with Python 3.10 and 3.12, and builds the package. More than 200 automated tests cover about 98\% of the lines of the library and the interface controller; the page-drawing and launcher modules are excluded from that figure.\par}
+
+\subsection{Sample code}
+
+The engine can be used without the interface. The following script builds a simulated data set in which a variable is caused by both the factor and the outcome, and excludes the analyses that adjust for it or select on it:
+
+\medskip\noindent\begin{minipage}{\linewidth}
+\begin{footnotesize}
+\begin{verbatim}
+from multiverse_studio.core import api
+from multiverse_studio.core.types import GuardrailAnswers
+
+df = api.simulate("collider", n=300, seed=1)
+profile = api.profile_data(df)
+decisions = api.suggest_decisions(profile, "grade", "sleep_hours", df)
+specs = api.build_specs(decisions, max_specs=1000, seed=1)
+results = api.run_multiverse(df, "grade", "sleep_hours", "linear",
+                             decisions, specs)
+answers = {v: GuardrailAnswers(True, False, False)
+           for v in api.variables_to_assess(decisions)}
+answers["scholarship"] = GuardrailAnswers(False, True, True)
+results = api.mark_validity(results, decisions,
+                            api.assess_controls(answers))
+print(api.summarize(results).explanation)
+\end{verbatim}
+\end{footnotesize}
+\end{minipage}
+
+\section{Illustrative examples}
+
+\subsection{Simulated data with known answers}
+
+Five built-in scenarios simulate students whose true effect of sleep on grades is known: a real effect, no effect, a hidden common cause, a mediator and a collider. We analysed each with the suggested choices, 300 rows and 200 seeds, answering the fairness questions according to how the data were generated, once ignoring the answers and once applying them. Figure~\ref{fig:sim} shows the median estimate of each multiverse, summarised over the seeds; no permutation test was run.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/simulation.pdf}
+\caption{Typical effect with and without causal guardrails in five simulated scenarios (200 seeds of 300 rows). Points are the median over seeds and lines span the central 95\% of seeds.}
+\label{fig:sim}
+\end{figure}
+
+With a collider, the unguarded multiverses reported a negative effect (typical estimate $-1.68$, with 52\% of analyses significant) where none exists; with guardrails the typical estimate was 0.18 and 7\% were significant. With a mediator, whose true total effect is 3.4, guardrails moved the typical estimate from 2.91 to 3.54 and the share of significant analyses from 70\% to 93\%. Where there is no bad variable to remove, the two coincide by construction.
+
+\medskip
+The hidden common cause shows a limit. The typical estimate was 0.31 where the truth is zero, and 24\% of analyses were significant, because analyses that leave out the common cause remain admissible: the guardrails exclude harmful adjustment but do not require helpful adjustment. The choice-importance display points to this decision, and the user must act on it. The smaller upward shift when there is no effect (0.13) has the same kind of source: a part-time job lowers both sleep and grades in the simulator, and not every analysis adjusts for it.
+
+\subsection{Hurricane names}
+
+Jung et al. \cite{jung2014} reported that hurricanes with more feminine names caused more deaths, and a specification curve of 1,728 analyses later found the evidence not robust \cite{simonsohn2020}. We re-analysed 94 hurricanes, using data distributed with the multiverse package \cite{sarma2023}, with linear regression of $\log(\mathrm{deaths}+1)$ and 48 analyses for each of two measures of name femininity (Figure~\ref{fig:hurricane}). Dropping the deadliest storms selects cases by the outcome, so the software leaves those analyses out of its verdict; we also counted all 48, as the earlier work does.
+
+For the coders' femininity rating, the median estimate was 0.020 per rating point over the 16 admissible analyses (0.014 over all 48); for female against male names it was 0.111 (0.081). None of the 96 analyses was significant at 0.05, and the smallest $p$-value was 0.33. This is an adapted analysis: the software offers neither the negative binomial model nor the interaction with damage on which the original claim rests, so it does not test that claim.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/hurricanes.pdf}
+\caption{Specification curve for the femininity rating (48 analyses). Hollow points are analyses left out because they select storms by the number of deaths.}
+\label{fig:hurricane}
+\end{figure}
+
+\subsection{Fertility and religiosity}
+
+Durante et al. \cite{durante2013} reported that around ovulation single women were less religious and women in relationships more religious. Steegen et al. \cite{steegen2016} constructed the data in 210 defensible ways and found the interaction between fertility and relationship status significant in 88. The software has no interaction terms, so we analysed single and partnered women separately, with 210 analyses per group in 30 locked runs of 500 shuffles each (Table~\ref{tab:fertility}, Figure~\ref{fig:fertility}).
+
+\begin{table}[!htb]
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Group} & \textbf{Analyses} & \textbf{Median} & \textbf{Same} & \textbf{Signif-} & \textbf{Consistent} \\
+ & & \textbf{effect} & \textbf{sign} & \textbf{icant} & \textbf{runs} \\
+\hline
+Single & 210 & $-0.76$ & 193 & 19 & 2 of 15 \\
+Partnered & 210 & $+0.98$ & 208 & 78 & 8 of 15 \\
+Single, repeats removed & 140 & $-0.75$ & 131 & 14 & 1 of 15 \\
+Partnered, repeats removed & 140 & $+0.73$ & 138 & 40 & 6 of 15 \\
+\hline
+\end{tabular}
+\caption{Religiosity (scale 1 to 9) at high minus low fertility. Significant analyses are those with $p < 0.05$ in the direction of the median.}
+\label{tab:fertility}
+\end{table}
+
+The directions matched the original report in most analyses, but significance depended strongly on the definition of the fertile window. After running the planned analyses we noticed that, within one group, two of the three definitions of relationship status select the same women, so a third of the analyses repeat another. Removing the repeats lowered the counts and changed three run labels from consistent to fragile. The software does not detect such duplicates. Outside the application, our preparation of the data reproduced the published interaction test for the original choices ($F(1,299)=8.21$, $p=0.004$); over all 210 data sets it gave 91 significant interactions, compared with 88 in \cite{steegen2016}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fertility.pdf}
+\caption{All 210 estimates for single women and for women in relationships, by definition of the fertile window (F1 to F5). Filled points are significant at 0.05; the vertical line marks no difference.}
+\label{fig:fertility}
+\end{figure}
+
+The plans, results and saved analyses for both questions, with the scripts that produce them, are in the repository's \texttt{examples} folder.
+
+\section{Impact}
+
+Multiverse Studio is meant to make a robustness check available at the point where many analyses are actually done, by people who work in spreadsheets or menu-driven statistics programs. A researcher can ask which defensible decisions a conclusion depends on; a reviewer can place a reported estimate among the alternatives; and a teacher can show, with data whose truth is known, how adjusting for the wrong variable creates an effect. The exported script lets someone who does program inspect and repeat what a colleague did without writing code.
+
+We are not aware of use outside the development team, and the software has no publications based on it yet.
+
+\subsection{Usability study}
+
+We designed a study in which adults outside computer science answer the same four-analysis question twice, on two simulated data sets: once with Multiverse Studio and once with either Excel or PSPP, in counterbalanced order. We record time on task, correct answers, completion within 15 minutes and the System Usability Scale \cite{brooke1996} for each tool. Written help is provided for the comparison tool only, so that an advantage for the application cannot come from better instructions. The protocol, materials and scoring script are in the repository.
+
+\ph{USABILITY-RESULTS}
+
+\ph{ETHICS-STATEMENT}
+
+\section{Conclusions}
+
+Multiverse Studio lets a non-programmer run a specification-curve analysis on their own data, keep unsuitable analyses out of the verdict, lock the plan before looking, check a reported estimate and hand over a script that repeats the work. The examples show both its use and its limits.
+
+The software fits linear, logistic and Poisson regression only, to data with one row per case, with no interaction terms, mixed or panel models, and its interface is in English. Outcomes that hold only whole numbers are treated as counts. The guardrails are only as good as the user's causal answers, and they do not require adjustment for common causes. The plan lock shows that a plan preceded the results of one session, but cannot stop someone from starting another. Identical analyses reached through different choices are counted twice. The permutation test is slow for large multiverses. A label such as ``consistent'' describes agreement among the chosen analyses; it does not establish that the factor causes the outcome.
+
+\section*{CRediT authorship contribution statement}
+
+\ph{CREDIT-STATEMENT}
+
+\section*{Declaration of competing interest}
+
+\ph{COMPETING-INTERESTS}
+
+\section*{Funding}
+
+\ph{FUNDING}
+
+\section*{Data availability}
+
+The data for both case studies are in \texttt{examples/data} of the repository. They come from the R package multiverse, version 0.6.2, and are licensed under the GNU General Public License, version 3 or later. The simulated data are produced by the software. \ph{USABILITY-DATA}
+
+\section*{Acknowledgements}
+
+\ph{ACKNOWLEDGEMENTS}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the authors used Claude (Anthropic) to draft the text of the manuscript, prepare its figures and tables, and check its references. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. \ph{DECLARATION-CONFIRM}
+
+\begin{thebibliography}{00}
+
+\bibitem{gelman2014} Gelman A, Loken E. The statistical crisis in science. Am Sci 2014;102:460. \url{https://doi.org/10.1511/2014.111.460}.
+
+\bibitem{simmons2011} Simmons JP, Nelson LD, Simonsohn U. False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant. Psychol Sci 2011;22:1359-66. \url{https://doi.org/10.1177/0956797611417632}.
+
+\bibitem{silberzahn2018} Silberzahn R, Uhlmann EL, Martin DP, Anselmi P, Aust F, Awtrey E, et al. Many analysts, one data set: making transparent how variations in analytic choices affect results. Adv Methods Pract Psychol Sci 2018;1:337-56. \url{https://doi.org/10.1177/2515245917747646}.
+
+\bibitem{steegen2016} Steegen S, Tuerlinckx F, Gelman A, Vanpaemel W. Increasing transparency through a multiverse analysis. Perspect Psychol Sci 2016;11:702-12. \url{https://doi.org/10.1177/1745691616658637}.
+
+\bibitem{simonsohn2020} Simonsohn U, Simmons JP, Nelson LD. Specification curve analysis. Nat Hum Behav 2020;4:1208-14. \url{https://doi.org/10.1038/s41562-020-0912-z}.
+
+\bibitem{specr} Masur PK, Scharkow M. specr: conducting and visualizing specification curve analyses. Version 1.1.0 [software]. CRAN; 2026. \url{https://CRAN.R-project.org/package=specr}.
+
+\bibitem{sarma2023} Sarma A, Kale A, Moon MJ, Taback N, Chevalier F, Hullman J, et al. multiverse: multiplexing alternative data analyses in R notebooks. In: Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems; 2023, p. 1-15. \url{https://doi.org/10.1145/3544548.3580726}.
+
+\bibitem{liu2021} Liu Y, Kale A, Althoff T, Heer J. Boba: authoring and visualizing multiverse analyses. IEEE Trans Vis Comput Graph 2021;27:1753-63. \url{https://doi.org/10.1109/TVCG.2020.3028985}.
+
+\bibitem{robustipy} Valdenegro D, Yan J, Dai D, Rahal C. RobustiPy: an efficient next generation multiversal library with model selection, averaging, resampling, and explainable artificial intelligence [preprint]. arXiv 2025. \url{https://arxiv.org/abs/2506.19958}.
+
+\bibitem{speccurve} Turrell A. specification-curve: specification curve analysis for econometrics, built on pyfixest. Version 0.4.2 [software]. Python Package Index. \url{https://pypi.org/project/specification-curve/} [accessed 29 November 2026].
+
+\bibitem{multiversum} Simson J. multiversum: a helper package to conduct multiverse analyses in Python. Version 0.7.2 [software]. Python Package Index. \url{https://pypi.org/project/multiversum/} [accessed 29 November 2026].
+
+\bibitem{short2025} Short CA, Inceler YC, Frank M, Hildebrandt A. The Systematic Multiverse Analysis Registration Tool for defining multiverse analyses. R Soc Open Sci 2025;12:250800. \url{https://doi.org/10.1098/rsos.250800}.
+
+\bibitem{metamultiverse} Plessen CY. metaMultiverse: principled multiverse meta-analysis in R. Version 0.4.0 [software]. Zenodo; 2026. \url{https://doi.org/10.5281/zenodo.22827054}.
+
+\bibitem{scatterize} Scatterize. Scatterverse: multiverse / specification-curve view, issue 65. GitHub. \url{https://github.com/njvack/scatterize/issues/65} [accessed 29 November 2026].
+
+\bibitem{cinelli2024} Cinelli C, Forney A, Pearl J. A crash course in good and bad controls. Sociol Methods Res 2024;53:1071-104. \url{https://doi.org/10.1177/00491241221099552}.
+
+\bibitem{nosek2018} Nosek BA, Ebersole CR, DeHaven AC, Mellor DT. The preregistration revolution. Proc Natl Acad Sci USA 2018;115:2600-6. \url{https://doi.org/10.1073/pnas.1708274114}.
+
+\bibitem{seabold2010} Seabold S, Perktold J. Statsmodels: econometric and statistical modeling with Python. In: Proceedings of the 9th Python in Science Conference; 2010, p. 92-6. \url{https://doi.org/10.25080/Majora-92bf1922-011}.
+
+\bibitem{jung2014} Jung K, Shavitt S, Viswanathan M, Hilbe JM. Female hurricanes are deadlier than male hurricanes. Proc Natl Acad Sci USA 2014;111:8782-7. \url{https://doi.org/10.1073/pnas.1402786111}.
+
+\bibitem{durante2013} Durante KM, Rae A, Griskevicius V. The fluctuating female vote: politics, religion, and the ovulatory cycle. Psychol Sci 2013;24:1007-16. \url{https://doi.org/10.1177/0956797612466416}.
+
+\bibitem{brooke1996} Brooke J. SUS: a ``quick and dirty'' usability scale. In: Jordan PW, Thomas B, Weerdmeester BA, McClelland IL, editors. Usability evaluation in industry. London: Taylor \& Francis; 1996, p. 189-94.
+
+\end{thebibliography}
+
+\section*{Current executable software version}
+
+No separate executable is distributed. The software is installed with Python, as described in Section 2.3.
+
+\end{document}
