@@ -6,9 +6,9 @@
 Update this file when you finish a task: tick it off and move it to Done.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 201 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 205 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 17 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, and the report and slides. 16 known bugs are still open (table below).
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -28,7 +28,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-11, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
+- [x] Docs: architecture, decisions D-1 to D-12, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -46,6 +46,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Case study 2, fertility and religiosity (`examples/fertility/`): adapted re-analysis of Durante et al. (2013) after Steegen et al. (2016), as separate effects for single and partnered women (no interaction terms). Directions mostly stable; 19 of 210 (single) and 78 of 210 (partnered) significant, 14 and 40 of 140 once repeated analyses are removed. Three of 30 run labels change from consistent to fragile without the repeats.
 - [x] Bug fixed: a reopened analysis showed old results over changed data (bug 4 below, decision D-11). A changed file with the same name now gets its own copy. Checked in the app in light and dark mode.
 - [x] Short user guide (`docs/user-guide.md`), required by the course brief. Its example was followed step by step in the app, and a test checks its pictures and on-screen labels.
+- [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -86,7 +87,7 @@ Next: bug 5.
 | 21 | "Nobody, not even you, can change the analysis" is not true | False claim | Open |
 | 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Open |
 | 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Open |
-| 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Open |
+| 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
 
 Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced.
 

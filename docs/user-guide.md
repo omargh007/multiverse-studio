@@ -60,7 +60,7 @@ For each variable, answer three questions: does it happen before the factor, cou
 
 Keeping equal something that the factor or the outcome causes distorts the effect, so those analyses are left out of the verdict. If you skip a question, the analyses are kept and the results say what was not checked. Press **Use these answers**.
 
-**If you later change your question, check every answer again.** Earlier answers stay filled in, although they were about the old factor and outcome.
+Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
 ### Run
 Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 100 shuffles to keep runs quick. For a result you will report, choose 500: with 100, a real effect is sometimes labelled fragile.

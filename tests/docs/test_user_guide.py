@@ -29,7 +29,6 @@ def test_bold_labels_are_words_the_app_shows():
     ).replace("&amp;", "&")
     not_labels = {
         "does a finding hold up",
-        "If you later change your question, check every answer again.",
         "Reopen",
         "Changing the plan after you have seen results",
         "⋮",
