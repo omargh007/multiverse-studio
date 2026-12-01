@@ -1,9 +1,47 @@
 # Project status
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-01
 **Presentation:** about 7 December 2026
 
-Update this file when you finish a task: tick it off and move it to Done.
+New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
+
+## Pick up here
+Work paused after pull request #20 (merged 1 December). Nothing is half done: every finished change is in `main`. Check `gh pr list` and `git log origin/main` for anything newer.
+
+**Next task** (take the first that can start):
+1. **Item A, 500 shuffles**, only once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say the app starts at 100.
+2. **Bug 6**, then the other open bugs in table order, one pull request each. Bugs 2 and 11 need a decision before any code.
+3. **Release preparation** (To do 5).
+
+**How the work is done**
+- One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
+- Ask when something is unclear or a choice changes how the app behaves. Decisions already taken are in `docs/decisions.md`.
+- Every change updates this file and `CHANGELOG.md`. A change to the workflow, a feature, on-screen wording, a number or a limitation also updates `docs/user-guide.md`, `paper/multiverse-studio.tex` and the presentation (below).
+- Look at interface changes in the running app, light and dark.
+- Follow the hard rules in `CLAUDE.md`. The statements before the paper's references are required by the journal: keep them.
+
+**Kept outside the repository**, on one team laptop in the folder that holds the repository. They are not on GitHub, so ask for them if you do not have them.
+
+| File | What it is |
+|---|---|
+| `presentation/multiverse-studio-slides.pptx`, `demo-script.md`, `backup/` | slides (15 minutes, three speakers), the timed demo and fallback pictures |
+| `presentation/source/` | `build.js` rebuilds the slides and `rehearse.py` walks the demo. If the slides no longer match `last-build.sha256`, someone edited them by hand: edit that file and do not rebuild over it |
+| `multiverse-studio-paper-draft.pdf` | built copy of the paper; rebuild it after changing `paper/` |
+| `verdict-rule-note.md` | note to the teammates about item A |
+| two course documents | the project brief and the extra information |
+
+**Waiting on people**
+- **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
+- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); hear about the new `api.level_decision` in `core/api.py`.
+- **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
+- **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
+- **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
+- **Repository owner:** connecting Zenodo probably needs the owner's account.
+
+**Small stale text still to fix**
+- `README.md`, Development: it says the interface test skips without a display. It does not.
+- `CHANGELOG.md` has two "Unreleased" headings.
+- `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
 
 ## Where we are
 The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 228 tests.
