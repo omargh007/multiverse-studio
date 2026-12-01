@@ -21,6 +21,7 @@ import pandas as pd
 
 from ..core import api
 from ..core.choices import PREDICTOR_KINDS
+from ..core.models import as_words
 from ..core.serialize import session_from_dict
 from ..core.specs import count_specs
 from ..core.types import (
@@ -288,8 +289,8 @@ class Workbench:
             columns = [option.params.get("column"), *option.params.get("columns", [])]
             if any(c is not None and c not in new.names for c in columns):
                 return False
-            if option.params.get("fn") == "is":  # the two words the user chose between
-                words = set(self.df[option.params["column"]].dropna().astype(str))
+            if option.params.get("fn") == "is":  # the two values the user chose between
+                words = set(as_words(self.df[option.params["column"]].dropna()))
                 if not words <= {option.params["value"], option.params["other"]}:
                     return False
         return True

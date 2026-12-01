@@ -390,7 +390,7 @@ def question_editor(wb: Workbench) -> None:
 
 
 def level_picker(wb: Workbench, d) -> None:
-    """For a column holding two words: which one the effect is about."""
+    """For a column holding two values that need naming: which one the effect is about."""
     p = d.options[0].params
     key = f"{d.id}_{wb.revision}_{p['column']}"
     st.session_state[key] = p["value"]  # the plan is the source of truth

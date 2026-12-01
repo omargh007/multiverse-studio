@@ -38,6 +38,12 @@ def _as_numeric(series: pd.Series) -> pd.Series:
     raise DataPrepError(f"'{series.name}' is not numeric and has {len(levels)} levels.")
 
 
+def as_words(series: pd.Series) -> pd.Series:
+    """Values as the words a level choice compares; a whole number loses its ".0"."""
+    words = series.astype(str)
+    return words.str.removesuffix(".0") if pd.api.types.is_float_dtype(series) else words
+
+
 def prepare_data(
     df: pd.DataFrame, y: str, x: str, decisions: Sequence[Decision], spec: Spec
 ) -> tuple[pd.DataFrame, list[str]]:
@@ -104,7 +110,7 @@ def prepare_data(
             sd = data[col].std(ddof=1)
             data[col] = (data[col] - data[col].mean()) / sd if sd > 0 else 0.0
         elif fn == "is":
-            words = data[col].astype(str)
+            words = as_words(data[col])
             unknown = sorted(set(words) - {o.params["value"], o.params["other"]})
             if unknown:
                 raise DataPrepError(
