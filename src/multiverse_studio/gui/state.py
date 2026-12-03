@@ -408,6 +408,45 @@ class Workbench:
         if self.choices_confirmed:
             self.session.decisions = self.selected_decisions()
 
+    def control_candidates(self) -> list[str]:
+        """Every column the user may choose to keep equal (bug 26)."""
+        s = self.session
+        if s.family is None:
+            return []
+        return api.control_candidates(s.profile, s.y, s.x, self.df)
+
+    def control_columns(self) -> list[str]:
+        """The columns in the "keep equal" sets now, in the order they are added."""
+        d = next((d for d in self.suggested if d.id == "controls"), None)
+        if d is None:
+            return []
+        return list(max((o.params.get("columns", []) for o in d.options), key=len))
+
+    def set_control_columns(self, columns: list[str]) -> None:
+        """Rebuild the "keep equal" sets from the user's columns, in the user's order.
+
+        Ticks on every other choice are kept; the new sets start all ticked. Fairness
+        answers are kept too (they belong to the variable), but must be confirmed again
+        because the list of variables changed.
+        """
+        columns = list(dict.fromkeys(columns))
+        if columns == self.control_columns():
+            return
+        s = self.session
+        new = api.suggest_decisions(s.profile, s.y, s.x, self.df, controls=columns)
+        new = [self._with_pick(d) for d in new]
+        old_ids = {d.id: {o.id for o in d.options} for d in self.suggested}
+        ticked = {}
+        for d in new:
+            ids = {o.id for o in d.options}
+            if d.id != "controls" and old_ids.get(d.id) == ids and d.id in self.ticked:
+                ticked[d.id] = dict(self.ticked[d.id])
+            else:
+                ticked[d.id] = {o.id: True for o in d.options}
+        self.invalidate_plan("choices")
+        self.suggested, self.ticked = new, ticked
+        self.choices_confirmed = False
+
     def set_ticked(self, decision_id: str, option_ids: list[str]) -> None:
         d = next(d for d in self.suggested if d.id == decision_id)
         new = {o.id: o.id in option_ids for o in d.options}
@@ -672,6 +711,11 @@ class Workbench:
         imp = api.decision_importance(s.results, s.decisions)
         multi = {d.id: d for d in s.decisions if len(d.options) > 1}
         return [(multi[k].label, v) for k, v in imp.items() if k in multi]
+
+    def option_effects(self) -> list[dict]:
+        """What each option of each choice does to the effect (see api.option_effects)."""
+        s = self.session
+        return api.option_effects(s.results, s.decisions, s.alpha)
 
     def result_by_id(self, spec_id: int) -> SpecResult | None:
         return next((r for r in self.session.results if r.spec_id == spec_id), None)

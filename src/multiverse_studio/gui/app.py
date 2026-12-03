@@ -441,7 +441,56 @@ def level_picker(wb: Workbench, d) -> None:
     )
 
 
+# ---------------------------------------------------------- explainability
+def option_effects_panel(wb: Workbench) -> None:
+    """What each option of each choice does: typical effect and significant share."""
+    effects = wb.option_effects()
+    if not effects:
+        return
+    with st.expander("What each choice does", expanded=False):
+        st.caption(
+            f"Typical effect ({unit_words(wb.session)}) and how many analyses are significant, "
+            "for each option. Only fair analyses are counted."
+        )
+        for e in effects:
+            rows = "".join(
+                f"<tr><td>{esc(o['label'])}</td><td class='num'>{o['n']}</td>"
+                f"<td class='num'>{o['median']:+.3g}</td>"
+                f"<td class='num'>{o['significant']} of {o['n']}</td></tr>"
+                for o in e["options"]
+            )
+            st.html(
+                f'<div class="ms-block-title" style="margin-top:10px">{esc(e["label"])}</div>'
+                f'<div class="ms-secondary" style="font-size:14px;margin:2px 0 6px">{esc(e["sentence"])}</div>'
+                '<table class="ms-opt"><thead><tr><th>Option</th><th class="num">Analyses</th>'
+                '<th class="num">Typical effect</th><th class="num">Significant</th></tr></thead>'
+                f"<tbody>{rows}</tbody></table>"
+            )
+
+
 # ------------------------------------------------------------- choices editor
+MAX_KEEP_EQUAL = 6
+
+
+def keep_equal_picker(wb: Workbench, rev: int) -> None:
+    """Which columns may be kept equal, in the order they are added (bug 26)."""
+    candidates = wb.control_candidates()
+    current = wb.control_columns()
+    kc = f"keep_cols_{rev}"
+    st.multiselect(
+        "Columns to keep equal, in the order to add them",
+        candidates,
+        default=[c for c in current if c in candidates],
+        max_selections=MAX_KEEP_EQUAL,
+        key=kc,
+        placeholder="Pick columns that could fake the effect",
+        help="Each option below adds the next column: nothing, then the first, then the first "
+        "two, and so on. Put the columns you are surest about first. We suggest the first four "
+        "usable columns of your file; replace them with the ones that matter for your question.",
+        on_change=lambda: wb.set_control_columns(list(st.session_state[kc] or [])),
+    )
+
+
 def choices_editor(wb: Workbench) -> None:
     rev = wb.revision
     wb.ensure_suggestions()
@@ -463,7 +512,12 @@ def choices_editor(wb: Workbench) -> None:
             f'<span class="ms-tech">{esc(TECH.get(d.kind.value, d.kind.value))}</span>'
             f'<div class="ms-muted" style="margin-top:2px">{esc(d.explanation)}</div></div>'
         )
-        kp = f"pills_{rev}_{d.id}"
+        if d.kind.value == "controls":
+            keep_equal_picker(wb, rev)
+        # the key names the options, so a rebuilt choice (new columns to keep equal)
+        # starts from its ticks instead of the old widget's selection
+        options_tag = abs(hash("|".join(o.label for o in d.options))) % 10**8
+        kp = f"pills_{rev}_{d.id}_{options_tag}"
         picked = st.pills(
             d.label,
             [o.id for o in d.options],
@@ -478,6 +532,14 @@ def choices_editor(wb: Workbench) -> None:
             st.html(
                 f'<div style="color:{st.session_state["_tokens"]["critical"]};font-size:13px">Tick at least one option.</div>'
             )
+    if not any(d.kind.value == "controls" for d in choices) and wb.control_candidates():
+        st.html(
+            '<div style="margin-top:6px"><span class="ms-block-title" style="font-size:14.5px">'
+            'Things to keep equal</span> <span class="ms-tech">control variables</span>'
+            '<div class="ms-muted" style="margin-top:2px">Nothing is kept equal. Pick columns '
+            "that could fake the effect to compare like with like.</div></div>"
+        )
+        keep_equal_picker(wb, rev)
     total = wb.n_total()
     formula = wb.formula()
     st.html(
@@ -982,6 +1044,7 @@ def results_view(wb: Workbench) -> None:
             st.html(
                 f'{bars}<div class="ms-secondary" style="margin-top:10px;font-size:14px">{esc(sentence)}</div>'
             )
+            option_effects_panel(wb)
         else:
             st.caption("Your plan has no choices with more than one option.")
     with right, st.container(key="card-cherry"):

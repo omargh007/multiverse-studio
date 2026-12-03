@@ -92,3 +92,63 @@ def test_row_name_columns_from_other_tools_are_not_offered(name):
     controls = next(d for d in decisions if d.kind is DecisionKind.CONTROLS)
     offered = {c for o in controls.options for c in o.params["columns"]}
     assert offered == {"age"}
+
+
+def _birthweight_like():
+    """Like the birth-weight data: an outcome-derived column comes first in the file and
+    the real confounder comes after the first four usable columns (bug 26)."""
+    import numpy as np
+
+    rng = np.random.default_rng(2)
+    n = 300
+    df = pd.DataFrame({"x": rng.integers(0, 2, n).astype(float)})
+    df["conf"] = rng.normal(size=n) + df.x
+    df["y"] = -1.0 * df.x + 2.0 * df.conf + rng.normal(size=n)
+    df.insert(0, "y_low", (df.y < 0).astype(int))  # derived from the outcome
+    for i in range(3):
+        df.insert(1 + i, f"noise{i}", rng.normal(size=n))
+    return df[["y_low", "noise0", "noise1", "noise2", "x", "conf", "y"]]
+
+
+def test_default_keeps_first_four_and_candidates_list_all():
+    df = _birthweight_like()
+    prof = profile_data(df)
+    controls = next(d for d in suggest_decisions(prof, "y", "x", df) if d.id == "controls")
+    assert controls.options[-1].params["columns"] == ["y_low", "noise0", "noise1", "noise2"]
+    from multiverse_studio.core.choices import control_candidates
+
+    assert control_candidates(prof, "y", "x", df) == ["y_low", "noise0", "noise1", "noise2", "conf"]
+
+
+def test_user_chosen_controls_in_user_order():
+    df = _birthweight_like()
+    decisions = suggest_decisions(profile_data(df), "y", "x", df, controls=["conf", "noise1"])
+    controls = next(d for d in decisions if d.id == "controls")
+    assert [o.params["columns"] for o in controls.options] == [[], ["conf"], ["conf", "noise1"]]
+    assert [o.label for o in controls.options] == ["Nothing", "conf", "conf + noise1"]
+
+
+def test_no_controls_and_bad_controls():
+    df = _birthweight_like()
+    prof = profile_data(df)
+    assert not any(d.id == "controls" for d in suggest_decisions(prof, "y", "x", df, controls=[]))
+    with pytest.raises(ValueError, match="can't be kept equal"):
+        suggest_decisions(prof, "y", "x", df, controls=["y"])
+
+
+def test_choosing_the_right_control_recovers_the_effect():
+    from multiverse_studio.core import api
+
+    df = _birthweight_like()
+    prof = profile_data(df)
+    decisions = suggest_decisions(prof, "y", "x", df, controls=["conf"])
+    results = api.run_multiverse(df, "y", "x", "linear", decisions, api.build_specs(decisions))
+    everyone = [
+        r
+        for r in results
+        if all(v in ("all", "none", "c1", "drop", "mean") for v in r.choices.values())
+    ]
+    with_conf = [r.estimate for r in everyone if r.choices["controls"] == "c1"]
+    without = [r.estimate for r in everyone if r.choices["controls"] == "none"]
+    assert with_conf and all(abs(e - (-1.0)) < 0.3 for e in with_conf)
+    assert all(e > 0 for e in without)  # the confounder flips the sign when not kept equal

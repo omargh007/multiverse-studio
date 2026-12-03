@@ -584,3 +584,29 @@ def test_shared_files_hold_no_local_path(wb):
     )
     wb.invalidate_plan("choices")  # a change after results were seen is recorded...
     assert "after results had been shown" in wb.script_text()  # ...and the script says so
+
+
+def test_user_picks_columns_to_keep_equal(wb):
+    """Bug 26: choose which columns are kept equal, and in which order."""
+    wb.load_example("real_effect")
+    wb.set_question("grade", "sleep_hours")
+    wb.ensure_suggestions()
+    assert wb.control_columns()[0] == "study_hours"
+    assert set(wb.control_columns()) < set(wb.control_candidates())
+    wb.set_ticked("outliers", ["none"])
+    assert wb.confirm_choices()
+    wb.set_control_columns(["has_job", "study_hours"])
+    assert not wb.choices_confirmed
+    assert wb.control_columns() == ["has_job", "study_hours"]
+    assert wb.ticked["outliers"] == {"none": True, "sd3": False, "iqr": False}  # kept
+    controls = next(d for d in wb.suggested if d.id == "controls")
+    assert [o.label for o in controls.options] == ["Nothing", "has_job", "has_job + study_hours"]
+    assert wb.confirm_choices()
+    assert wb.variables() == ["has_job", "study_hours"] or set(wb.variables()) >= {
+        "has_job",
+        "study_hours",
+    }
+    wb.set_control_columns([])
+    assert not any(d.id == "controls" for d in wb.suggested)
+    wb.set_control_columns(["study_hours"])
+    assert wb.control_columns() == ["study_hours"]
