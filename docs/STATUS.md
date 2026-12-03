@@ -130,7 +130,7 @@ All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11
 | 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Fixed |
 | 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
 | 25 | A row-name column (`rownames`, `Unnamed: 0`, `...1`) is offered as a thing to keep equal | Effect hidden: birth weight, smoking -284 g became -2 g | Fixed |
-| 26 | "Things to keep equal" is the first four usable columns in file order, nested. An unfair column early in the chain makes every richer set unfair, and key confounders further right are never offered | Too few fair analyses, or the important control missing | **Open: needs a team decision** |
+| 26 | "Things to keep equal" is the first four usable columns in file order, nested. An unfair column early in the chain makes every richer set unfair, and key confounders further right are never offered | Too few fair analyses, or the important control missing | Fixed with option (a): the user picks the columns and their order (up to six). Option (b) not done |
 | 27 | A 0/1 factor without words is described as "for each one-unit increase in smoke", and a linear outcome as "points of bwt" (grams) | Awkward wording | Open (small) |
 
 Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced. Numbers 25 to 27 came from the real-data test on 4 December (below).
@@ -148,7 +148,9 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 | H6 | Spector & Mazzeo (n = 32) | Does PSI teaching raise grades? (logistic) | +2.38, p = 0.03 (Greene) | Consistent, +2.379 with GPA and TUCE, exactly Greene's number | Yes |
 | H7 | Affairs (Fair 1978, n = 6,366) | Do happier marriages have fewer affairs? | Strong negative | Consistent, 100% significant | Yes |
 
-**Bug 26 options for the team:** (a) let the user choose which columns go into the "keep equal" list and in what order; (b) after the fairness answers, rebuild the nested sets without the unfair columns instead of marking them all unfair; (c) both. The scripts are kept outside the repository.
+**Bug 26:** option (a) is done: the user chooses which columns go into the "keep equal" list and in what order. Option (b), rebuilding the sets without unfair columns after the fairness answers, is not done. The scripts are kept outside the repository.
+
+**Explainability (added 4 December):** under "Which choice matters most?", **What each choice does** lists, for every option, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence per choice (`api.option_effects`). On mtcars with weight kept equal it says the manual-gearbox effect almost disappears (+7.24 to -0.02). Not yet in the PDF report.
 
 ## To do (priority order)
 
