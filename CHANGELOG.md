@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - New layout, "plan beside evidence": the plan (data, question, choices, fair comparisons) sits in a left column and folds into one-line summaries; the evidence (progress, verdict, specification curve, what matters most, cherry-pick check, ready-to-use text, Save & share) sits on the right, so a changed choice and its effect are one glance apart.
 - The specification curve is interactive (Altair): hover for details, click a dot to see that analysis and copy its code.
 - Exports are browser downloads (script, JSON report, analysis file).
+### Fixed
+- Dark mode: a selected Yes / No / Not sure answer (and a selected analysis choice) was blue text on a blue tint and hard to read. It is now a solid blue button with white text in both modes.
 ### Added
 - A short user guide with screenshots (`docs/user-guide.md`).
 - Case study 2 (`examples/fertility/`): an adapted re-analysis of the fertility and religiosity multiverse, with its data (GPL-3, kept out of the published package), locked plans, results and two saved analyses.

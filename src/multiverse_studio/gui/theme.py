@@ -203,6 +203,17 @@ def css(dark: bool = False, scale: float = 1.0) -> str:
   .st-key-topbar-spacer, .st-key-topbar > div:has(.st-key-topbar-spacer) {{ display: none !important; }}
   .st-key-topbar {{ padding-right: 2.5rem; gap: 8px 12px !important; }}
 }}
+/* Selected Yes / No / Not sure (and other segmented answers): Streamlit's default is
+   blue text on a blue tint, about 2:1 in dark mode. A solid fill with white text gives
+   5.39:1 in both modes, and the change of fill, not colour alone, marks the choice. */
+.stApp button[data-variant="segmented_control"][data-selected="true"]:not(:disabled),
+.stApp button[data-variant="pills"][data-selected="true"]:not(:disabled) {{
+  background: {t["button"]}; border-color: {t["button"]}; color: {t["text_on_accent"]};
+}}
+.stApp button[data-variant="segmented_control"][data-selected="true"]:not(:disabled) *,
+.stApp button[data-variant="pills"][data-selected="true"]:not(:disabled) * {{
+  color: {t["text_on_accent"]};
+}}
 .ms-empty p {{ max-width: 68ch; color: {t["text_secondary"]}; line-height: 1.55; margin: 0 0 10px; }}
 """
 
