@@ -122,3 +122,67 @@ def test_permutation_cancel_and_bad_n(real_run):
         api.permutation_test(
             df, "grade", "sleep_hours", "linear", decisions, specs, results, n_permutations=0
         )
+
+
+def test_permutation_cancel_stops_within_a_shuffle(real_run, monkeypatch):
+    """Bug 10: one shuffle refits every analysis, so Cancel must not wait for it to end."""
+    from multiverse_studio.core import inference
+
+    df, decisions, specs, results = real_run
+    cancel = threading.Event()
+    calls = []
+    real_fit = inference.fit_one
+
+    def counting_fit(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 3:
+            cancel.set()
+        return real_fit(*args, **kwargs)
+
+    monkeypatch.setattr(inference, "fit_one", counting_fit)
+    assert len(specs) > 10
+    with pytest.raises(Cancelled):
+        api.permutation_test(
+            df,
+            "grade",
+            "sleep_hours",
+            "linear",
+            decisions,
+            specs,
+            results,
+            n_permutations=5,
+            cancel=cancel,
+        )
+    assert len(calls) == 3
+
+
+def test_median_and_cherry_pick_use_one_scale():
+    """Bug 2: a log-scale estimate is in other units, so it stays out of the median."""
+    raw = [make_result(i, 2.0 + i / 10, 0.01, choices={"transform_x": "raw"}) for i in range(3)]
+    logged = [make_result(10 + i, 9.0, 0.01, choices={"transform_x": "log"}) for i in range(4)]
+    v = summarize(raw + logged)
+    assert v.median_estimate == pytest.approx(2.1)
+    assert v.n_valid == 7 and v.share_significant == 1.0  # signs still count everywhere
+    assert "original scale" in v.explanation
+    cp = api.cherry_pick_check(raw + logged, 2.15)
+    assert "on the original scale" in cp.explanation and cp.share_weaker == pytest.approx(2 / 3)
+    # only log-scale analyses: they share one scale and are used as they are
+    assert summarize(logged).median_estimate == 9.0
+    assert "original scale" not in summarize(raw).explanation
+
+
+def test_control_that_is_also_the_subgroup_still_fits():
+    """Bug 9: inside 'only g = 1', keeping g equal must not break a logistic fit."""
+    import numpy as np
+    import pandas as pd
+
+    rng = np.random.default_rng(3)
+    n = 400
+    df = pd.DataFrame({"x": rng.normal(size=n), "g": rng.integers(0, 2, n)})
+    df["y"] = (rng.random(n) < 1 / (1 + np.exp(-df.x))).astype(int)
+    profile = api.profile_data(df)
+    decisions = api.suggest_decisions(profile, "y", "x", df)
+    assert {"controls", "subset_g"} <= {d.id for d in decisions}
+    specs = api.build_specs(decisions)
+    results = api.run_multiverse(df, "y", "x", "logistic", decisions, specs)
+    assert all(r.ok for r in results), [r.error for r in results if not r.ok]

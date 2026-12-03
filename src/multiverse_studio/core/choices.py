@@ -7,10 +7,12 @@ untick options or remove whole decisions.
 
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 from .models import as_words
-from .types import ColumnKind, DataProfile, Decision, DecisionKind, Option
+from .types import ColumnInfo, ColumnKind, DataProfile, Decision, DecisionKind, Option
 
 MAX_CONTROLS = 4
 MAX_SUBSET_DECISIONS = 2
@@ -58,13 +60,43 @@ def _outliers(profile: DataProfile, y: str, x: str) -> Decision | None:
     )
 
 
-def _controls(profile: DataProfile, y: str, x: str) -> tuple[Decision | None, list[str]]:
+# "id", "student_id", "StudentID", "row number", "case_no", "index" ...
+_ID_NAME = re.compile(
+    r"(?i:^(id|ids|index|row|rownum|case|respondent)$)"
+    r"|(?i:[_\s.\-](id|no|nr|number|num|code|index)$)"
+    r"|[a-z]ID$"  # StudentID (case-sensitive, so "paid" and "valid" don't match)
+)
+
+
+def looks_like_id(col: ColumnInfo, n_rows: int, df: pd.DataFrame | None = None) -> bool:
+    """A label for each row (an ID), not a measurement: never a thing to keep equal.
+
+    Every value must be different, and either the name says ID or the values are
+    whole numbers counting up without gaps (a row number). A measured number such as
+    income can also be all different, so uniqueness alone is not enough.
+    """
+    if n_rows < 3 or col.n_unique < n_rows - col.n_missing:
+        return False
+    if _ID_NAME.search(col.name.strip()):
+        return True
+    if df is None or col.name not in df or col.kind not in CONTINUOUS:
+        return False
+    values = pd.to_numeric(df[col.name], errors="coerce").dropna()
+    if values.empty or not (values == values.round()).all():
+        return False
+    return bool(values.max() - values.min() + 1 == len(values))
+
+
+def _controls(
+    profile: DataProfile, y: str, x: str, df: pd.DataFrame | None = None
+) -> tuple[Decision | None, list[str]]:
     candidates = [
         c.name
         for c in profile.columns
         if c.name not in (x, y)
         and c.kind in CONTROL_KINDS
         and not (c.kind is ColumnKind.CATEGORICAL and c.n_unique > 10)
+        and not looks_like_id(c, profile.n_rows, df)
     ][:MAX_CONTROLS]
     if not candidates:
         return None, []
@@ -239,7 +271,7 @@ def suggest_decisions(
     outliers = _outliers(profile, y, x)
     if outliers:
         decisions.append(outliers)
-    controls, candidates = _controls(profile, y, x)
+    controls, candidates = _controls(profile, y, x, df)
     if controls:
         decisions.append(controls)
     decisions += _subsets(profile, y, x, df)

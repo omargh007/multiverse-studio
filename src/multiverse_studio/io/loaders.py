@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import codecs
 import csv
+import importlib.util
 import re
 from pathlib import Path
 
@@ -80,6 +81,12 @@ def load_table(path: str | Path, sheet: str | int = 0) -> pd.DataFrame:
     if suffix not in SUPPORTED:
         raise DataLoadError(
             f"'{path.name}' is not a supported file. Please use CSV or Excel (.xlsx)."
+        )
+    if suffix == ".xls" and importlib.util.find_spec("xlrd") is None:
+        # old Excel files need the optional xlrd reader, which is not installed (bug 12)
+        raise DataLoadError(
+            f"'{path.name}' is an old Excel file (.xls). In Excel, choose File, Save As, "
+            "and pick Excel Workbook (.xlsx) or CSV UTF-8, then load that file."
         )
     try:
         if suffix in {".xlsx", ".xls"}:

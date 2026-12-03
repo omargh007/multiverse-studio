@@ -1,6 +1,6 @@
 """Specification curve figure (two panels). Pure Matplotlib, so it can be tested.
 
-Top panel: estimates sorted ascending with 95% CI whiskers. Colour encodes
+Top panel: estimates sorted ascending with CI whiskers at 1 - alpha. Colour encodes
 significant-same-direction / significant-opposite / not significant (from
 ``plots.palette``). Left-out universes (guardrails) are hollow markers, a second
 encoding besides colour. An optional dashed line marks a reported estimate

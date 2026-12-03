@@ -1,7 +1,7 @@
 """Interactive charts for the Streamlit interface (Altair / Vega-Lite).
 
 Same encoding as the Matplotlib figures in ``plots/`` (which the PDF export
-uses): estimates sorted from smallest to largest, 95% intervals, colour for
+uses): estimates sorted from smallest to largest, intervals at 1 - alpha, colour for
 significance, and hollow markers for analyses the fair-comparison questions
 left out, so colour never carries meaning alone. Colours come from
 ``plots.palette``. No Streamlit import.
@@ -110,12 +110,13 @@ def spec_curve_chart(
     height: int = 260,
     gutter: int | None = AXIS_GUTTER,
 ) -> alt.TopLevelMixin:
-    """The specification curve: sorted estimates, 95% intervals, significance colour.
+    """The specification curve: sorted estimates, intervals at 1 - alpha, significance colour.
 
     With ``interactive=True`` a click selects one analysis (selection name
     ``"pick"``, field ``spec_id``); the app shows its details.
     """
     pal = palette(dark)
+    level = f"{(1 - alpha) * 100:g}%"  # intervals are computed at the chosen alpha
     df = curve_frame(results, decisions, alpha, show_invalid)
     if df.empty:
         df = pd.DataFrame(
@@ -142,8 +143,8 @@ def spec_curve_chart(
     color = alt.Color("category:N", scale=_colors(dark), legend=None)
     tooltip = [
         alt.Tooltip("estimate:Q", title=y_label or "Effect", format="+.3g"),
-        alt.Tooltip("ci_low:Q", title="95% low", format="+.3g"),
-        alt.Tooltip("ci_high:Q", title="95% high", format="+.3g"),
+        alt.Tooltip("ci_low:Q", title=f"{level} low", format="+.3g"),
+        alt.Tooltip("ci_high:Q", title=f"{level} high", format="+.3g"),
         alt.Tooltip("p:Q", title="p", format=".3f"),
         alt.Tooltip("category:N", title="Result"),
         alt.Tooltip("fair:N", title="Comparison"),
@@ -212,7 +213,10 @@ SHORTER = {
 def row_label(d: Decision, option: str) -> str:
     """Short, unambiguous row name for the choices panel, e.g. "Kept equal: study_hours"."""
     if d.kind.value == "subset":
-        col = next((o.params.get("column") for o in d.options if o.params.get("column")), None)
+        # each option names its own column: one choice may mix groups of several (bug 23)
+        own = next((o.params.get("column") for o in d.options if o.label == option), None)
+        cols = {o.params.get("column") for o in d.options if o.params.get("column")}
+        col = own if own else (next(iter(cols)) if len(cols) == 1 else None)
         prefix = f"Group {col}" if col else "Who"
         option = option.replace("Only ", "").replace(f"{col} = ", "= ") if col else option
     elif d.kind.value == "controls":
@@ -276,7 +280,13 @@ def choices_chart(
             # second encoding besides opacity: left-out analyses are drawn as thin ticks
             strokeWidth=alt.condition(alt.datum.fair == "Fair", alt.value(2.2), alt.value(0.9)),
         )
-        .properties(height=17 * len(order))
+        .properties(
+            height=17 * len(order),
+            # Streamlit's default autosize "fit" squeezes axis padding into this height,
+            # which overlaps the rows when there are only two or three (bug 13);
+            # fit the width only, so each row keeps its 17 px
+            autosize=alt.AutoSizeParams(type="fit-x", contains="padding"),
+        )
     )
     return _config(panel, dark)
 

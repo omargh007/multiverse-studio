@@ -77,3 +77,9 @@ The three answers describe a variable relative to one outcome and one factor. Wh
 
 ## D-13: Models with no finite estimate
 A logistic universe whose optimiser does not converge, even after a second try on standardised columns (very large or small values can stall it), and a Poisson universe in which one group of a yes/no or word column has only zero counts, count as "could not be fitted": they stay out of the median, the shares and the luck check. The logistic rule also drops universes where only a kept-equal variable causes the problem, which is the safer choice. The count rule looks at one column at a time.
+
+## D-14: One scale for sizes
+A "Log scale" choice for the factor or the outcome changes what one unit of the effect means. The sign and the significance of every analysis still count towards the shares, but the typical effect (the median) and the cherry-pick check use only the analyses with both variables on their original scale, and the app, the results text and the verdict say so. If every analysis uses a log scale, they share one scale and all are used. The curve still shows every analysis. Proposed while fixing bug 2; the team should confirm it.
+
+## D-15: Choosing the model for whole numbers
+A column of whole numbers is read as a count and gets Poisson regression, but a score (a rating from 1 to 10, say) is better treated as a measurement. For such an outcome the question step offers Poisson or linear regression; Poisson stays the default. Other outcomes have one fitting model. The scope of D-1 (linear, logistic, Poisson) is unchanged. Proposed while fixing bug 11; the team should confirm it.

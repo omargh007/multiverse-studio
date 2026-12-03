@@ -68,6 +68,17 @@ def tokens(dark: bool = False) -> dict[str, str]:
     return {name: pair[i] for name, pair in COLORS.items()}
 
 
+def live_tokens() -> dict[str, str]:
+    """``{name: "light-dark(light, dark)"}``: CSS colours that follow the shown theme.
+
+    Streamlit sets ``color-scheme`` on its app root from the theme the browser is
+    showing, so these values switch the moment the reader changes Light / Dark in
+    Settings. The server's view of the theme (``st.context.theme``) only catches up
+    on the next rerun, which left our text in the old mode's colour until a click.
+    """
+    return {name: f"light-dark({light}, {dark})" for name, (light, dark) in COLORS.items()}
+
+
 def streamlit_theme_flags() -> list[str]:
     """Command-line options that give Streamlit our light and dark themes.
 
@@ -117,8 +128,12 @@ def streamlit_theme_flags() -> list[str]:
 
 
 def css(dark: bool = False, scale: float = 1.0) -> str:
-    """The stylesheet for what Streamlit's theme does not reach."""
-    t = tokens(dark)
+    """The stylesheet for what Streamlit's theme does not reach.
+
+    Colours use :func:`live_tokens`, so the sheet is right in both modes whatever
+    ``dark`` says; ``dark`` only sets the page root outside Streamlit's app.
+    """
+    t = live_tokens()
     return f"""
 :root {{ color-scheme: {"dark" if dark else "light"}; }}
 .stApp {{ zoom: {scale}; }}

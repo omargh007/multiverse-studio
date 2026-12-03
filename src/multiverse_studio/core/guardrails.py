@@ -7,7 +7,7 @@ per candidate control (GuardrailAnswers); these rules map answers to a role:
   caused_by_x  caused_by_y  before_x  ->  role            keep?
   -----------  -----------  --------      -------------   -----
   True         True         any           COLLIDER        no
-  True         False/None   any           MEDIATOR        no
+  True         False/None   any           MEDIATOR        no   (None: reason names both roles)
   False/None   True         any           OUTCOME_PROXY   no
   False        False        True          CONFOUNDER      yes
   False        False        False/None    NEUTRAL         yes
@@ -48,20 +48,27 @@ def assess_control(variable: str, answers: GuardrailAnswers) -> ControlAssessmen
             "Keeping it equal creates a fake link.",
         )
     if by_x is True:
-        return ControlAssessment(
-            variable,
-            CausalRole.MEDIATOR,
-            False,
-            f"{variable} is caused by the factor and lies on its path to the outcome "
-            "(a mediator). Keeping it equal hides part of the real effect.",
-        )
+        if by_y is False:
+            reason = (
+                f"{variable} is caused by the factor and lies on its path to the outcome "
+                "(a mediator). Keeping it equal hides part of the real effect."
+            )
+        else:  # outcome question unanswered or "Not sure": don't claim which role
+            reason = (
+                f"{variable} is caused by the factor, so it lies on the path to the outcome "
+                "(a mediator) or is also caused by the outcome (a collider). "
+                "Either way, keeping it equal distorts the effect."
+            )
+        return ControlAssessment(variable, CausalRole.MEDIATOR, False, reason)
     if by_y is True:
-        return ControlAssessment(
-            variable,
-            CausalRole.OUTCOME_PROXY,
-            False,
-            f"{variable} is caused by the outcome. Keeping it equal distorts the effect.",
-        )
+        if by_x is False:
+            reason = f"{variable} is caused by the outcome. Keeping it equal distorts the effect."
+        else:  # factor question unanswered or "Not sure"
+            reason = (
+                f"{variable} is caused by the outcome, and perhaps by the factor too "
+                "(a collider). Either way, keeping it equal distorts the effect."
+            )
+        return ControlAssessment(variable, CausalRole.OUTCOME_PROXY, False, reason)
     if by_x is False and by_y is False:
         if before is True:
             return ControlAssessment(
@@ -83,6 +90,21 @@ def assess_control(variable: str, answers: GuardrailAnswers) -> ControlAssessmen
         True,
         f"Not sure about {variable}: it is kept, but the result should be read with care.",
     )
+
+
+def role_label(assessment: ControlAssessment, answers: GuardrailAnswers | None = None) -> str:
+    """The role in words, without claiming more than the answers say.
+
+    "Caused by the factor" with the outcome question unanswered (or "Not sure") is
+    stored as MEDIATOR, but it may just as well be a collider; the label says so.
+    """
+    role = assessment.role
+    if answers is not None:
+        if role is CausalRole.MEDIATOR and answers.could_be_caused_by_y is not False:
+            return "mediator or collider"
+        if role is CausalRole.OUTCOME_PROXY and answers.could_be_caused_by_x is not False:
+            return "outcome proxy or collider"
+    return role.value.replace("_", " ")
 
 
 def assess_controls(answers: Mapping[str, GuardrailAnswers]) -> list[ControlAssessment]:

@@ -9,6 +9,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from .scale import comparable, mixes_scales
 from .types import CherryPickResult, SpecResult
 
 
@@ -29,7 +30,9 @@ def cherry_pick_check(
     way (D-10), or when share_weaker >= 1 - tail, i.e. the reported result is
     in the most favourable 5% of valid analyses.
     """
-    est = np.array([r.estimate for r in results if r.ok and r.valid], dtype=float)
+    # a reported effect is compared with analyses in the same units (D-14)
+    valid = [r for r in results if r.ok and r.valid]
+    est = np.array([r.estimate for r in comparable(valid)], dtype=float)
     if est.size == 0:
         raise ValueError("There are no valid analyses to compare the reported result with.")
     rep = float(reported_estimate)
@@ -37,25 +40,26 @@ def cherry_pick_check(
     share_weaker = float(np.mean(est < rep)) if rep >= 0 else float(np.mean(est > rep))
     flagged = share_weaker >= 1 - tail
     n = est.size
+    which = "fair analyses on the original scale" if mixes_scales(valid) else "fair analyses"
     text = (
-        f"{share_weaker:.0%} of the {n} fair analyses give a weaker effect than the "
-        f"reported {rep:+.3g}."
+        f"{share_weaker:.0%} of the {n} {which} give a weaker effect than the reported {rep:+.3g}."
     )
     if share_weaker == 1.0:
-        text = f"The reported {rep:+.3g} is stronger than all {n} fair analyses."
+        text = f"The reported {rep:+.3g} is stronger than all {n} {which}."
     if flagged:
         text += " It is one of the most favourable possible results and may be cherry-picked."
     else:
         text += " It is within the range that reasonable analyses produce."
 
-    opposite, _ = against(results, rep)
-    if 2 * opposite > n:
+    # signs compare across scales, so the direction check uses every fair analysis
+    opposite, n_all = against(results, rep)
+    if 2 * opposite > n_all:
         # "stronger" or "weaker" means nothing when most analyses disagree on the direction
-        same = int(np.sum(est * rep > 0))
+        same = sum(r.estimate * rep > 0 for r in valid)
         text = (
-            f"None of the {n} fair analyses points the same way as the reported {rep:+.3g}."
+            f"None of the {n_all} fair analyses points the same way as the reported {rep:+.3g}."
             if same == 0
-            else f"Only {same} of the {n} fair analyses point the same way as the reported "
+            else f"Only {same} of the {n_all} fair analyses point the same way as the reported "
             f"{rep:+.3g}."
         )
         text += (

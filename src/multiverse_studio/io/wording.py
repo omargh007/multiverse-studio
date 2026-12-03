@@ -45,6 +45,11 @@ _UNIT_WORDS = {
 }
 
 
+def interval_words(alpha: float) -> str:
+    """ "95% interval" for alpha 0.05: intervals are computed at the chosen alpha (bug 12)."""
+    return f"{(1 - alpha) * 100:g}% interval"
+
+
 def unit_words(session: Session) -> str:
     """What one effect number means, naming the compared words when there are any."""
     levels = {d.id: d.options[0].params for d in session.decisions if d.id.startswith("level_")}
