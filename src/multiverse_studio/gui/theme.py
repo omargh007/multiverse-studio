@@ -214,6 +214,11 @@ def css(dark: bool = False, scale: float = 1.0) -> str:
 .stApp button[data-variant="pills"][data-selected="true"]:not(:disabled) * {{
   color: {t["text_on_accent"]};
 }}
+.ms-opt {{ width: 100%; border-collapse: collapse; font-size: 13.5px; color: {t["text"]}; }}
+.ms-opt th {{ text-align: left; font-weight: 600; color: {t["text_muted"]}; font-size: 12.5px;
+  padding: 4px 8px 4px 0; border-bottom: 1px solid {t["border"]}; }}
+.ms-opt td {{ padding: 5px 8px 5px 0; border-bottom: 1px solid {t["border"]}; }}
+.ms-opt .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .ms-empty p {{ max-width: 68ch; color: {t["text_secondary"]}; line-height: 1.55; margin: 0 0 10px; }}
 """
 

@@ -121,3 +121,53 @@ def test_results_text_does_not_call_an_opposite_report_stronger():
     assert "exceeded" not in text
     s.cherry_pick = api.cherry_pick_check(results, -2.0)
     assert "exceeded" in api.results_paragraph(s)
+
+
+def _two_choices():
+    from multiverse_studio.core.types import Decision, DecisionKind, Option
+
+    return [
+        Decision(
+            "A",
+            DecisionKind.CONTROLS,
+            "Keep equal",
+            (Option("x", "Nothing"), Option("y", "weight")),
+        ),
+        Decision(
+            "B", DecisionKind.OUTLIERS, "Extremes", (Option("p", "Keep all"), Option("q", "Drop"))
+        ),
+    ]
+
+
+def test_option_effects_explains_a_vanishing_effect():
+    """mtcars-like: big effect with nothing kept equal, gone once weight is kept equal."""
+    rs = []
+    for i, (a, b) in enumerate([(a, b) for a in "xy" for b in "pq"] * 3):
+        est = 7.0 if a == "x" else 0.05
+        rs.append(make_result(i, est, 0.001 if a == "x" else 0.8, choices={"A": a, "B": b}))
+    effects = api.option_effects(rs, _two_choices())
+    assert [e["id"] for e in effects] == ["A", "B"]
+    a = effects[0]
+    assert [(o["label"], o["n"], o["significant"]) for o in a["options"]] == [
+        ("Nothing", 6, 6),
+        ("weight", 6, 0),
+    ]
+    assert "almost disappears" in a["sentence"] and '"weight"' in a["sentence"]
+    assert effects[1]["sentence"] == "Every option gives a similar effect."
+
+
+def test_option_effects_flip_size_and_empty():
+    rs = []
+    for i, (a, b) in enumerate([(a, b) for a in "xy" for b in "pq"] * 3):
+        rs.append(make_result(i, 3.0 if a == "x" else -2.5, 0.01, choices={"A": a, "B": b}))
+    flip = api.option_effects(
+        rs + [make_result(99, 3.0, 0.01, choices={"A": "x", "B": "p"})], _two_choices()
+    )
+    assert "points the other way" in flip[0]["sentence"]
+    rs = [
+        make_result(i, 4.0 if a == "x" else 1.0, 0.01, choices={"A": a, "B": "p"})
+        for i, a in enumerate("xyxy")
+    ]
+    size = api.option_effects(rs, _two_choices())
+    assert size and "size depends on this choice" in size[0]["sentence"]
+    assert api.option_effects([], _two_choices()) == []
