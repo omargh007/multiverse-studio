@@ -69,3 +69,26 @@ def test_id_columns_are_not_offered_as_controls():
     controls = next(d for d in decisions if d.kind is DecisionKind.CONTROLS)
     offered = {c for o in controls.options for c in o.params["columns"]}
     assert offered == {"income", "paid"}
+
+
+@pytest.mark.parametrize("name", ["rownames", "row.names", "Unnamed: 0", "...1"])
+def test_row_name_columns_from_other_tools_are_not_offered(name):
+    """R (Rdatasets), pandas/Excel and readr write the row names as a column. In the
+    birth-weight data the rows are sorted by the outcome, so keeping that column equal
+    hid the smoking effect (-284 g became -2 g)."""
+    import numpy as np
+
+    rng = np.random.default_rng(1)
+    n = 120
+    df = pd.DataFrame(
+        {
+            name: np.sort(rng.choice(np.arange(1, 400), n, replace=False)),  # gaps
+            "age": rng.integers(18, 45, n),
+            "x": rng.normal(size=n),
+        }
+    )
+    df["y"] = df.x + rng.normal(size=n)
+    decisions = suggest_decisions(profile_data(df), "y", "x", df)
+    controls = next(d for d in decisions if d.kind is DecisionKind.CONTROLS)
+    offered = {c for o in controls.options for c in o.params["columns"]}
+    assert offered == {"age"}

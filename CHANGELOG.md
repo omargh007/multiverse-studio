@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Exports are browser downloads (script, JSON report, analysis file).
 ### Fixed
 - Dark mode: a selected Yes / No / Not sure answer (and a selected analysis choice) was blue text on a blue tint and hard to read. It is now a solid blue button with white text in both modes.
+- Row-name columns written by other tools (`rownames` from R and Rdatasets, `row.names`, `Unnamed: 0` from pandas or Excel, `...1` from readr) are no longer offered as things to keep equal. In the birth-weight data the rows are sorted by the outcome, so keeping that column equal hid the smoking effect (bug 25).
 ### Added
 - A short user guide with screenshots (`docs/user-guide.md`).
 - Case study 2 (`examples/fertility/`): an adapted re-analysis of the fertility and religiosity multiverse, with its data (GPL-3, kept out of the published package), locked plans, results and two saved analyses.

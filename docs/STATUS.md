@@ -129,8 +129,26 @@ All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11
 | 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Fixed |
 | 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Fixed |
 | 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
+| 25 | A row-name column (`rownames`, `Unnamed: 0`, `...1`) is offered as a thing to keep equal | Effect hidden: birth weight, smoking -284 g became -2 g | Fixed |
+| 26 | "Things to keep equal" is the first four usable columns in file order, nested. An unfair column early in the chain makes every richer set unfair, and key confounders further right are never offered | Too few fair analyses, or the important control missing | **Open: needs a team decision** |
+| 27 | A 0/1 factor without words is described as "for each one-unit increase in smoke", and a linear outcome as "points of bwt" (grams) | Awkward wording | Open (small) |
 
-Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced.
+Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced. Numbers 25 to 27 came from the real-data test on 4 December (below).
+
+## Real-data test (4 December)
+Seven hypotheses on public datasets with a known answer, run with the app's suggested choices, all ticked, a 100-shuffle luck check and the fairness answers a careful researcher would give. H1 was also run in the app itself by uploading the CSV.
+
+| # | Data | Question | Known answer | App verdict | Right? |
+|---|---|---|---|---|---|
+| H1 | Birth weight (Hosmer & Lemeshow, n = 189) | Does smoking lower birth weight? | about -280 g (unadjusted), -350 g adjusted | Before fix: mixed, median -59 (bug 25). After fix: mixed, median -255. With age, weight, race, hypertension, uterine irritability and premature labours kept equal, every analysis on everyone gives -270 to -400 | Size right after the fix; "mixed" comes from small race subgroups and from bug 26 |
+| H2 | California schools (Stock & Watson, n = 420) | Do bigger classes lower test scores? | -2.28 raw, about -1 with English learners and lunch | Consistent, median -1.10, -2.45 raw down to -0.60 with income | Yes |
+| H3 | Tips (n = 244) | Do smokers tip differently? | No effect | Fragile, 0% significant | Yes |
+| H4 | Tips | Do bigger bills get bigger tips? | Strong positive | Consistent, 100% significant | Yes |
+| H5 | mtcars (n = 32) | Does a manual gearbox raise mileage? | +7.2 raw, gone once weight is kept equal | Fragile, but weight was never offered (bug 26) | Verdict right, for an incomplete reason |
+| H6 | Spector & Mazzeo (n = 32) | Does PSI teaching raise grades? (logistic) | +2.38, p = 0.03 (Greene) | Consistent, +2.379 with GPA and TUCE, exactly Greene's number | Yes |
+| H7 | Affairs (Fair 1978, n = 6,366) | Do happier marriages have fewer affairs? | Strong negative | Consistent, 100% significant | Yes |
+
+**Bug 26 options for the team:** (a) let the user choose which columns go into the "keep equal" list and in what order; (b) after the fairness answers, rebuild the nested sets without the unfair columns instead of marking them all unfair; (c) both. The scripts are kept outside the repository.
 
 ## To do (priority order)
 

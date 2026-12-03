@@ -61,8 +61,11 @@ def _outliers(profile: DataProfile, y: str, x: str) -> Decision | None:
 
 
 # "id", "student_id", "StudentID", "row number", "case_no", "index" ...
+# Also the row-name columns that other tools write: "rownames" (R datasets, Rdatasets),
+# "row.names", "Unnamed: 0" (a pandas or Excel export with its index), "...1" (readr).
 _ID_NAME = re.compile(
     r"(?i:^(id|ids|index|row|rownum|case|respondent)$)"
+    r"|(?i:^(row[._ ]?names?|unnamed:?\s*\d+|\.\.\.\d+)$)"
     r"|(?i:[_\s.\-](id|no|nr|number|num|code|index)$)"
     r"|[a-z]ID$"  # StudentID (case-sensitive, so "paid" and "valid" don't match)
 )
