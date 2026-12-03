@@ -137,6 +137,11 @@ def _design(
         else:
             dummies = pd.get_dummies(s.astype(str), prefix=c, drop_first=True, dtype=float)
             exog = pd.concat([exog, dummies], axis=1)
+    # A control with one value in these rows (it is also the subgroup, say) is already
+    # equal for everyone; as a column it only duplicates the intercept and makes
+    # logistic fits fail with a singular matrix (bug 9).
+    constant = [c for c in exog.columns if c != x and exog[c].nunique(dropna=True) < 2]
+    exog = exog.drop(columns=constant)
     exog = sm.add_constant(exog, has_constant="add")
     return endog, exog
 

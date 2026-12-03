@@ -23,6 +23,7 @@ import pandas as pd
 import streamlit as st
 
 from multiverse_studio import __version__
+from multiverse_studio.core import api
 from multiverse_studio.core.types import CausalRole, ColumnKind
 from multiverse_studio.gui import charts
 from multiverse_studio.gui.state import (
@@ -35,12 +36,13 @@ from multiverse_studio.gui.state import (
     PERMUTATION_CHOICES,
     Workbench,
 )
-from multiverse_studio.gui.theme import BLOCKS, TEXT_SIZES, css, tokens
+from multiverse_studio.gui.theme import BLOCKS, TEXT_SIZES, css, live_tokens, tokens
 from multiverse_studio.io.wording import (
     ROLE_WORDS,
     VERDICT_WORDS,
     fair_word,
     honest,
+    interval_words,
     unchecked,
     unchecked_sentence,
     unit_words,
@@ -68,7 +70,11 @@ ICON_PATHS = {
 
 def icon(name: str, size: int = 16, color: str | None = None) -> str:
     """An icon as an <img> data URI (Streamlit strips inline <svg> from HTML)."""
-    t = st.session_state.get("_tokens") or tokens(False)
+    # an <img> cannot read the page's colour scheme, so icons need plain hex colours
+    dark = is_dark()
+    t = tokens(dark)
+    if color and color.startswith("light-dark("):
+        color = color.removeprefix("light-dark(").removesuffix(")").split(", ")[dark]
     svg = (
         _SVG.format(s=size, p=ICON_PATHS[name])
         .replace('stroke="currentColor"', f'stroke="{color or t["text_secondary"]}"')
@@ -164,11 +170,12 @@ def top_bar(wb: Workbench) -> None:
     s = wb.session
     t = st.session_state["_tokens"]
     with st.container(key="topbar", horizontal=True, vertical_alignment="center", gap="medium"):
+        h = tokens(is_dark())  # an <img> cannot read the page's colour scheme
         logo = (
             '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">'
-            f'<rect width="28" height="28" rx="7" fill="{t["accent_soft"]}"/>'
-            f'<circle cx="8" cy="19" r="2.3" fill="{t["accent"]}"/><circle cx="13" cy="15" r="2.3" fill="{t["accent"]}"/>'
-            f'<circle cx="18" cy="12" r="2.3" fill="{t["accent"]}"/><circle cx="22" cy="7.5" r="2.3" fill="{t["button"]}"/></svg>'
+            f'<rect width="28" height="28" rx="7" fill="{h["accent_soft"]}"/>'
+            f'<circle cx="8" cy="19" r="2.3" fill="{h["accent"]}"/><circle cx="13" cy="15" r="2.3" fill="{h["accent"]}"/>'
+            f'<circle cx="18" cy="12" r="2.3" fill="{h["accent"]}"/><circle cx="22" cy="7.5" r="2.3" fill="{h["button"]}"/></svg>'
         )
         st.html(
             '<div class="ms-head">'
@@ -291,7 +298,8 @@ def summary(wb: Workbench, bid: str) -> str:
     missing = unchecked(s)
     if bad:
         names = ", ".join(
-            f"<b>{esc(a.variable)}</b> ({esc(a.role.value.replace('_', ' '))})" for a in bad
+            f"<b>{esc(a.variable)}</b> ({esc(api.role_label(a, s.guardrails.get(a.variable)))})"
+            for a in bad
         )
         text = f"{names} left out. {fair:,} of {run_n:,} analyses "
         text += "will count." if missing else "are fair."
@@ -315,7 +323,10 @@ def data_editor(wb: Workbench) -> None:
         "hold the column names. Your data never leaves this computer.",
     )
     if up is not None:
-        if wb.load_upload(up.name, up.getvalue()):
+        # a large file takes a while to read and profile: say so instead of freezing (bug 12)
+        with st.spinner(f"Reading {up.name} and checking each column…"):
+            loaded = wb.load_upload(up.name, up.getvalue())
+        if loaded:
             st.rerun()
     ex = st.radio(
         "Or try an example with a known answer",
@@ -337,8 +348,11 @@ def data_editor(wb: Workbench) -> None:
             key=f"session_{rev}",
             help="Saved from Save & share. The data file it used must still be on this computer.",
         )
-        if saved is not None and wb.load_session_file(saved.name, saved.getvalue()):
-            st.rerun()
+        if saved is not None:
+            with st.spinner(f"Reopening {saved.name} and reading its data…"):
+                reopened = wb.load_session_file(saved.name, saved.getvalue())
+            if reopened:
+                st.rerun()
 
 
 # ------------------------------------------------------------ question editor
@@ -372,7 +386,24 @@ def question_editor(wb: Workbench) -> None:
     if err:
         callout("critical", "Pick different columns.", err)
     elif s.family:
-        callout("info", f"Question: does {s.x} affect {s.y}?", f"{s.y} {MODEL_WORDS[s.family]}")
+        families = wb.family_options()
+        words = MODEL_WORDS[s.family]
+        if len(families) > 1 and s.family == "linear":
+            words = "holds whole numbers; you chose linear regression, as for a score."
+        callout("info", f"Question: does {s.x} affect {s.y}?", f"{s.y} {words}")
+        if len(families) > 1:
+            kf = f"family_{rev}"
+            st.segmented_control(
+                "Model  ·  regression family",
+                families,
+                default=s.family,
+                format_func=lambda f: MODEL_NAMES[f],
+                key=kf,
+                required=True,
+                on_change=lambda: wb.set_family(st.session_state[kf]),
+                help="Whole numbers are read as a count. If they are really a score or a "
+                "measurement (a rating from 1 to 10, say), linear regression fits better.",
+            )
         for d in wb.level_choices():
             level_picker(wb, d)
     kb = f"blind_{rev}"
@@ -655,7 +686,11 @@ def run_section(wb: Workbench) -> None:
     else:
         st.caption(
             f"Estimated time: about {fmt_time(wb.estimate_seconds())}."
-            + (" Locking saves a fingerprint of your plan." if wb.blind_mode else "")
+            + (
+                " Locking saves a fingerprint of your plan."
+                if wb.blind_mode and s.verdict is None
+                else ""
+            )
         )
 
 
@@ -730,8 +765,8 @@ def data_overview(wb: Workbench) -> None:
         callout(
             "info",
             "Blind mode is on.",
-            "No result is shown until you lock the plan. Then nobody, not even you, can change "
-            "the analysis after peeking.",
+            "No result is shown until you lock the plan. Locking saves a fingerprint of it, so "
+            "any change made after seeing results shows: the plan no longer matches its fingerprint.",
         )
 
 
@@ -822,6 +857,11 @@ def results_view(wb: Workbench) -> None:
         f"{same:,} of {v.n_valid:,} point the same way, and {n_sig:,} "
         f"{'is' if n_sig == 1 else 'are'} significant.{chance}"
     )
+    if api.mixes_scales([r for r in s.results if r.ok and r.valid]):
+        explain += (
+            " The typical effect counts only analyses on the original scale: "
+            "a log-scale effect is in other units."
+        )
     st.html(
         f'<div class="ms-callout" role="status" style="background:{t[SOFT[kind]]};padding:16px 18px;display:block">'
         f'<div style="display:flex;align-items:center;gap:8px;color:{t[INK[kind]]};font-weight:700;font-size:16px">'
@@ -840,7 +880,9 @@ def results_view(wb: Workbench) -> None:
     bad = [a for a in s.assessments if not a.keep]
     left_out = v.n_ok - v.n_valid
     if bad and left_out:
-        names = ", ".join(f"{a.variable} ({a.role.value.replace('_', ' ')})" for a in bad)
+        names = ", ".join(
+            f"{a.variable} ({api.role_label(a, s.guardrails.get(a.variable))})" for a in bad
+        )
         callout(
             "warning",
             f"{left_out:,} analyses left out as unfair.",
@@ -860,7 +902,7 @@ def results_view(wb: Workbench) -> None:
                 '<div><div style="font-size:17px;font-weight:700">Every analysis, sorted by effect size '
                 '<span class="ms-tech">specification curve</span></div>'
                 '<div class="ms-muted" style="margin-top:2px">Top: the effect each analysis found '
-                f"({esc(unit_words(s))}), with its 95% interval. "
+                f"({esc(unit_words(s))}), with its {interval_words(s.alpha)}. "
                 "Bottom: the choices it used. Click a dot, or type its position below, to see that "
                 "analysis.</div></div>",
                 width="stretch",
@@ -912,7 +954,8 @@ def results_view(wb: Workbench) -> None:
             spec_id = int(order[int(position) - 1])
         r = wb.result_by_id(spec_id) if spec_id is not None else None
         if r is not None:
-            analysis_detail(wb, r)
+            ids = [int(i) for i in order]
+            analysis_detail(wb, r, ids.index(r.spec_id) + 1 if r.spec_id in ids else None)
 
     # ---------------------------------------------- importance | cherry-pick
     left, right = st.columns(2, gap="medium")
@@ -967,8 +1010,6 @@ def results_view(wb: Workbench) -> None:
             st.caption(f"Percentile among {fair_word(s)}analyses: {cp.percentile:.0f}")
 
     # ---------------------------------------------------- ready-to-use text
-    from multiverse_studio.core import api
-
     with st.container(key="card-text"):
         st.html(
             '<div style="font-size:17px;font-weight:700">Ready-to-use text</div>'
@@ -1010,7 +1051,7 @@ def curve_specs(wb: Workbench, show_invalid: bool, dark: bool) -> tuple[dict, di
     return specs
 
 
-def analysis_detail(wb: Workbench, r) -> None:
+def analysis_detail(wb: Workbench, r, position: int | None = None) -> None:
     s = wb.session
     lines = [
         f"<b>{esc(d.label)}</b>: {esc(d.option(r.choices[d.id]).label)}"
@@ -1020,10 +1061,13 @@ def analysis_detail(wb: Workbench, r) -> None:
     t = st.session_state["_tokens"]
     st.html(
         f'<div style="background:{t["subtle"]};border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5">'
-        f'<div style="font-weight:700">Analysis #{r.spec_id + 1}'
+        f'<div style="font-weight:700">'
+        # the reader picks by curve position; the exports number analyses by spec
+        f"{f'Position {position} on the curve · analysis' if position else 'Analysis'} "
+        f"#{r.spec_id + 1}"
         f"{'' if r.valid else ' · left out: unfair comparison'}</div>"
         f'<div class="ms-secondary">{" · ".join(lines) or "Standard analysis"}</div>'
-        f'<div class="tabular" style="margin-top:4px">Effect {r.estimate:+.4g} · 95% interval '
+        f'<div class="tabular" style="margin-top:4px">Effect {r.estimate:+.4g} · {interval_words(s.alpha)} '
         f"[{r.ci_low:+.4g}, {r.ci_high:+.4g}] · p = {r.p_value:.4f} · n = {r.n_obs:,}</div></div>"
     )
     with st.expander("Code for this analysis"):
@@ -1073,6 +1117,19 @@ def save_and_share(wb: Workbench) -> None:
                 "secondary",
             ),
         ]
+        data = wb.data_file()
+        if data is not None:
+            items.insert(
+                1,
+                (
+                    "Data file",
+                    "The exact table this analysis used. Keep it next to the script.",
+                    lambda: data[1],
+                    data[0],
+                    "application/octet-stream",
+                    "secondary",
+                ),
+            )
         for title, desc, make, name, mime, kind in items:
             with st.container(horizontal=True, vertical_alignment="center"):
                 st.html(
@@ -1134,7 +1191,7 @@ def main() -> None:
     if wb.job is not None and not wb.running:
         wb.poll()
     dark = is_dark()
-    st.session_state["_tokens"] = tokens(dark)
+    st.session_state["_tokens"] = live_tokens()
     scale = TEXT_SIZES.get(st.session_state.get("text_size") or "100%", 1.0)
     st.html(f"<style>{css(dark, scale)}</style>")
     top_bar(wb)

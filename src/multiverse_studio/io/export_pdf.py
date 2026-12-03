@@ -32,6 +32,7 @@ from .wording import (
     VERDICT_WORDS,
     fair_word,
     honest,
+    interval_words,
     unchecked_sentence,
     unit_words,
 )
@@ -207,8 +208,8 @@ def _curve_page(s: Session) -> Figure:
         fig,
         0.04,
         0.915,
-        "Specification curve. Top: the effect each analysis found, with its 95% interval. "
-        "Bottom: the choices it used.",
+        f"Specification curve. Top: the effect each analysis found, with its "
+        f"{interval_words(s.alpha)}. Bottom: the choices it used.",
     )
 
     def mark(label: str, color: str, hollow: bool = False) -> Line2D:

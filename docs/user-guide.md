@@ -29,7 +29,7 @@ How the app reads a column:
 | Count | whole numbers from 0, with 3 to 50 different values | Poisson regression |
 | Category, Text, Date | words or dates | cannot be the outcome or the factor |
 
-A score that holds only whole numbers, such as a rating from 1 to 10, is read as a count, and the app cannot change this. Mention it when you report the result.
+A column that holds only whole numbers, such as a rating from 1 to 10, is read as a count and gets Poisson regression. If it is really a score or a measurement, pick **Linear regression** under **Model** in the same step.
 
 ## 3. Walk through an example
 The examples are made-up data where the true answer is known, so you can see whether the method finds it.

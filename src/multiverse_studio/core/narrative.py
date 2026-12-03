@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 from .cherry import against
-from .guardrails import variables_to_assess
+from .guardrails import role_label, variables_to_assess
+from .scale import comparable, mixes_scales
 from .specs import count_specs
 from .types import Session
 
@@ -52,7 +53,9 @@ def methods_paragraph(session: Session) -> str:
             )
     bad = [a for a in session.assessments if not a.keep]
     if bad:
-        roles = _join([f"{a.variable} ({a.role.value})" for a in bad])
+        roles = _join(
+            [f"{a.variable} ({role_label(a, session.guardrails.get(a.variable))})" for a in bad]
+        )
         text.append(
             "Following the good- and bad-control criteria of Cinelli, Forney and Pearl (2022), "
             f"specifications adjusting for {roles} were excluded from inference."
@@ -101,6 +104,12 @@ def results_paragraph(session: Session) -> str:
         f"specifications had the same sign and {v.share_significant:.0%} were significant "
         f"in that direction (p < {v.alpha:g})."
     )
+    usable = [r for r in session.results if r.ok and r.valid]
+    if mixes_scales(usable):
+        text.append(
+            f"The median is taken over the {len(comparable(usable))} specifications with the "
+            "variables on their original scale, because log-scale estimates are in other units."
+        )
     if v.permutation_p is not None:
         text.append(f"The permutation test gave p = {v.permutation_p:.3f}.")
     text.append(

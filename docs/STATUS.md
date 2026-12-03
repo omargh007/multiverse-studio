@@ -101,7 +101,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-Next: bug 6.
+All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -111,23 +111,23 @@ Next: bug 6.
 | 4 | A reopened analysis does not check that the data file is unchanged | Old results shown for new data | Fixed |
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Fixed |
 | 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Fixed |
-| 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Open |
-| 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Open |
-| 9 | Same column used as subgroup and control | Some analyses fail | Open |
-| 10 | Cancel during the luck check | Page freezes about 10 s | Open |
-| 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Open, not reproduced by us |
-| 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Open, not reproduced by us |
-| 13 | Choice rows under the chart overlap when there are only two or three | Labels unreadable | Open |
+| 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Fixed |
+| 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Fixed (D-14, team to confirm) |
+| 9 | Same column used as subgroup and control | Some analyses fail | Fixed |
+| 10 | Cancel during the luck check | Page freezes about 10 s | Fixed |
+| 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Fixed (D-15, team to confirm) |
+| 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Fixed |
+| 13 | Choice rows under the chart overlap when there are only two or three | Labels unreadable | Fixed |
 | 14 | Cherry-pick check ignores direction | Wrong verdict on a reported result | Fixed |
 | 15 | The Display (text size) button cannot be clicked | Projector text size unusable | Fixed |
 | 16 | "N of N analyses are fair" before any fairness question is answered | False reassurance | Fixed |
-| 17 | Cherry-pick result disappears after Run again | Looks broken | Open |
-| 18 | Saved script: no record of a post-result change; absolute data path; no data | False claim; hard to share | Open |
-| 19 | Switching light or dark leaves headings invisible until a click | Unreadable for a moment | Open |
-| 20 | Partial fairness answers name the wrong role | Misleading label | Open |
-| 21 | "Nobody, not even you, can change the analysis" is not true | False claim | Open |
-| 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Open |
-| 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Open |
+| 17 | Cherry-pick result disappears after Run again | Looks broken | Fixed |
+| 18 | Saved script: no record of a post-result change; absolute data path; no data | False claim; hard to share | Fixed |
+| 19 | Switching light or dark leaves headings invisible until a click | Unreadable for a moment | Fixed |
+| 20 | Partial fairness answers name the wrong role | Misleading label | Fixed |
+| 21 | "Nobody, not even you, can change the analysis" is not true | False claim | Fixed |
+| 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Fixed |
+| 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Fixed |
 | 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
 
 Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced.

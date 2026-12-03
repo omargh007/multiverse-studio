@@ -9,7 +9,13 @@ from multiverse_studio.core.runner import Cancelled
 from multiverse_studio.gui import charts
 from multiverse_studio.gui.jobs import RunJob
 from multiverse_studio.gui.launch import streamlit_args
-from multiverse_studio.gui.theme import COLORS, css, streamlit_theme_flags, tokens
+from multiverse_studio.gui.theme import (
+    COLORS,
+    css,
+    live_tokens,
+    streamlit_theme_flags,
+    tokens,
+)
 
 
 def test_tokens_and_css():
@@ -18,6 +24,15 @@ def test_tokens_and_css():
     assert set(light) == set(COLORS)
     sheet = css(dark=True, scale=1.3)
     assert "zoom: 1.3" in sheet and dark["panel"] in sheet and "color-scheme: dark" in sheet
+
+
+def test_css_follows_the_shown_theme_not_the_server_guess():
+    """Bug 19: after a Light / Dark switch the server still reports the old mode until
+    the next rerun, so the sheet must carry both colours and let the browser pick."""
+    light, dark = tokens(False), tokens(True)
+    assert css(dark=True).split("}", 1)[1] == css(dark=False).split("}", 1)[1]
+    assert f"light-dark({light['text']}, {dark['text']})" in css()
+    assert live_tokens()["panel"] == f"light-dark({light['panel']}, {dark['panel']})"
 
 
 def test_streamlit_header_does_not_swallow_clicks():
@@ -66,6 +81,8 @@ def test_curve_frame_and_specs():
     rows = {d["row"] for d in charts.to_spec(panel)["datasets"].popitem()[1]}
     labels = [charts.row_label(d, o.label) for d in dec if len(d.options) > 1 for o in d.options]
     assert rows <= set(labels) and len(labels) == len(set(labels))  # names never collide
+    # bug 13: Streamlit's default "fit" would squeeze the axis padding into a few rows
+    assert charts.to_spec(panel)["autosize"] == {"type": "fit-x", "contains": "padding"}
     live = charts.to_spec(charts.live_curve_chart(res[:10], alpha=0.05, dark=False))
     assert "pick" not in str(live)
     assert charts.choices_chart([], dec) is None
@@ -106,3 +123,25 @@ def test_job_reports_every_outcome():
         pass
     else:  # pragma: no cover
         raise AssertionError("a job can only start once")
+
+
+def test_subset_rows_name_their_own_column():
+    """Bug 23: one subgroup choice may use several columns; each row names its own."""
+    from multiverse_studio.core.types import Decision, DecisionKind, Option
+
+    d = Decision(
+        id="subset_rules",
+        kind=DecisionKind.SUBSET,
+        label="Who to include",
+        explanation="",
+        options=(
+            Option("all", "Everyone", {}),
+            Option("r1", "Only status_R1 = Rule R1", {"column": "status_R1", "value": "Rule R1"}),
+            Option("r2", "Only status_R2 = Rule R2", {"column": "status_R2", "value": "Rule R2"}),
+        ),
+    )
+    assert [charts.row_label(d, o.label) for o in d.options] == [
+        "Who: Everyone",
+        "Group status_R1: = Rule R1",
+        "Group status_R2: = Rule R2",
+    ]

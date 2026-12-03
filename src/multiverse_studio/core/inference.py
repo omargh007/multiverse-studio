@@ -15,6 +15,7 @@ import pandas as pd
 
 from .models import fit_one
 from .runner import Cancelled, ProgressFn
+from .scale import comparable, mixes_scales
 from .seed import rng_for
 from .types import Decision, ModelFamily, Spec, SpecResult, Verdict
 
@@ -59,7 +60,8 @@ def summarize(
     n_valid = len(usable)
     same = float(np.mean(np.sign(est) == direction))
     sig = float(np.mean((p < alpha) & (np.sign(est) == direction)))
-    median = float(np.median(est))
+    # sizes only compare within one scale (D-14): the median uses the original scale
+    median = float(np.median([r.estimate for r in comparable(usable)]))
 
     if permutation_p is not None:
         passes = permutation_p < PERMUTATION_ALPHA
@@ -78,6 +80,11 @@ def summarize(
         f"{n_sig} of {n_valid} analyses ({sig:.0%}) find a significant {word} effect "
         f"(median {median:+.3g}); {same:.0%} point in the same direction."
     ]
+    if mixes_scales(usable):
+        parts.append(
+            f"The median uses the {len(comparable(usable))} analyses on the original scale; "
+            "log-scale effects are in other units."
+        )
     if permutation_p is not None:
         luck = "unlikely" if permutation_p < PERMUTATION_ALPHA else "not unlikely"
         parts.append(
@@ -141,7 +148,12 @@ def permutation_test(
             raise Cancelled("Permutation test cancelled.")
         shuffled = df.copy()
         shuffled[x] = rng.permutation(x_values)
-        perm = [fit_one(shuffled, y, x, family, decisions, s, alpha=alpha) for s in run_specs]
+        perm = []
+        for s in run_specs:
+            # one shuffle refits every analysis (seconds), so Cancel is checked per fit (bug 10)
+            if cancel is not None and cancel.is_set():
+                raise Cancelled("Permutation test cancelled.")
+            perm.append(fit_one(shuffled, y, x, family, decisions, s, alpha=alpha))
         count, _ = count_significant(perm, alpha)
         exceed += count >= observed_count
         if progress is not None:

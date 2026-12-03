@@ -44,3 +44,26 @@ def test_bad_files(tmp_path, name, content, msg):
 def test_missing_file(tmp_path):
     with pytest.raises(DataLoadError, match="not found"):
         load_table(tmp_path / "nope.csv")
+
+
+def test_old_excel_file_says_how_to_convert(tmp_path, monkeypatch):
+    """Bug 12: .xls needs the optional xlrd reader; without it, say what to do."""
+    import importlib.util
+
+    real = importlib.util.find_spec
+    monkeypatch.setattr(
+        importlib.util, "find_spec", lambda name, *a: None if name == "xlrd" else real(name, *a)
+    )
+    old = tmp_path / "survey.xls"
+    old.write_bytes(b"\xd0\xcf\x11\xe0 not really excel")
+    with pytest.raises(DataLoadError, match=r"old Excel file \(\.xls\).*Save As"):
+        load_table(old)
+
+
+def test_interval_label_follows_alpha():
+    """Bug 12: intervals are computed at the chosen alpha, so the label must say so."""
+    from multiverse_studio.io.wording import interval_words
+
+    assert interval_words(0.05) == "95% interval"
+    assert interval_words(0.01) == "99% interval"
+    assert interval_words(0.10) == "90% interval"

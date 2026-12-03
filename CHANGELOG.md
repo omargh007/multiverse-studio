@@ -23,6 +23,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Reopening a saved analysis checks that its data file is unchanged. If it changed, the old results are not shown, a note records it and the plan must be run again. Loading a different file with the same name no longer overwrites the stored copy of the earlier one.
 - Analyses are no longer called "fair" while a fairness question is unanswered. The fairness step, verdict, report and methods text name what was not checked.
 - The **Display** button (text size) can be clicked again; Streamlit's invisible header was covering it.
+- With a log-scale option for the factor or the outcome, the typical effect and the cherry-pick check use only the analyses on the original scale, and say so; signs and significance still count from every analysis (decision D-14).
+- A whole-number outcome can use linear regression instead of Poisson: the question step offers **Model** with both (decision D-15).
+- Keeping a variable equal while also grouping by it no longer breaks yes/no (logistic) analyses with "Singular matrix".
+- **Cancel** during the luck check answers at once instead of freezing the page for up to 10 seconds.
+- An old Excel file (.xls) gets a plain message saying how to save it as .xlsx or CSV, instead of a technical error.
+- Interval labels follow the significance level (a 99% interval for α 0.01), in the app, the chart tooltips and the PDF.
+- Loading a file or reopening an analysis shows a spinner while it is read.
+- The rows under the specification curve no longer overlap when there are only two or three.
+- A subgroup choice that mixes columns names the right column on each row under the curve.
+- The saved script and the per-analysis code name the data file, not its full path on this computer, and look for it next to the script. **Save & share** offers the data file itself. The JSON report keeps only the file name. A change made after results were seen is noted at the top of the script.
+- ID columns (a row number, or a column named like `id` or `StudentID` whose values are all different) are no longer offered as things to keep equal.
+- A cherry-pick check entered before **Run again** is checked again against the new results instead of disappearing.
+- A variable answered only as "caused by the factor" (or only "caused by the outcome") is no longer called a mediator (or outcome proxy) outright: the app says it may also be a collider. It is still left out.
+- The blind-mode note no longer says nobody can change the analysis; it says a change after seeing results shows up as a fingerprint mismatch.
+- The analysis detail under the curve names its position on the curve next to its analysis number, so position 1 no longer reads as "Analysis #197".
+- The estimated-time note no longer says "Locking saves a fingerprint" after the plan is already locked.
+- Switching between Light and Dark in Settings no longer leaves headings and other text in the old mode's colour (unreadable) until the next click. The app's own colours now follow the theme the browser shows.
 - The cherry-pick check now looks at direction. When most fair analyses point the other way from the reported number it is flagged and the counts are stated, instead of calling the number "stronger than all" or "within the typical range".
 - Text files from spreadsheet programs now load: Excel's "CSV UTF-8" (the first column name no longer starts with a hidden mark), older Windows-1252 and UTF-16 files, and semicolon or tab files that write 6,5 for six and a half.
 - A two-word column (such as drug / placebo) no longer has its direction decided silently: the question step asks which word the effect is about, and the results, report, methods text, script and plan fingerprint name it. The default is unchanged (the alphabetically last word).

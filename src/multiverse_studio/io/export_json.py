@@ -56,6 +56,9 @@ def report_dict(session: Session) -> dict[str, Any]:
         "environment": environment_info(),
         "session": session_to_dict(session),
     }
+    if session.data_path:
+        # a shared report names the file, not where it sits on this computer (bug 18)
+        report["session"]["data_path"] = Path(session.data_path).name
     if session.blind is not None:
         report["plan_verified"] = api.verify_plan(session, session.blind)
     if session.results:

@@ -320,9 +320,33 @@ class Workbench:
                 pass
             if s.family is not None:
                 self.ensure_suggestions()
-                # stay here when there is a word to choose, so it isn't folded away unseen
-                self.open_block = "question" if self.level_choices() else "choices"
+                # stay here when there is a word or a model to choose, so it isn't
+                # folded away unseen
+                choose = self.level_choices() or len(self.family_options()) > 1
+                self.open_block = "question" if choose else "choices"
         return self.question_error()
+
+    def family_options(self) -> list[str]:
+        """Models the reader may choose for the outcome (bug 11).
+
+        A whole-number score (a rating from 1 to 10, say) is read as a count, but it
+        may just as well be a measurement, so the reader can pick linear regression.
+        Other outcomes have one fitting model.
+        """
+        s = self.session
+        if s.family is None or s.profile is None or not s.y:
+            return []
+        if s.profile.column(s.y).kind is ColumnKind.COUNT:
+            return ["poisson", "linear"]
+        return [s.family]
+
+    def set_family(self, family: str) -> None:
+        s = self.session
+        if family == s.family or family not in self.family_options():
+            return
+        self.invalidate_plan("question")
+        s.family = family  # type: ignore[assignment]
+        self.ensure_suggestions()
 
     def _switch_answers(self, y: str | None, x: str | None) -> None:
         """Fairness answers describe one Y and X: keep them, and bring back the new pair's.
@@ -602,6 +626,9 @@ class Workbench:
                 s.verdict = payload
             elif kind == "done":
                 p.stage, ended = "finished", True
+                # a reported effect entered before "Run again" is checked against the new results
+                if s.reported_estimate is not None and s.results:
+                    s.cherry_pick = api.cherry_pick_check(s.results, s.reported_estimate)
             elif kind == "cancelled":
                 s.specs, s.results, s.verdict = [], [], None
                 self.progress = RunProgress()
@@ -659,7 +686,7 @@ class Workbench:
             "from multiverse_studio.core.serialize import decision_from_dict\n"
             "from multiverse_studio.core.types import Spec\n"
             "from multiverse_studio.io.loaders import load_table\n\n"
-            f"df = load_table({s.data_path!r})\n"
+            f"df = load_table({Path(s.data_path or '').name!r})  # the data file, in this folder\n"
             f"decisions = [decision_from_dict(d) for d in {decs!r}]\n"
             f"result = api.fit_one(df, {s.y!r}, {s.x!r}, {s.family!r}, decisions, "
             f"Spec({r.spec_id}, {r.choices!r}), alpha={s.alpha})\n"
@@ -682,6 +709,14 @@ class Workbench:
 
     def pdf_bytes(self) -> bytes:
         return render_pdf(self.session)
+
+    def data_file(self) -> tuple[str, bytes] | None:
+        """(name, bytes) of the exact data file the analysis used, to share with the
+        script (bug 18). None when it is no longer on this computer."""
+        path = self.session.data_path
+        if not path or not Path(path).exists():
+            return None
+        return Path(path).name, Path(path).read_bytes()
 
     def plan_matches(self) -> bool | None:
         s = self.session

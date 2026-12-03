@@ -93,6 +93,34 @@ def test_full_run_with_guardrails(wb):
     assert s.cherry_pick is None and s.reported_estimate is None
 
 
+def test_cherry_pick_survives_run_again(wb):
+    """Bug 17: a reported effect entered before Run again is checked again afterwards."""
+    plan_collider(wb)
+    run_to_end(wb)
+    wb.check_cherry(99.0)
+    run_to_end(wb)
+    s = wb.session
+    assert s.reported_estimate == 99.0
+    assert s.cherry_pick is not None and s.cherry_pick.flagged
+
+
+def test_partial_fairness_answers_do_not_claim_one_role():
+    """Bug 20: 'caused by the factor' alone may be a mediator or a collider."""
+    from multiverse_studio.core.types import GuardrailAnswers
+
+    only_x = GuardrailAnswers(None, True, None)
+    a = api.assess_control("tiredness", only_x)
+    assert not a.keep and "collider" in a.reason
+    assert api.role_label(a, only_x) == "mediator or collider"
+    sure = GuardrailAnswers(None, True, False)
+    b = api.assess_control("tiredness", sure)
+    assert api.role_label(b, sure) == "mediator" and "collider" not in b.reason
+    only_y = GuardrailAnswers(None, None, True)
+    c = api.assess_control("mood", only_y)
+    assert api.role_label(c, only_y) == "outcome proxy or collider"
+    assert api.role_label(c) == "outcome proxy"
+
+
 def test_exports_and_reopen(wb, tmp_path):
     plan_collider(wb)
     run_to_end(wb)
@@ -524,3 +552,35 @@ def test_an_outcome_coded_one_and_two_asks_which_and_runs(wb, tmp_path):
     other = Workbench(data_dir=tmp_path)
     assert other.load_session_file("plan.msession", saved)
     assert "Check your plan" in other.notice[2]  # the two numbers are still the same
+
+
+def test_count_outcome_can_use_linear_regression(wb):
+    """Bug 11: a whole-number score is read as a count, but the reader may pick linear."""
+    wb.load_example("collider")
+    count_cols = [c.name for c in wb.session.profile.columns if c.kind.value == "count"]
+    assert count_cols, "the example needs a whole-number column"
+    y = count_cols[0]
+    wb.set_question(y, "sleep_hours")
+    assert wb.session.family == "poisson" and wb.family_options() == ["poisson", "linear"]
+    assert wb.open_block == "question"  # the model choice is not folded away unseen
+    wb.set_family("linear")
+    assert wb.session.family == "linear" and wb.suggested and not wb.choices_confirmed
+    wb.set_family("logistic")  # not offered for a count: ignored
+    assert wb.session.family == "linear"
+    wb.set_question("grade", "sleep_hours")
+    assert wb.family_options() == ["linear"]
+
+
+def test_shared_files_hold_no_local_path(wb):
+    """Bug 18: the script and the snippet name the data file, which Save & share offers."""
+    plan_collider(wb)
+    run_to_end(wb)
+    folder = str(Path(wb.session.data_path).parent)
+    assert folder not in wb.script_text() and folder not in wb.single_code(wb.session.results[0])
+    assert folder not in wb.report_text().replace("\\\\", "\\")
+    name, data = wb.data_file()
+    assert (
+        name == Path(wb.session.data_path).name and data == Path(wb.session.data_path).read_bytes()
+    )
+    wb.invalidate_plan("choices")  # a change after results were seen is recorded...
+    assert "after results had been shown" in wb.script_text()  # ...and the script says so

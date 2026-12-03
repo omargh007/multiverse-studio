@@ -46,3 +46,26 @@ def test_invalid_questions(y, x, msg):
     df = pd.DataFrame({"y": [1.0, 2.0, 3.0], "t": ["a", "b", "c"]})
     with pytest.raises(ValueError, match=msg):
         suggest_decisions(profile_data(df), y, x, df)
+
+
+def test_id_columns_are_not_offered_as_controls():
+    """Bug 6: a row number or ID is a label, not something to keep equal."""
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+    n = 120
+    df = pd.DataFrame(
+        {
+            "id": np.arange(1, n + 1),  # named ID
+            "rowno": rng.permutation(n) + 1000,  # unnamed, but a gap-free run of whole numbers
+            "StudentID": rng.permutation(n) * 7,  # named ID, not consecutive
+            "income": rng.normal(5e4, 1e4, n).round(0),  # all different, but a measurement
+            "paid": rng.integers(0, 2, n),  # ends in "id", but not an ID
+            "x": rng.normal(size=n),
+        }
+    )
+    df["y"] = df.x + rng.normal(size=n)
+    decisions = suggest_decisions(profile_data(df), "y", "x", df)
+    controls = next(d for d in decisions if d.kind is DecisionKind.CONTROLS)
+    offered = {c for o in controls.options for c in o.params["columns"]}
+    assert offered == {"income", "paid"}

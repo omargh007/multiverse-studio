@@ -27,6 +27,7 @@ from .guardrails import (
     conditioned_on,
     controls_of,
     mark_validity,
+    role_label,
     variables_to_assess,
 )
 from .importance import decision_importance
@@ -35,6 +36,7 @@ from .models import fit_one, prepare_data
 from .narrative import methods_paragraph, results_paragraph
 from .profiling import detect_kind, profile_data, suggest_family
 from .runner import Cancelled, iter_multiverse, run_multiverse
+from .scale import mixes_scales
 from .seed import rng_for
 from .serialize import session_from_dict, session_to_dict
 from .simulate import SCENARIOS, simulate
@@ -60,6 +62,7 @@ __all__ = [
     "lock_plan",
     "mark_validity",
     "methods_paragraph",
+    "mixes_scales",
     "permutation_test",
     "plan_dict",
     "plan_hash",
@@ -67,6 +70,7 @@ __all__ = [
     "profile_data",
     "results_paragraph",
     "rng_for",
+    "role_label",
     "run_multiverse",
     "session_from_dict",
     "session_to_dict",

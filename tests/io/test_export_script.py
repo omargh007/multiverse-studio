@@ -41,3 +41,31 @@ def test_exported_script_runs_and_reproduces_verdict(tmp_path):
 def test_render_requires_question():
     with pytest.raises(ValueError):
         render_script(Session())
+
+
+def test_script_runs_from_any_folder_with_the_data_beside_it(tmp_path):
+    """Bug 18: no absolute path; the script finds the data next to itself."""
+    df = api.simulate("real_effect", n=120, seed=2)
+    home = tmp_path / "home"
+    home.mkdir()
+    df.to_csv(home / "students.csv", index=False)
+    s = Session(
+        data_path=str(home / "students.csv"),
+        y="grade",
+        x="sleep_hours",
+        family="linear",
+        n_permutations=0,
+    )
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    script = export_script(s, shared / "reproduce.py")
+    assert str(home) not in script.read_text(encoding="utf-8")
+    missing = subprocess.run(
+        [sys.executable, str(script)], capture_output=True, text=True, cwd=tmp_path, timeout=120
+    )
+    assert missing.returncode != 0 and "Put students.csv next to this script" in missing.stderr
+    df.to_csv(shared / "students.csv", index=False)
+    out = subprocess.run(
+        [sys.executable, str(script)], capture_output=True, text=True, cwd=tmp_path, timeout=120
+    )
+    assert out.returncode == 0, out.stderr
