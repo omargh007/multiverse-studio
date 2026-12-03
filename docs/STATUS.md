@@ -1,17 +1,21 @@
 # Project status
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-04
 **Presentation:** about 7 December 2026
 
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Work paused after pull request #20 (merged 1 December). Nothing is half done: every finished change is in `main`. Check `gh pr list` and `git log origin/main` for anything newer.
+Last work (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main`. Check `git log origin/main` for anything newer.
 
-**Next task** (take the first that can start):
-1. **Item A, 500 shuffles**, only once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say the app starts at 100.
-2. **Bug 6**, then the other open bugs in table order, one pull request each. Bugs 2 and 11 need a decision before any code.
-3. **Release preparation** (To do 5).
+**Next tasks**, in this order:
+1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
+2. **Item A, 500 shuffles**, once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say 100.
+3. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
+4. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section.
+5. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
+6. **Bug 27** (small wording) if there is time.
+7. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -44,9 +48,9 @@ Work paused after pull request #20 (merged 1 December). Nothing is half done: ev
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 228 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 253 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. 14 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Of the known bugs only 27 (small wording) is open.
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -150,7 +154,7 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 
 **Bug 26:** option (a) is done: the user chooses which columns go into the "keep equal" list and in what order. Option (b), rebuilding the sets without unfair columns after the fairness answers, is not done. The scripts are kept outside the repository.
 
-**Explainability (added 4 December):** under "Which choice matters most?", **What each choice does** lists, for every option, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence per choice (`api.option_effects`). On mtcars with weight kept equal it says the manual-gearbox effect almost disappears (+7.24 to -0.02). Not yet in the PDF report.
+**Explainability (added 4 December):** under "Which choice matters most?", **What each choice does** lists, for every option, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence per choice (`api.option_effects`). On mtcars with weight kept equal it says the manual-gearbox effect almost disappears (+7.24 to -0.02). Also in the PDF report.
 
 ## To do (priority order)
 
@@ -163,6 +167,17 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 | 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
 | 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
 | 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. Last checked 29 November: open, nothing released. |
+
+## Features to build next (research extensions)
+Ideas that would turn the software paper into a research contribution. Not started; the team chooses which to take on. Ranked by value for the paper.
+
+| # | Feature | What it adds | Why it matters | Effort |
+|---|---|---|---|---|
+| R1 | **Choice fragility index** | The smallest number of analysis choices that must change for the result to lose significance (or flip direction), e.g. "your result holds unless you change 3 of your 4 choices". Computed on the grid the app already runs: distance from each significant analysis to the nearest non-significant one. Shown in the verdict, the PDF and the script. | New measure, after the Fragility Index used for clinical trials (Walsh et al., 2014), applied to analysis choices for the first time as far as we know. One number a non-statistician understands. | About 1 day |
+| R2 | **Simulation study: do guardrails prevent false claims?** | Thousands of simulated datasets with a known truth (confounders, mediators, colliders, sample sizes from 50 to 2,000, effect sizes from 0). For each: the verdict with an ordinary multiverse and with guardrails. Report false "consistent" rates, missed real effects and error of the typical effect. | Turns "guardrails help" into a measured result for the paper's abstract, e.g. "false robustness claims fell from X% to Y%". The simulator (`core/simulate.py`) already exists; the work is running it at scale and making the figures. | 1 to 2 days |
+| R3 | **Hidden-cause check (E-value)** | For each analysis, how strongly a cause that is not in the data would have to be linked to both factor and outcome to explain the effect away (VanderWeele & Ding, 2017). Typical value shown next to the verdict. | Answers the app's main stated limitation (unmeasured causes) with an established, widely cited method; new inside a multiverse tool. | About 1 day |
+| R4 | **Re-check published claims (meta-science)** | Run the app on 20 to 30 published studies with open data and report how many findings are consistent, depend on choices or are fragile. | A stand-alone research paper of findings, beyond the software paper. | Weeks; after the presentation |
+| R5 | **Rebuild the "keep equal" sets after the fairness answers** (bug 26, option b) | Drop unfair columns from the nested sets instead of marking every richer set unfair. | Keeps more fair analyses when an unfair column was picked early. | Half a day |
 
 ## Known limitations (say these honestly in the report)
 - English only.

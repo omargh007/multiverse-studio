@@ -1,8 +1,8 @@
 """PDF report via Matplotlib's PdfPages (no extra dependency). Owner: C.
 
 Pages: summary + verdict, specification curve, decision importance, then flowing
-text pages with the fairness answers, cherry-pick check, methods/results
-paragraphs and the plan fingerprint.
+text pages with what each choice does, the fairness answers, cherry-pick check,
+methods/results paragraphs and the plan fingerprint.
 """
 
 from __future__ import annotations
@@ -264,7 +264,35 @@ def _importance_page(s: Session) -> Figure:
     return fig
 
 
+def _option_effects(page: _TextPages, s: Session) -> None:
+    """What each choice does: per option, analyses, typical effect, significant share."""
+    effects = api.option_effects(s.results, s.decisions, s.alpha)
+    if not effects:
+        return
+    page.heading("What each choice does")
+    fair = fair_word(s)
+    page.write(
+        f"For every option: how many {fair}analyses used it, their typical effect "
+        f"({unit_words(s)}) and how many are significant in the main direction.",
+        muted=True,
+    )
+    for e in effects:
+        page._room(0.9)  # keep a choice's name with its first lines
+        page.write(e["label"], size=11, bold=True, gap=0)
+        page.write(e["sentence"], gap=0.04)
+        for o in e["options"]:
+            page.write(
+                f"{o['label']}: typical {o['median']:+.3g}, {o['significant']} of {o['n']} "
+                "significant",
+                size=9.5,
+                muted=True,
+                gap=0,
+            )
+        page.y -= 0.14
+
+
 def _details(page: _TextPages, s: Session) -> None:
+    _option_effects(page, s)
     page.heading("Fair comparisons")
     variables = api.variables_to_assess(s.decisions)
     if not variables:
