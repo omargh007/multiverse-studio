@@ -6,13 +6,13 @@
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Last work (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main`. Check `git log origin/main` for anything newer.
+Last work (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main` except item A, which waits on branch `default-500-shuffles` for the teammates' answer. Check `git log origin/main` and `gh pr list` for anything newer.
 
 **Next tasks**, in this order:
 1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
 2. **Item A, 500 shuffles**: coded on branch `default-500-shuffles` with the guide, the paper and the changelog (4 December). Merge once the teammates agree. Still open: the live demo run took 273 s at 500 shuffles against 46 s at 100 (measured 3 December), and the demo has about 50 s for it. Decide how the demo copes, then update the demo script and slides.
 3. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
-4. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section.
+4. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them.
 5. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
 6. **Bug 27** (small wording) if there is time.
 7. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
@@ -36,7 +36,7 @@ Last work (4 December): real-data test of 7 published hypotheses (see **Real-dat
 
 **Waiting on people**
 - **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
-- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); hear about the new `api.level_decision` in `core/api.py`.
+- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`.
 - **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
@@ -46,9 +46,11 @@ Last work (4 December): real-data test of 7 published hypotheses (see **Real-dat
 - `README.md`, Development: it says the interface test skips without a display. It does not.
 - `CHANGELOG.md` has two "Unreleased" headings.
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
+- `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
+- `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 253 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 252 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
 
 What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Of the known bugs only 27 (small wording) is open.
 
@@ -70,7 +72,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-13, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
+- [x] Docs: architecture, decisions D-1 to D-15, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -103,9 +105,9 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
 | D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
 
-## Bugs found on 28 November (fix order, one pull request each)
+## Bugs found on 28 November and 4 December (fix order, one pull request each)
 
-All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
