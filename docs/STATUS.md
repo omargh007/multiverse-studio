@@ -10,7 +10,7 @@ Last work (4 December): real-data test of 7 published hypotheses (see **Real-dat
 
 **Next tasks**, in this order:
 1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
-2. **Item A, 500 shuffles**, once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say 100.
+2. **Item A, 500 shuffles**: coded on branch `default-500-shuffles` with the guide, the paper and the changelog (4 December). Merge once the teammates agree. Still open: the live demo run took 273 s at 500 shuffles against 46 s at 100 (measured 3 December), and the demo has about 50 s for it. Decide how the demo copes, then update the demo script and slides.
 3. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
 4. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section.
 5. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
@@ -99,7 +99,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 | # | Task | Notes |
 |---|---|---|
-| A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. Seen again on 29 November: a very strong yes/no effect with only 3 analyses was labelled fragile with 100 shuffles (p = 0.069) and consistent with 500 (p = 0.032). |
+| A | **False "fragile" verdicts** (coded on branch `default-500-shuffles`, team reply pending. **Open problem:** the live demo run takes 273 s at 500 shuffles, against 46 s at 100, and the demo has about 50 s for it) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. Seen again on 29 November: a very strong yes/no effect with only 3 analyses was labelled fragile with 100 shuffles (p = 0.069) and consistent with 500 (p = 0.032). |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
 | D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
 
@@ -188,4 +188,4 @@ Ideas that would turn the software paper into a research contribution. Not start
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
 - The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
-- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.
+- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 500 shuffles; choosing fewer is faster but can label a real effect fragile.

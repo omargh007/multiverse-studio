@@ -41,7 +41,7 @@ from ..io.session_store import data_unchanged, file_sha256
 from ..io.session_store import session_text as msession_text
 from .jobs import RunJob
 
-DEFAULT_PERMUTATIONS = 100  # keeps a typical run under a minute
+DEFAULT_PERMUTATIONS = 500  # the number D-2 defines; fewer can call a real effect fragile
 STEP_WORDS = {
     "question": "Your question",
     "choices": "Analysis choices",
