@@ -6,16 +6,15 @@
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Last work (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main`. Check `git log origin/main` for anything newer.
+Last work (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main`. Check `git log origin/main` and `gh pr list` for anything newer.
 
 **Next tasks**, in this order:
 1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
-2. **Item A, 500 shuffles**, once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say 100.
-3. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
-4. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section.
-5. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
-6. **Bug 27** (small wording) if there is time.
-7. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
+2. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
+3. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them.
+4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
+5. **Bug 27** (small wording) if there is time.
+6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -31,12 +30,12 @@ Last work (4 December): real-data test of 7 published hypotheses (see **Real-dat
 | `presentation/multiverse-studio-slides.pptx`, `demo-script.md`, `backup/` | slides (15 minutes, three speakers), the timed demo and fallback pictures |
 | `presentation/source/` | `build.js` rebuilds the slides and `rehearse.py` walks the demo. If the slides no longer match `last-build.sha256`, someone edited them by hand: edit that file and do not rebuild over it |
 | `multiverse-studio-paper-draft.pdf` | built copy of the paper; rebuild it after changing `paper/` |
-| `verdict-rule-note.md` | note to the teammates about item A |
+| `verdict-rule-note.md` | note to the teammates about item A (merged 7 December) |
 | two course documents | the project brief and the extra information |
 
 **Waiting on people**
 - **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
-- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); hear about the new `api.level_decision` in `core/api.py`.
+- **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`.
 - **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
@@ -46,9 +45,11 @@ Last work (4 December): real-data test of 7 published hypotheses (see **Real-dat
 - `README.md`, Development: it says the interface test skips without a display. It does not.
 - `CHANGELOG.md` has two "Unreleased" headings.
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
+- `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
+- `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 253 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 252 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
 
 What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Of the known bugs only 27 (small wording) is open.
 
@@ -70,10 +71,11 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-13, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
+- [x] Docs: architecture, decisions D-1 to D-15, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
+- [x] Item A (7 December): the app starts the luck check at 500 shuffles, the number D-2 defines (`gui/state.py`), with the guide, paper and changelog. A full run of the demo example takes about 273 s at 500, so the demo script now sets **Luck check** to 100 under **Run settings** and says why; the backup slide's note was rebuilt to match.
 - [x] Interface rebuilt with Streamlit (plan beside evidence), approved by the instructor on 25 November 2026 (D-8). Tests: 113, coverage about 98%.
 - [x] PDF report (`io/export_pdf.py`) behind the **Save .pdf** button, checked by running the app in light and dark mode.
 - [x] Usability study kit (`docs/usability/`): protocol, consent, task and help sheets, SUS, two checked datasets with an answer key, and a scoring script. The Excel steps were run in Excel and give the key's numbers.
@@ -99,13 +101,13 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 | # | Task | Notes |
 |---|---|---|
-| A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. Seen again on 29 November: a very strong yes/no effect with only 3 analyses was labelled fragile with 100 shuffles (p = 0.069) and consistent with 500 (p = 0.032). |
+| A | ~~False "fragile" verdicts~~ **Done 7 December**: the app starts at 500 shuffles; the demo uses 100 for time | With 100 shuffles a clear real effect was labelled fragile in 4 of 22 simulated cases (0 of 22 with 500), and a very strong yes/no effect with 3 analyses gave p = 0.069 at 100 and 0.032 at 500. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
 | D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
 
-## Bugs found on 28 November (fix order, one pull request each)
+## Bugs found on 28 November and 4 December (fix order, one pull request each)
 
-All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -188,4 +190,4 @@ Ideas that would turn the software paper into a research contribution. Not start
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
 - The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
-- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.
+- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 500 shuffles; choosing fewer is faster but can label a real effect fragile.

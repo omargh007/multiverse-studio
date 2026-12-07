@@ -65,7 +65,7 @@ Keeping equal something that the factor or the outcome causes distorts the effec
 Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
 ### Run
-Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 100 shuffles to keep runs quick. For a result you will report, choose 500: with 100, a real effect is sometimes labelled fragile.
+Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 500 shuffles, the number the verdict rule is defined with. Fewer shuffles run faster but a real effect is sometimes labelled fragile, so use fewer only while exploring.
 
 Press **Lock plan and run**. You can cancel while it runs.
 
@@ -117,7 +117,7 @@ The script, JSON and analysis files contain the location of your data file on yo
 **Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results and in the saved report and analysis files, but not yet in the script.
 
 ## 6. Before you report
-- Use 500 shuffles.
+- Keep the luck check at 500 shuffles.
 - Report the numbers (how many analyses, typical effect, how many significant), not only the label.
 - A consistent result means the answer does not depend on these choices. It does not prove that X causes Y.
 - The fairness rules are only as good as your answers about what causes what.
