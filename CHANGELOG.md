@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 ### Changed
+- **The app opens in its own window**, like any desktop program, instead of a browser tab. It needs `pip install multiverse-studio[desktop]`; without it the browser is used as before. Closing the window stops the app.
 - The luck check now starts at 500 shuffles, the number decision D-2 defines, instead of 100. With 100, a clear real effect was sometimes labelled fragile (4 of 22 simulated cases; none with 500). A run takes about five times longer; choose fewer shuffles under **Run settings** while exploring.
 - **The interface is now a Streamlit app** served on localhost only, replacing the CustomTkinter desktop window (decision D-8). Start it the same way: `multiverse-studio` or `python -m multiverse_studio`; it opens in the browser.
 - New layout, "plan beside evidence": the plan (data, question, choices, fair comparisons) sits in a left column and folds into one-line summaries; the evidence (progress, verdict, specification curve, what matters most, cherry-pick check, ready-to-use text, Save & share) sits on the right, so a changed choice and its effect are one glance apart.
@@ -16,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Row-name columns written by other tools (`rownames` from R and Rdatasets, `row.names`, `Unnamed: 0` from pandas or Excel, `...1` from readr) are no longer offered as things to keep equal. In the birth-weight data the rows are sorted by the outcome, so keeping that column equal hid the smoking effect (bug 25).
 - Things to keep equal: choose which columns go into the list and in what order, instead of always the first four usable columns of the file (bug 26). Changing the columns keeps your ticks on every other choice. `suggest_decisions` takes `controls=[...]`, and `api.control_candidates` lists the columns that may be used.
 ### Added
+- **Windows app:** `Multiverse Studio.exe` runs without Python. Build it with `packaging/multiverse-studio.spec`.
 - **Before and after the fairness check**: when unfair comparisons are left out, the results show the verdict with every analysis next to the verdict with fair analyses only, and say whether leaving them out changed the answer.
 - **What each choice does** (explainability): for every option of every choice, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence such as: With "weight" the effect almost disappears (`api.option_effects`). In the app and in the PDF report.
 - A short user guide with screenshots (`docs/user-guide.md`).

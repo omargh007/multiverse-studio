@@ -41,9 +41,9 @@ git clone https://github.com/omargh007/multiverse-studio.git
 cd multiverse-studio
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,desktop]"
 pytest -q                         # everything should pass
-python -m multiverse_studio       # starts the app on localhost and opens the browser
+python -m multiverse_studio       # starts the app on localhost in its own window
 ```
 To try the app quickly, pick **Collider trap** under *Or try an example with a known answer*, choose grade and sleep_hours, keep the choices, answer the three questions for `scholarship` (No, Yes, Yes) and run.
 
