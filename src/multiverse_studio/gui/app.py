@@ -893,6 +893,65 @@ def progress_view(wb: Workbench) -> None:
         st.button("Cancel", on_click=wb.cancel, key="cancel")
 
 
+def before_after_card(wb: Workbench) -> None:
+    """The verdict with every analysis next to the verdict with fair ones only."""
+    pair = wb.before_after()
+    if pair is None:
+        return
+    before, after = pair
+    s = wb.session
+    t = st.session_state["_tokens"]
+
+    def side(v, title: str, tech: str) -> str:
+        kind, word, _ = VERDICT_WORDS[v.label]
+        direction = "positive" if v.median_estimate >= 0 else "negative"
+        return (
+            f'<div style="flex:1 1 220px;min-width:0">'
+            f'<div style="font-weight:700;font-size:14px">{esc(title)} <span class="ms-tech">{esc(tech)}</span></div>'
+            f'<div style="display:flex;align-items:center;gap:6px;margin-top:8px;color:{t[INK[kind]]};font-weight:700">'
+            f"{icon(kind, 16, t[INK[kind]])}{esc(word)}</div>"
+            f'<div style="display:flex;gap:10px;align-items:baseline;margin-top:6px">'
+            f'<span class="ms-verdict-share">{v.share_significant:.0%}</span>'
+            f'<span class="ms-secondary" style="font-size:14px">of {v.n_valid:,} analyses find a significant '
+            f"{direction} effect</span></div>"
+            f'<div class="ms-muted" style="margin-top:6px">Typical effect: '
+            f'<span class="tabular">{v.median_estimate:+.3g}</span></div></div>'
+        )
+
+    left_out = after.n_ok - after.n_valid
+    if before.label != after.label:
+        takeaway = (
+            f"The {left_out:,} unfair analyses change the answer from "
+            f"<b>{esc(VERDICT_WORDS[before.label][1].lower())}</b> to "
+            f"<b>{esc(VERDICT_WORDS[after.label][1].lower())}</b>. "
+            "Without the fairness check, you would report a different result."
+        )
+    else:
+        takeaway = (
+            f"Leaving out the {left_out:,} unfair analyses keeps the same verdict, so the "
+            "result does not hinge on them. The numbers above show how much they moved it."
+        )
+    with st.container(key="card-compare"):
+        st.html(
+            '<div style="font-size:17px;font-weight:700">Before and after the fairness check '
+            '<span class="ms-tech">causal guardrails</span></div>'
+            '<div class="ms-muted" style="margin:2px 0 12px">What the result would be if the '
+            "unfair comparisons were counted, next to your result.</div>"
+            '<div style="display:flex;flex-wrap:wrap;gap:16px 32px">'
+            + side(before, "Every analysis", "no fairness check")
+            + side(after, "Fair analyses only", "your result")
+            + "</div>"
+            f'<p style="margin:14px 0 0;max-width:72ch;font-size:14.5px;line-height:1.5;color:{t["text"]}">'
+            f"{takeaway}</p>"
+            + (
+                '<div class="ms-muted" style="margin-top:6px">The luck check was run on the fair '
+                "analyses only.</div>"
+                if s.n_permutations
+                else ""
+            )
+        )
+
+
 def results_view(wb: Workbench) -> None:
     s, v = wb.session, wb.session.verdict
     t = st.session_state["_tokens"]
@@ -955,6 +1014,8 @@ def results_view(wb: Workbench) -> None:
         callout("warning", "Not every comparison was checked.", unchecked_sentence(s))
     if s.notes.strip():
         callout("warning", "Something changed after results were seen.", s.notes.strip())
+
+    before_after_card(wb)
 
     # ---------------------------------------------------------------- curve
     pal = palette(dark)
