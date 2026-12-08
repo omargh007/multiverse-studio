@@ -166,6 +166,9 @@ def css(dark: bool = False, scale: float = 1.0) -> str:
 .ms-callout .ms-mono {{ overflow-wrap: anywhere; }}
 .st-key-card-curve {{ overflow-x: auto; }}
 .st-key-card-curve [data-testid="stVegaLiteChart"] {{ min-width: 600px; }}
+/* Chart text follows the shown theme at once; the chart itself is only redrawn on the next rerun */
+[data-testid="stVegaLiteChart"] .role-axis-label text,
+[data-testid="stVegaLiteChart"] .role-axis-title text {{ fill: {t["text_secondary"]} !important; }}
 .ms-muted {{ color: {t["text_muted"]}; font-size: 13px; }}
 .ms-secondary {{ color: {t["text_secondary"]}; }}
 .ms-tech {{ color: {t["text_muted"]}; font-size: 12px; font-weight: 400; }}

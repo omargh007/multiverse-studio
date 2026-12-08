@@ -4,7 +4,7 @@ from multiverse_studio.io.wording import importance_sentence, unit_words
 
 def test_importance_sentence_is_honest_when_everything_agrees():
     text = importance_sentence("Outliers", 0.6, "consistent")
-    assert "changes the answer most" not in text and "agree" in text
+    assert "changes the answer most" not in text and "same conclusion" in text
 
 
 def test_importance_sentence_names_the_top_choice_otherwise():

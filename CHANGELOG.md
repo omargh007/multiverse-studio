@@ -8,7 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 First release.
 
 ### Changed
-- "Which choice matters most?" no longer says a choice "changes the answer most" when every analysis agrees; it says the conclusion does not depend on the choice. In the app and in the PDF report.
+- "Which choice matters most?" no longer says a choice "changes the answer most" when every analysis agrees; it says every choice leads to the same conclusion, even if some move the size of the effect. In the app and in the PDF report.
+- Dark mode: the text on the specification curve is now readable at once when the theme is switched, not only after the next click.
 - A 0/1 factor without words is described as "for X = 1 compared with 0", and a linear outcome as a "change in" it, instead of "points of".
 
 ### Added

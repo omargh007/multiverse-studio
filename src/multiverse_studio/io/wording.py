@@ -70,7 +70,10 @@ def unit_words(session: Session) -> str:
 def importance_sentence(label: str, share: float, verdict_label: str | None) -> str:
     """One sentence under "Which choice matters most?", honest when all analyses agree."""
     if verdict_label == "consistent":
-        return "The analyses agree whichever choice is made, so no choice changes the conclusion."
+        return (
+            "Every choice leads to the same conclusion. Some choices move the size of the "
+            "effect, but none turns it around."
+        )
     if share >= 0.05:
         return f"{label} changes the answer most ({share:.0%} of the variation)."
     return "No single choice changes the answer much."
