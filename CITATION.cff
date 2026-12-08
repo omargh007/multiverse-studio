@@ -6,12 +6,15 @@ version: 1.0.0
 license: MIT
 repository-code: "https://github.com/omargh007/multiverse-studio"
 authors:
-  - family-names: "LastName1"
-    given-names: "FirstName1"
-  - family-names: "LastName2"
-    given-names: "FirstName2"
-  - family-names: "LastName3"
-    given-names: "FirstName3"
+  - family-names: "AlGhadban"
+    given-names: "Omar"
+    affiliation: "Lebanese American University"
+  - family-names: "Ghannam"
+    given-names: "Nour"
+    affiliation: "Lebanese American University"
+  - family-names: "Mahmoud"
+    given-names: "Imad"
+    affiliation: "Lebanese American University"
 keywords:
   - multiverse analysis
   - specification curve

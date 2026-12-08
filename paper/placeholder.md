@@ -6,20 +6,17 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 
 | Blank | Where | What to write |
 |---|---|---|
-| `AUTHOR-1` | Title page | Full name of the first author (given name, family name). Decide the order together; the journal rarely allows changes after submission |
-| `AUTHOR-2` | Title page | Full name of the second author |
-| `AUTHOR-3` | Title page | Full name of the third author |
 | `CORRESPONDING-EMAIL` | Title page | Email of the one corresponding author. It is published. Move `\corref{cor}` if the corresponding author is not the first |
-| `AFFILIATION` | Title page | Department, university, postal address and country. If authors differ, add one `\address` per place and point each author to it |
 | `SUPPORT-EMAIL` | Metadata C8 | Address for questions. It is published |
 | `PYPI-RELEASE` | Section 2.3 | After publishing on PyPI: "It is distributed on PyPI and installed with `pip install multiverse-studio`." If not published, delete the blank |
 | `ZENODO-DOI` | Section 2.3 | The DOI that Zenodo gives the GitHub release. Without one, delete the sentence |
-| `CREDIT-STATEMENT` | CRediT section | For each author, their roles from: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing - original draft, Writing - review and editing. It should agree with the Git history |
 | `ACKNOWLEDGEMENTS` | Acknowledgements | People to thank, with their permission. Delete the section if none |
 | `DECLARATION-CONFIRM` | Declaration before the references | Read the statement. It says all of you reviewed and edited the content and take responsibility for it. Make that true, correct the wording to match what happened, then delete the blank |
 
 ## Before submitting
 
+- [ ] Authors are listed alphabetically by family name (no order was agreed). Change the order if you agree on another, and move `\corref{cor}` to whoever gives the corresponding email.
+- [ ] The CRediT roles were drafted from the Git history on 8 December. Each author checks theirs, and adds *Writing - review and editing* after rewriting part of the paper.
 - [ ] Each author has read, rewritten where needed and approved the text. The course expects every member to write part of the paper.
 - [ ] Check every reference against its source, and every cell of the related-tools table against that tool's current documentation. A dash only means no such function was found.
 - [ ] Check again whether the Scatterize "Scatterverse" view has been released, and update the date in section 1.

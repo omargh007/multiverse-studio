@@ -19,11 +19,11 @@
 
 \title{Multiverse Studio: a no-code workbench for checking whether a finding survives defensible analysis choices}
 
-\author[inst]{\ph{AUTHOR-1}\corref{cor}}
-\author[inst]{\ph{AUTHOR-2}}
-\author[inst]{\ph{AUTHOR-3}}
+\author[inst]{Omar AlGhadban\corref{cor}}
+\author[inst]{Nour Ghannam}
+\author[inst]{Imad Mahmoud}
 \cortext[cor]{Corresponding author. Email address: \ph{CORRESPONDING-EMAIL}}
-\address[inst]{\ph{AFFILIATION}}
+\address[inst]{Department of Computer Science and Mathematics, Lebanese American University, Beirut, Lebanon}
 
 \begin{abstract}
 A finding can change with choices that careful analysts could each defend, such as which extreme values to drop or which variables to keep equal. Multiverse analysis runs all of those combinations, but the tools we found that run it require programming. Multiverse Studio is a free, open-source application that runs on the user's own computer and takes a non-programmer from a spreadsheet to a specification curve. It suggests choices from the data, fits every combination with linear, logistic or Poisson regression, and summarises the result in plain language. Three further functions address common ways of going wrong: short questions about each variable leave out analyses that adjust for, or select on, something the factor or outcome causes; the plan, including a fingerprint of the data, can be locked before results are shown; and a reported estimate can be compared with all admissible analyses. Every run can be exported as a Python script. Simulated data with known answers and re-analyses of two published questions illustrate what the software does and where it can mislead.
@@ -260,7 +260,7 @@ The software fits linear, logistic and Poisson regression only, to data with one
 
 \section*{CRediT authorship contribution statement}
 
-\ph{CREDIT-STATEMENT}
+\textbf{Omar AlGhadban:} Conceptualization, Methodology, Software, Validation, Visualization, Project administration. \textbf{Nour Ghannam:} Software, Visualization, Validation. \textbf{Imad Mahmoud:} Software, Validation, Investigation, Formal analysis, Data curation, Writing -- original draft, Project administration.
 
 \section*{Declaration of competing interest}
 

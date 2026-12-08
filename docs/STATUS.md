@@ -10,8 +10,8 @@ Last work (8 December), all merged into `main`: two walkthroughs with real users
 
 **Next tasks**, in this order. Decided 8 December: finish only what the brief requires; items marked *optional* can be skipped.
 1. **Release** (To do 5): version 1.0.0 is set and `.github/workflows/release.yml` publishes to PyPI. Needs people: the one-time PyPI and Zenodo steps in To do 5, then the GitHub release. Afterwards fill `PYPI-RELEASE` and `ZENODO-DOI` in the paper, the `doi:` line in `CITATION.cff`, and the release line on slide 10.
-2. **Paper blanks that only the team can fill** (`paper/placeholder.md`): authors and their order, emails, affiliation, CRediT roles, acknowledgements, and the declaration before the references. Each member rewrites part of the text.
-3. **Rehearse the demo** with `presentation/demo-script.md` (updated 8 December for the app window). Put the speaker names on slide 1.
+2. **Paper blanks that only the team can fill** (`paper/placeholder.md`): the corresponding and support emails, acknowledgements, and the declaration before the references. Check the author order (alphabetical for now) and the CRediT roles drafted from Git. Each member rewrites part of the text.
+3. **Rehearse the demo** with `presentation/demo-script.md` (updated 8 December for the app window). Agree who is Speaker 1, 2 and 3.
 4. **Usability**: decided 8 December to report the two informal sessions (SUS 72.5 and 30) and say plainly that the timed comparison with Excel was not run. The paper, slide 10 and the demo script say this. If timed sessions happen after all, follow `docs/usability/README.md` (app versus Excel only).
 5. *Optional:* item B and the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; bug 27; research features R1 to R5.
 
