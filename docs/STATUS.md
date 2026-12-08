@@ -36,7 +36,7 @@ Last work (7 December): item A merged (the app starts the luck check at 500 shuf
 **Waiting on people**
 - **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
 - **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`.
-- **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
+- **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
 - **Repository owner:** connecting Zenodo probably needs the owner's account.
@@ -103,7 +103,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 |---|---|---|
 | A | ~~False "fragile" verdicts~~ **Done 7 December**: the app starts at 500 shuffles; the demo uses 100 for time | With 100 shuffles a clear real effect was labelled fragile in 4 of 22 simulated cases (0 of 22 with 500), and a very strong yes/no effect with 3 analyses gave p = 0.069 at 100 and 0.032 at 500. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
-| D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
+| D | ~~Ethics answer~~ **Done 8 December** | The instructor said this small course project needs no ethics approval. Recorded in `docs/usability/README.md`. |
 
 ## Bugs found on 28 November and 4 December (fix order, one pull request each)
 
@@ -163,7 +163,7 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 | # | Task | Notes |
 |---|---|---|
 | 3 | **Case study 3 (optional): collider trap simulation** | The simulator shows a false effect without guardrails (−1.66, 65% significant) and none with them (+0.19). This is a strong demo. See D-6. |
-| 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so sessions can start once the ethics answer is in and PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
+| 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so no ethics approval is needed (8 December), so sessions can start once PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
 | 6 | **Windows `.exe`** (optional) | Harder with Streamlit: PyInstaller needs Streamlit's static files and a small launcher script. Test it on a laptop that doesn't have Python. |
 | 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
