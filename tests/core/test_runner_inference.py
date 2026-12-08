@@ -186,3 +186,17 @@ def test_control_that_is_also_the_subgroup_still_fits():
     specs = api.build_specs(decisions)
     results = api.run_multiverse(df, "y", "x", "logistic", decisions, specs)
     assert all(r.ok for r in results), [r.error for r in results if not r.ok]
+
+
+def test_verdict_without_guardrails_counts_every_analysis():
+    """Before and after: the unfair analyses are counted again, the rest is unchanged."""
+    rs = [
+        make_result(0, 1.0, 0.01),
+        make_result(1, 2.0, 0.01, valid=False),
+        make_result(2, 3.0, 0.01, valid=False),
+        make_result(3, 0, 0, error="x"),
+    ]
+    before = api.summarize_without_guardrails(rs)
+    assert (before.n_specs, before.n_ok, before.n_valid) == (4, 3, 3)
+    assert before.median_estimate == 2.0
+    assert summarize(rs).n_valid == 1  # the inputs are not changed

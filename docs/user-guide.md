@@ -83,8 +83,11 @@ If you skip the luck check, "passed" instead means that at least half of the ana
 
 The example is **Fragile**, which is right: there is no direct effect to find.
 
+### Before and after the fairness check
+When some analyses were left out as unfair, a box under the verdict shows two results side by side: **Every analysis**, as if nothing had been checked, and **Fair analyses only**, which is your result. A sentence underneath says whether leaving the unfair analyses out changed the answer. In the **Collider trap** example, counting them makes sleep look like it lowers grades (Consistent); without them the result is Fragile. The luck check is run on the fair analyses only.
+
 ### The curve
-Each dot is one analysis, sorted by the effect it found, with its 95% interval. Blue is significant in the typical direction, orange is significant in the opposite direction, grey is not significant, and a hollow dot is left out. The rows underneath show the choices behind each dot. Click a dot to see that analysis and its code. The number after "Analysis #" is its own number, not its position on the curve.
+Each dot is one analysis, sorted by the effect it found, with its 95% interval (99% if you chose a significance level of 0.01). Blue is significant in the typical direction, orange is significant in the opposite direction, grey is not significant, and a hollow dot is left out. The rows underneath show the choices behind each dot. Click a dot, or type its position, to see that analysis and its code. Its heading gives its position on the curve and its own analysis number, which the saved files use.
 
 In the example, 12 of the 18 analyses that keep nothing equal find a significant link between more sleep and higher grades. The other 72 analyses keep study time equal, and none of them is significant.
 
@@ -109,12 +112,13 @@ Methods and results paragraphs written from your run. Read them before you use t
 | `Save .json` | Every analysis, the verdict, the plan and software versions |
 | `Save .msession` | A file to reopen the analysis in the app |
 | `Save .pdf` | A report to print or send |
+| `Save .csv` (or `.xlsx`) | The exact data file the analysis used. Keep it next to the script |
 
-The script, JSON and analysis files contain the location of your data file on your computer, which can include your user name. Check before you share them. To run the script elsewhere, copy the data file too and change `DATA_FILE` near the top.
+The script and the JSON report name only the data file, not where it is on your computer. To run the script elsewhere, put the data file next to it. The analysis file (`.msession`) does contain the location of your data file, which can include your user name, because the app needs it to reopen the analysis. Check before you share it.
 
 **Reopen** with **Reopen a saved analysis** in the data block. The data file must still be where it was. If it has changed, the old results are not shown and you run the plan again; the change is recorded. The app keeps copies of the files you load in a folder named `Multiverse Studio` in your home folder.
 
-**Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results and in the saved report and analysis files, but not yet in the script.
+**Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results, in the saved report and analysis files, and at the top of the script.
 
 ## 6. Before you report
 - Keep the luck check at 500 shuffles.
