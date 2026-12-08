@@ -53,7 +53,7 @@ With fewer than eight people, fill P01 and P05, then P02 and P06, and so on, so 
    pspp ../make_sav.sps        # use the full path to pspp.exe if it isn't found
    ```
 4. Do one full practice run yourself with each of the three tools, following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
-5. **Do not start without an answer:** ask the instructor whether your university requires ethics approval or an exemption. A journal such as SoftwareX can ask for that statement. Write the answer here: __________
+5. **Ethics:** not required. The instructor told the team that this small course project needs no ethics approval (recorded 8 December 2026). Every participant still signs the consent form.
 6. Fill in the names, email and withdrawal date in `consent.md` and print the sheets.
 
 ## Before each participant (3 minutes)
