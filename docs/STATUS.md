@@ -6,13 +6,15 @@
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-All open bugs are fixed and the **before and after** card is added, on branch `fix-open-bugs` (two commits, pushed 8 December). **Merge it into `main` before submitting**: until then `main` has none of this work. Check `gh pr list` and `git log origin/main` for anything newer.
+Last work (8 December): **Before and after the fairness check** added under the verdict (branch `fix-open-bugs`, merge it into `main`). Before that (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed; those are in `main`. Check `git log origin/main` and `gh pr list` for anything newer.
 
-**Next task** (take the first that can start):
-1. **Open and merge the `fix-open-bugs` pull request** once its checks pass.
-2. **Slides and paper**: add the before and after card (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only) and the bug fixes. The user guide is already updated.
-3. **Item A, 500 shuffles**, only once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say the app starts at 100.
-4. **Release preparation** (To do 5).
+**Next tasks**, in this order:
+1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
+2. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
+3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them.
+4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
+5. **Bug 27** (small wording) if there is time.
+6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -28,13 +30,13 @@ All open bugs are fixed and the **before and after** card is added, on branch `f
 | `presentation/multiverse-studio-slides.pptx`, `demo-script.md`, `backup/` | slides (15 minutes, three speakers), the timed demo and fallback pictures |
 | `presentation/source/` | `build.js` rebuilds the slides and `rehearse.py` walks the demo. If the slides no longer match `last-build.sha256`, someone edited them by hand: edit that file and do not rebuild over it |
 | `multiverse-studio-paper-draft.pdf` | built copy of the paper; rebuild it after changing `paper/` |
-| `verdict-rule-note.md` | note to the teammates about item A |
+| `verdict-rule-note.md` | note to the teammates about item A (merged 7 December) |
 | two course documents | the project brief and the extra information |
 
 **Waiting on people**
 - **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
-- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers); hear about the new functions in `core/api.py`: `level_decision`, `role_label`, `mixes_scales` and `summarize_without_guardrails`. None changes an existing signature.
-- **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
+- **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
+- **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
 - **Repository owner:** connecting Zenodo probably needs the owner's account.
@@ -43,11 +45,13 @@ All open bugs are fixed and the **before and after** card is added, on branch `f
 - `README.md`, Development: it says the interface test skips without a display. It does not.
 - `CHANGELOG.md` has two "Unreleased" headings.
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
+- `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
+- `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 244 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 252 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Every bug in the table below is fixed.
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Of the known bugs only 27 (small wording) is open.
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -71,6 +75,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
+- [x] Item A (7 December): the app starts the luck check at 500 shuffles, the number D-2 defines (`gui/state.py`), with the guide, paper and changelog. A full run of the demo example takes about 273 s at 500, so the demo script now sets **Luck check** to 100 under **Run settings** and says why; the backup slide's note was rebuilt to match.
 - [x] Interface rebuilt with Streamlit (plan beside evidence), approved by the instructor on 25 November 2026 (D-8). Tests: 113, coverage about 98%.
 - [x] PDF report (`io/export_pdf.py`) behind the **Save .pdf** button, checked by running the app in light and dark mode.
 - [x] Usability study kit (`docs/usability/`): protocol, consent, task and help sheets, SUS, two checked datasets with an answer key, and a scoring script. The Excel steps were run in Excel and give the key's numbers.
@@ -98,13 +103,13 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 | # | Task | Notes |
 |---|---|---|
-| A | **False "fragile" verdicts** (team reply pending) | The app uses 100 shuffles although D-2 says 500, and a clear real effect can then be labelled fragile (4 of 22 simulated cases; 0 of 22 with 500). Proposed: set the app to 500, which changes no rule. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. Seen again on 29 November: a very strong yes/no effect with only 3 analyses was labelled fragile with 100 shuffles (p = 0.069) and consistent with 500 (p = 0.032). |
+| A | ~~False "fragile" verdicts~~ **Done 7 December**: the app starts at 500 shuffles; the demo uses 100 for time | With 100 shuffles a clear real effect was labelled fragile in 4 of 22 simulated cases (0 of 22 with 500), and a very strong yes/no effect with 3 analyses gave p = 0.069 at 100 and 0.032 at 500. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
 | B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
-| D | **Ethics answer** | Ask the instructor whether the study needs approval or an exemption. |
+| D | ~~Ethics answer~~ **Done 8 December** | The instructor said this small course project needs no ethics approval. Recorded in `docs/usability/README.md`. |
 
-## Bugs found on 28 November (fix order, one pull request each)
+## Bugs found on 28 November and 4 December (fix order, one pull request each)
 
-All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -132,20 +137,51 @@ All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11
 | 22 | Curve position and "Analysis #" numbers differ | Wrong analysis read | Fixed |
 | 23 | On screen, a subgroup choice whose options use different columns labels every row with the first column ("Group status_R1: Rule R2") | Misleading label | Fixed |
 | 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
+| 25 | A row-name column (`rownames`, `Unnamed: 0`, `...1`) is offered as a thing to keep equal | Effect hidden: birth weight, smoking -284 g became -2 g | Fixed |
+| 26 | "Things to keep equal" is the first four usable columns in file order, nested. An unfair column early in the chain makes every richer set unfair, and key confounders further right are never offered | Too few fair analyses, or the important control missing | Fixed with option (a): the user picks the columns and their order (up to six). Option (b) not done |
+| 27 | A 0/1 factor without words is described as "for each one-unit increase in smoke", and a linear outcome as "points of bwt" (grams) | Awkward wording | Open (small) |
 
-Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced.
+Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced. Numbers 25 to 27 came from the real-data test on 4 December (below).
+
+## Real-data test (4 December)
+Seven hypotheses on public datasets with a known answer, run with the app's suggested choices, all ticked, a 100-shuffle luck check and the fairness answers a careful researcher would give. H1 was also run in the app itself by uploading the CSV.
+
+| # | Data | Question | Known answer | App verdict | Right? |
+|---|---|---|---|---|---|
+| H1 | Birth weight (Hosmer & Lemeshow, n = 189) | Does smoking lower birth weight? | about -280 g (unadjusted), -350 g adjusted | Before fix: mixed, median -59 (bug 25). After fix: mixed, median -255. With age, weight, race, hypertension, uterine irritability and premature labours kept equal, every analysis on everyone gives -270 to -400 | Size right after the fix; "mixed" comes from small race subgroups and from bug 26 |
+| H2 | California schools (Stock & Watson, n = 420) | Do bigger classes lower test scores? | -2.28 raw, about -1 with English learners and lunch | Consistent, median -1.10, -2.45 raw down to -0.60 with income | Yes |
+| H3 | Tips (n = 244) | Do smokers tip differently? | No effect | Fragile, 0% significant | Yes |
+| H4 | Tips | Do bigger bills get bigger tips? | Strong positive | Consistent, 100% significant | Yes |
+| H5 | mtcars (n = 32) | Does a manual gearbox raise mileage? | +7.2 raw, gone once weight is kept equal | Fragile, but weight was never offered (bug 26) | Verdict right, for an incomplete reason |
+| H6 | Spector & Mazzeo (n = 32) | Does PSI teaching raise grades? (logistic) | +2.38, p = 0.03 (Greene) | Consistent, +2.379 with GPA and TUCE, exactly Greene's number | Yes |
+| H7 | Affairs (Fair 1978, n = 6,366) | Do happier marriages have fewer affairs? | Strong negative | Consistent, 100% significant | Yes |
+
+**Bug 26:** option (a) is done: the user chooses which columns go into the "keep equal" list and in what order. Option (b), rebuilding the sets without unfair columns after the fairness answers, is not done. The scripts are kept outside the repository.
+
+**Explainability (added 4 December):** under "Which choice matters most?", **What each choice does** lists, for every option, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence per choice (`api.option_effects`). On mtcars with weight kept equal it says the manual-gearbox effect almost disappears (+7.24 to -0.02). Also in the PDF report.
 
 ## To do (priority order)
 
 | # | Task | Notes |
 |---|---|---|
 | 3 | **Case study 3 (optional): collider trap simulation** | The simulator shows a false effect without guardrails (−1.66, 65% significant) and none with them (+0.19). This is a strong demo. See D-6. |
-| 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so sessions can start once the ethics answer is in and PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
+| 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed, so no ethics approval is needed (8 December), so sessions can start once PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
 | 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
 | 6 | **Windows `.exe`** (optional) | Harder with Streamlit: PyInstaller needs Streamlit's static files and a small launcher script. Test it on a laptop that doesn't have Python. |
 | 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
 | 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
 | 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. Last checked 29 November: open, nothing released. |
+
+## Features to build next (research extensions)
+Ideas that would turn the software paper into a research contribution. Not started; the team chooses which to take on. Ranked by value for the paper.
+
+| # | Feature | What it adds | Why it matters | Effort |
+|---|---|---|---|---|
+| R1 | **Choice fragility index** | The smallest number of analysis choices that must change for the result to lose significance (or flip direction), e.g. "your result holds unless you change 3 of your 4 choices". Computed on the grid the app already runs: distance from each significant analysis to the nearest non-significant one. Shown in the verdict, the PDF and the script. | New measure, after the Fragility Index used for clinical trials (Walsh et al., 2014), applied to analysis choices for the first time as far as we know. One number a non-statistician understands. | About 1 day |
+| R2 | **Simulation study: do guardrails prevent false claims?** | Thousands of simulated datasets with a known truth (confounders, mediators, colliders, sample sizes from 50 to 2,000, effect sizes from 0). For each: the verdict with an ordinary multiverse and with guardrails. Report false "consistent" rates, missed real effects and error of the typical effect. | Turns "guardrails help" into a measured result for the paper's abstract, e.g. "false robustness claims fell from X% to Y%". The simulator (`core/simulate.py`) already exists; the work is running it at scale and making the figures. | 1 to 2 days |
+| R3 | **Hidden-cause check (E-value)** | For each analysis, how strongly a cause that is not in the data would have to be linked to both factor and outcome to explain the effect away (VanderWeele & Ding, 2017). Typical value shown next to the verdict. | Answers the app's main stated limitation (unmeasured causes) with an established, widely cited method; new inside a multiverse tool. | About 1 day |
+| R4 | **Re-check published claims (meta-science)** | Run the app on 20 to 30 published studies with open data and report how many findings are consistent, depend on choices or are fragile. | A stand-alone research paper of findings, beyond the software paper. | Weeks; after the presentation |
+| R5 | **Rebuild the "keep equal" sets after the fairness answers** (bug 26, option b) | Drop unfair columns from the nested sets instead of marking every richer set unfair. | Keeps more fair analyses when an unfair column was picked early. | Half a day |
 
 ## Known limitations (say these honestly in the report)
 - English only.
@@ -156,4 +192,4 @@ Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were re
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
 - The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
-- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 100 shuffles.
+- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 500 shuffles; choosing fewer is faster but can label a real effect fragile.

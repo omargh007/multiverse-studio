@@ -61,8 +61,11 @@ def _outliers(profile: DataProfile, y: str, x: str) -> Decision | None:
 
 
 # "id", "student_id", "StudentID", "row number", "case_no", "index" ...
+# Also the row-name columns that other tools write: "rownames" (R datasets, Rdatasets),
+# "row.names", "Unnamed: 0" (a pandas or Excel export with its index), "...1" (readr).
 _ID_NAME = re.compile(
     r"(?i:^(id|ids|index|row|rownum|case|respondent)$)"
+    r"|(?i:^(row[._ ]?names?|unnamed:?\s*\d+|\.\.\.\d+)$)"
     r"|(?i:[_\s.\-](id|no|nr|number|num|code|index)$)"
     r"|[a-z]ID$"  # StudentID (case-sensitive, so "paid" and "valid" don't match)
 )
@@ -87,24 +90,33 @@ def looks_like_id(col: ColumnInfo, n_rows: int, df: pd.DataFrame | None = None) 
     return bool(values.max() - values.min() + 1 == len(values))
 
 
-def _controls(
+def control_candidates(
     profile: DataProfile, y: str, x: str, df: pd.DataFrame | None = None
-) -> tuple[Decision | None, list[str]]:
-    candidates = [
+) -> list[str]:
+    """Every column that could be kept equal, in file order (no cap).
+
+    Numbers, yes/no and categories with at most 10 groups; never Y, X or a row label.
+    The suggestion uses the first ``MAX_CONTROLS``; the user may pick others (bug 26).
+    """
+    return [
         c.name
         for c in profile.columns
         if c.name not in (x, y)
         and c.kind in CONTROL_KINDS
         and not (c.kind is ColumnKind.CATEGORICAL and c.n_unique > 10)
         and not looks_like_id(c, profile.n_rows, df)
-    ][:MAX_CONTROLS]
-    if not candidates:
-        return None, []
+    ]
+
+
+def controls_decision(columns: list[str]) -> Decision | None:
+    """Nested sets in the given order: nothing, +c1, +c1+c2, ... (None for no columns)."""
+    if not columns:
+        return None
     options = [Option("none", "Nothing", {"columns": []})]
-    for i in range(1, len(candidates) + 1):
-        cols = candidates[:i]
+    for i in range(1, len(columns) + 1):
+        cols = list(columns[:i])
         options.append(Option(f"c{i}", " + ".join(cols), {"columns": cols}))
-    decision = Decision(
+    return Decision(
         id="controls",
         kind=DecisionKind.CONTROLS,
         label="Things to keep equal",
@@ -113,7 +125,27 @@ def _controls(
         ),
         options=tuple(options),
     )
-    return decision, candidates
+
+
+def _controls(
+    profile: DataProfile,
+    y: str,
+    x: str,
+    df: pd.DataFrame | None = None,
+    columns: list[str] | None = None,
+) -> tuple[Decision | None, list[str]]:
+    allowed = control_candidates(profile, y, x, df)
+    if columns is None:
+        candidates = allowed[:MAX_CONTROLS]
+    else:
+        unknown = [c for c in columns if c not in allowed]
+        if unknown:
+            raise ValueError(
+                f"{', '.join(unknown)} can't be kept equal: it is the outcome, the factor, a row "
+                "label, text, a date or a category with more than 10 groups."
+            )
+        candidates = list(dict.fromkeys(columns))
+    return controls_decision(candidates), candidates
 
 
 def _subsets(profile: DataProfile, y: str, x: str, df: pd.DataFrame | None) -> list[Decision]:
@@ -242,7 +274,11 @@ def _levels(y: str, x: str, df: pd.DataFrame | None) -> list[Decision]:
 
 
 def suggest_decisions(
-    profile: DataProfile, y: str, x: str, df: pd.DataFrame | None = None
+    profile: DataProfile,
+    y: str,
+    x: str,
+    df: pd.DataFrame | None = None,
+    controls: list[str] | None = None,
 ) -> list[Decision]:
     """Return suggested decisions for an X -> Y question.
 
@@ -251,6 +287,8 @@ def suggest_decisions(
         keep all / drop beyond 3 SD / drop beyond 1.5 IQR.
       * CONTROLS ("controls"): up to 4 other numeric/binary/categorical columns
         (categorical with <= 10 levels), as nested sets: nothing, +c1, +c1+c2, ...
+        Pass ``controls`` to choose the columns and their order yourself (any column
+        from :func:`control_candidates`); an empty list means nothing to keep equal.
       * SUBSET ("subset_<col>"): up to 2 categorical/binary columns with 2-6
         levels; options "everyone" plus each level with >= 30 rows (needs ``df``).
       * TRANSFORM ("transform_x"/"transform_y"): if |skewness| > 1 and all
@@ -271,9 +309,9 @@ def suggest_decisions(
     outliers = _outliers(profile, y, x)
     if outliers:
         decisions.append(outliers)
-    controls, candidates = _controls(profile, y, x, df)
-    if controls:
-        decisions.append(controls)
+    keep_equal, candidates = _controls(profile, y, x, df, controls)
+    if keep_equal:
+        decisions.append(keep_equal)
     decisions += _subsets(profile, y, x, df)
     decisions += _transforms(profile, y, x, df, linear)
     missing = _missing(profile, [y, x, *candidates])

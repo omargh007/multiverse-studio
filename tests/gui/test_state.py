@@ -600,3 +600,29 @@ def test_no_before_and_after_when_nothing_is_left_out(wb):
     plan_collider(wb, answer=False)
     run_to_end(wb)
     assert wb.before_after() is None
+
+
+def test_user_picks_columns_to_keep_equal(wb):
+    """Bug 26: choose which columns are kept equal, and in which order."""
+    wb.load_example("real_effect")
+    wb.set_question("grade", "sleep_hours")
+    wb.ensure_suggestions()
+    assert wb.control_columns()[0] == "study_hours"
+    assert set(wb.control_columns()) < set(wb.control_candidates())
+    wb.set_ticked("outliers", ["none"])
+    assert wb.confirm_choices()
+    wb.set_control_columns(["has_job", "study_hours"])
+    assert not wb.choices_confirmed
+    assert wb.control_columns() == ["has_job", "study_hours"]
+    assert wb.ticked["outliers"] == {"none": True, "sd3": False, "iqr": False}  # kept
+    controls = next(d for d in wb.suggested if d.id == "controls")
+    assert [o.label for o in controls.options] == ["Nothing", "has_job", "has_job + study_hours"]
+    assert wb.confirm_choices()
+    assert wb.variables() == ["has_job", "study_hours"] or set(wb.variables()) >= {
+        "has_job",
+        "study_hours",
+    }
+    wb.set_control_columns([])
+    assert not any(d.id == "controls" for d in wb.suggested)
+    wb.set_control_columns(["study_hours"])
+    assert wb.control_columns() == ["study_hours"]

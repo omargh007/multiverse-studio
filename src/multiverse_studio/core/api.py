@@ -20,7 +20,13 @@ from __future__ import annotations
 
 from .blind import blind_view, lock_plan, plan_dict, plan_hash, verify_plan
 from .cherry import cherry_pick_check
-from .choices import level_decision, suggest_decisions, validate_question
+from .choices import (
+    control_candidates,
+    controls_decision,
+    level_decision,
+    suggest_decisions,
+    validate_question,
+)
 from .guardrails import (
     assess_control,
     assess_controls,
@@ -30,7 +36,7 @@ from .guardrails import (
     role_label,
     variables_to_assess,
 )
-from .importance import decision_importance
+from .importance import decision_importance, option_effects
 from .inference import (
     count_significant,
     permutation_test,
@@ -56,6 +62,8 @@ __all__ = [
     "build_specs",
     "cherry_pick_check",
     "conditioned_on",
+    "control_candidates",
+    "controls_decision",
     "controls_of",
     "count_significant",
     "count_specs",
@@ -66,6 +74,7 @@ __all__ = [
     "level_decision",
     "lock_plan",
     "mark_validity",
+    "option_effects",
     "methods_paragraph",
     "mixes_scales",
     "permutation_test",

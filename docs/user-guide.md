@@ -53,6 +53,8 @@ Every option you leave ticked is one that a careful person could defend. The app
 
 Untick what you could not defend, then press **Use these choices**. Do not tick both "As is" and "Log scale" for the factor: the typical effect would mix two scales.
 
+Under **Things to keep equal**, the box **Columns to keep equal, in the order to add them** starts with the first four usable columns of your file. Replace them with the columns that could fake the effect for your question (up to six), and put the ones you are surest about first: the options are "Nothing", then the first column, then the first two, and so on. Leave out anything that is a result of your factor or of your outcome; the fairness step checks this too.
+
 ### Fair comparisons
 For each variable, answer three questions: does it happen before the factor, could the factor cause it, and could the outcome cause it? For the example, answer Yes, No, No for `study_hours`, `has_job` and `year`, and Not sure, No, No for `tiredness`.
 
@@ -63,7 +65,7 @@ Keeping equal something that the factor or the outcome causes distorts the effec
 Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
 ### Run
-Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 100 shuffles to keep runs quick. For a result you will report, choose 500: with 100, a real effect is sometimes labelled fragile.
+Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 500 shuffles, the number the verdict rule is defined with. Fewer shuffles run faster but a real effect is sometimes labelled fragile, so use fewer only while exploring.
 
 Press **Lock plan and run**. You can cancel while it runs.
 
@@ -94,6 +96,8 @@ In the example, 12 of the 18 analyses that keep nothing equal find a significant
 
 **Which choice matters most?** shows how much of the variation in the effect each choice explains. Here it is what you keep equal.
 
+Open **What each choice does** to see why. For every option it lists how many fair analyses used it, their typical effect and how many are significant, with one sentence such as "With "weight" the effect almost disappears". This is where you see whether an effect shrinks, vanishes or turns around when you keep something equal.
+
 Under **Cherry-pick check**, type an effect that someone reported (here 2.5). The app says whether it is typical of the fair analyses or one of the most favourable, and whether most analyses point the other way.
 
 ### Ready-to-use text
@@ -117,7 +121,7 @@ The script and the JSON report name only the data file, not where it is on your 
 **Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results, in the saved report and analysis files, and at the top of the script.
 
 ## 6. Before you report
-- Use 500 shuffles.
+- Keep the luck check at 500 shuffles.
 - Report the numbers (how many analyses, typical effect, how many significant), not only the label.
 - A consistent result means the answer does not depend on these choices. It does not prove that X causes Y.
 - The fairness rules are only as good as your answers about what causes what.
