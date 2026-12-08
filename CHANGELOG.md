@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The specification curve is interactive (Altair): hover for details, click a dot to see that analysis and copy its code.
 - Exports are browser downloads (script, JSON report, analysis file).
 ### Added
+- **Before and after the fairness check**: when unfair comparisons are left out, the results show the verdict with every analysis next to the verdict with fair analyses only, and say whether leaving them out changed the answer.
 - A short user guide with screenshots (`docs/user-guide.md`).
 - Case study 2 (`examples/fertility/`): an adapted re-analysis of the fertility and religiosity multiverse, with its data (GPL-3, kept out of the published package), locked plans, results and two saved analyses.
 - Case study 1 (`examples/hurricanes/`): an adapted re-analysis of the hurricane names question, with its data (GPL-3, kept out of the published package), locked plans, results and saved analyses.

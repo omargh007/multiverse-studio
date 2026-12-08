@@ -101,7 +101,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+All listed bugs are fixed. Added on 8 December: the "before and after the fairness check" card under the verdict (`api.summarize_without_guardrails`, team to confirm the new API function). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|

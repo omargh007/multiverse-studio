@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Sequence
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -111,6 +112,15 @@ def summarize(
         label=label,
         explanation=" ".join(parts),
     )
+
+
+def summarize_without_guardrails(results: Sequence[SpecResult], alpha: float = 0.05) -> Verdict:
+    """The verdict as if no analysis had been left out as unfair.
+
+    Used for the "before and after" view: it shows what the fairness check
+    changed. The luck check is not repeated for it.
+    """
+    return summarize([replace(r, valid=True) for r in results], alpha=alpha)
 
 
 def permutation_test(

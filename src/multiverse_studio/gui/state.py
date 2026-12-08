@@ -32,6 +32,7 @@ from ..core.types import (
     GuardrailAnswers,
     Session,
     SpecResult,
+    Verdict,
 )
 from ..io.export_json import report_dict
 from ..io.export_pdf import render_pdf
@@ -665,6 +666,15 @@ class Workbench:
         if value != s.reported_estimate or s.cherry_pick is None:
             s.reported_estimate = float(value)
             s.cherry_pick = api.cherry_pick_check(s.results, s.reported_estimate)
+
+    def before_after(self) -> tuple[Verdict, Verdict] | None:
+        """(verdict with every analysis, verdict with fair analyses only), or None when
+        the fairness check left nothing out, so there is nothing to compare."""
+        s = self.session
+        v = s.verdict
+        if v is None or v.n_ok == v.n_valid or not s.results:
+            return None
+        return api.summarize_without_guardrails(s.results, alpha=s.alpha), v
 
     def importance(self) -> list[tuple[str, float]]:
         """(decision label, share of variation) for decisions with 2+ options, largest first."""

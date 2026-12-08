@@ -584,3 +584,19 @@ def test_shared_files_hold_no_local_path(wb):
     )
     wb.invalidate_plan("choices")  # a change after results were seen is recorded...
     assert "after results had been shown" in wb.script_text()  # ...and the script says so
+
+
+def test_before_and_after_the_fairness_check(wb):
+    plan_collider(wb)
+    run_to_end(wb)
+    before, after = wb.before_after()
+    assert after is wb.session.verdict
+    assert before.n_valid == after.n_ok > after.n_valid
+    # the collider trap: counting the unfair analyses makes the effect look real
+    assert before.share_significant > after.share_significant
+
+
+def test_no_before_and_after_when_nothing_is_left_out(wb):
+    plan_collider(wb, answer=False)
+    run_to_end(wb)
+    assert wb.before_after() is None

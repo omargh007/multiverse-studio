@@ -31,7 +31,12 @@ from .guardrails import (
     variables_to_assess,
 )
 from .importance import decision_importance
-from .inference import count_significant, permutation_test, summarize
+from .inference import (
+    count_significant,
+    permutation_test,
+    summarize,
+    summarize_without_guardrails,
+)
 from .models import fit_one, prepare_data
 from .narrative import methods_paragraph, results_paragraph
 from .profiling import detect_kind, profile_data, suggest_family
@@ -78,6 +83,7 @@ __all__ = [
     "suggest_decisions",
     "suggest_family",
     "summarize",
+    "summarize_without_guardrails",
     "validate_question",
     "variables_to_assess",
     "verify_plan",
