@@ -18,6 +18,8 @@ Can people outside computer science check a finding faster and more correctly wi
 | `results.csv` | no | You type one row per participant. |
 | `score.py` | no | Turns `results.csv` into `summary.md`. |
 | `make_data.py` | no | Rebuilds the datasets and the answer key. |
+| `walkthroughs.md` | no | Notes from two informal sessions with real users (8 December). No SUS or times. |
+| `simulated-walkthroughs.md` | no | Role-played walkthroughs, not user tests. Never report them as participants. |
 
 ## Design
 - **Participants:** 8 recommended (minimum 5, maximum 10). Adults whose studies or job are not computer science or data science. Anyone who has used Multiverse Studio before, or helped build it, is excluded. Give out codes at random: shuffle the booked people before numbering them.

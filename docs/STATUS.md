@@ -95,7 +95,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 - [x] Bug fixed: a yes/no outcome stored as 1 and 2 (or other numbers) stopped every analysis (bug 7 below, decision D-9). Checked in the app in light and dark mode.
 
-Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
+Four **simulated** walkthroughs were run on 28 November. They are not user tests. Walkthroughs with real users started on 8 December (`docs/usability/walkthroughs.md`); no SUS or timed sessions yet.
 
 ## Found while preparing the study (do these before the first session)
 
