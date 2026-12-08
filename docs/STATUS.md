@@ -9,7 +9,7 @@ New to the work? Read **Pick up here** first. Update this file when you finish a
 Last work (8 December): **Before and after the fairness check** added under the verdict (branch `fix-open-bugs`, merge it into `main`). Before that (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed; those are in `main`. Check `git log origin/main` and `gh pr list` for anything newer.
 
 **Next tasks**, in this order:
-1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
+1. **Usability study** (To do 4). Two informal remote sessions held on 8 December (`docs/usability/walkthroughs.md`), with no SUS score or task time. The course brief asks for SUS plus time-on-task.
 2. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
 3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them.
 4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
@@ -34,7 +34,7 @@ Last work (8 December): **Before and after the fairness check** added under the 
 | two course documents | the project brief and the extra information |
 
 **Waiting on people**
-- **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
+- **Now:** two people took part informally on 8 December; `docs/usability/results.csv` is still empty (no SUS or times).
 - **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
