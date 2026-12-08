@@ -6,7 +6,6 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 
 | Blank | Where | What to write |
 |---|---|---|
-| `DECLARATION-CONFIRM` | Declaration before the references | Read the statement. It says all of you reviewed and edited the content and take responsibility for it. Make that true, correct the wording to match what happened, then delete the blank |
 
 ## Before submitting
 
