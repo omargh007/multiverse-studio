@@ -11,7 +11,7 @@ Last work (8 December), all merged into `main`: two walkthroughs with real users
 **Next tasks**, in this order:
 1. **Usability study** (To do 4). Two informal remote sessions held on 8 December (`docs/usability/walkthroughs.md`): app SUS 72.5 and 30, no task times. The course brief asks for SUS plus time-on-task.
 2. **Item B plus what the real users found**: the "Which choice matters most?" wording, "Consistent" read as "it worked" (P1), and "Which result am I supposed to trust?" after the verdict flips (P2). One small wording change in the app and the PDF.
-3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them. The demo should also say the app now opens in its own window.
+3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them. The demo should also say the app now opens in its own window.
 4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
 5. **Bug 27** (small wording) if there is time.
 6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
@@ -43,7 +43,6 @@ Last work (8 December), all merged into `main`: two walkthroughs with real users
 
 **Small stale text still to fix**
 - `README.md`, Development: it says the interface test skips without a display. It does not.
-- `CHANGELOG.md` has two "Unreleased" headings.
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
 - `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
 - `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
@@ -170,7 +169,7 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 | 6 | **Windows `.exe`** (built 8 December) | `packaging/multiverse-studio.spec` builds `dist/Multiverse Studio/` (about 330 MB, zip it to share). The app opens in its own window. Tested on the build laptop: the study task (set A) gives the answer key's numbers. **Still to do:** try it on a laptop without Python, and attach the zip to the GitHub release. |
 | 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
 | 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
-| 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. Last checked 29 November: open, nothing released. |
+| 9 | ~~Final novelty re-check~~ **Done 8 December** | Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still open, with no release since February 2026. The paper's date is updated. |
 
 ## Features to build next (research extensions)
 Ideas that would turn the software paper into a research contribution. Not started; the team chooses which to take on. Ranked by value for the paper.
