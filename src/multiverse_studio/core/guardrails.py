@@ -108,6 +108,7 @@ def role_label(assessment: ControlAssessment, answers: GuardrailAnswers | None =
 
 
 def assess_controls(answers: Mapping[str, GuardrailAnswers]) -> list[ControlAssessment]:
+    """Classify every variable from its three answers, in the order given."""
     return [assess_control(v, a) for v, a in answers.items()]
 
 

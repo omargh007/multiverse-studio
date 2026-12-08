@@ -50,6 +50,7 @@ class DataProfile:
     columns: tuple[ColumnInfo, ...]
 
     def column(self, name: str) -> ColumnInfo:
+        """The profile of the column called ``name``; raises ``KeyError`` if there is none."""
         for col in self.columns:
             if col.name == name:
                 return col
@@ -57,6 +58,7 @@ class DataProfile:
 
     @property
     def names(self) -> list[str]:
+        """Column names, in file order."""
         return [c.name for c in self.columns]
 
 
@@ -95,6 +97,7 @@ class Decision:
     """Plain-language 'why this matters', shown in the GUI."""
 
     def option(self, option_id: str) -> Option:
+        """The option with this id; raises ``KeyError`` if the decision has none."""
         for opt in self.options:
             if opt.id == option_id:
                 return opt
@@ -129,6 +132,7 @@ class SpecResult:
 
     @property
     def ok(self) -> bool:
+        """True when the model was fitted and gave an estimate."""
         return self.error is None and self.estimate is not None
 
 

@@ -29,6 +29,7 @@ from .types import (
 
 
 def decision_to_dict(d: Decision) -> dict[str, Any]:
+    """A decision as plain JSON-ready data."""
     return {
         "id": d.id,
         "kind": d.kind.value,
@@ -39,6 +40,7 @@ def decision_to_dict(d: Decision) -> dict[str, Any]:
 
 
 def decision_from_dict(data: dict[str, Any]) -> Decision:
+    """Rebuild a decision from :func:`decision_to_dict` output."""
     return Decision(
         id=data["id"],
         kind=DecisionKind(data["kind"]),
@@ -51,10 +53,12 @@ def decision_from_dict(data: dict[str, Any]) -> Decision:
 
 
 def answers_to_dict(a: GuardrailAnswers) -> dict[str, bool | None]:
+    """Guardrail answers as plain JSON-ready data."""
     return asdict(a)
 
 
 def answers_from_dict(data: dict[str, Any]) -> GuardrailAnswers:
+    """Rebuild guardrail answers from :func:`answers_to_dict` output."""
     return GuardrailAnswers(
         happens_before_x=data.get("happens_before_x"),
         could_be_caused_by_x=data.get("could_be_caused_by_x"),
@@ -63,14 +67,17 @@ def answers_from_dict(data: dict[str, Any]) -> GuardrailAnswers:
 
 
 def result_to_dict(r: SpecResult) -> dict[str, Any]:
+    """One analysis result as plain JSON-ready data."""
     return asdict(r)
 
 
 def result_from_dict(data: dict[str, Any]) -> SpecResult:
+    """Rebuild one analysis result from :func:`result_to_dict` output."""
     return SpecResult(**data)
 
 
 def profile_to_dict(p: DataProfile) -> dict[str, Any]:
+    """A data profile as plain JSON-ready data."""
     return {
         "n_rows": p.n_rows,
         "columns": [{**asdict(c), "kind": c.kind.value} for c in p.columns],
@@ -78,6 +85,7 @@ def profile_to_dict(p: DataProfile) -> dict[str, Any]:
 
 
 def profile_from_dict(data: dict[str, Any]) -> DataProfile:
+    """Rebuild a data profile from :func:`profile_to_dict` output."""
     cols = tuple(ColumnInfo(**{**c, "kind": ColumnKind(c["kind"])}) for c in data["columns"])
     return DataProfile(n_rows=data["n_rows"], columns=cols)
 
@@ -111,6 +119,7 @@ def session_to_dict(s: Session) -> dict[str, Any]:
 
 
 def session_from_dict(data: dict[str, Any]) -> Session:
+    """Rebuild a whole session from the dictionary a saved analysis holds."""
     if data.get("format") != "multiverse-studio-session":
         raise ValueError("This file is not a Multiverse Studio session.")
     return Session(

@@ -1,0 +1,5 @@
+Runs every combination of the chosen analysis options without any code
+Leaves out analyses that adjust or select on unsuitable variables
+Locks the plan, with a data fingerprint, before results are shown
+Compares a reported estimate with all admissible analyses
+Exports a Python script that repeats each run

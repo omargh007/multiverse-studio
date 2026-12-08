@@ -33,6 +33,7 @@ def blind_view(df: pd.DataFrame, y: str, seed: int) -> pd.DataFrame:
 
 
 def file_sha256(path: str | Path) -> str | None:
+    """SHA-256 of a file's bytes, or None when the file does not exist."""
     p = Path(path)
     if not p.is_file():
         return None
@@ -63,10 +64,12 @@ def plan_dict(session: Session) -> dict[str, Any]:
 
 
 def canonical_json(obj: Any) -> str:
+    """Stable JSON text (sorted keys, no spaces) so equal plans always give equal hashes."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True, default=str)
 
 
 def plan_hash(session: Session) -> str:
+    """SHA-256 fingerprint of everything that decides the result of this session."""
     return hashlib.sha256(canonical_json(plan_dict(session)).encode("utf-8")).hexdigest()
 
 

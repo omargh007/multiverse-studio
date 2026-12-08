@@ -95,6 +95,7 @@ def _sentence(label: str, rows: list[dict]) -> str:
     """One plain sentence about what changing this choice does."""
 
     def share(r: dict) -> float:
+        """Fraction of this option's analyses that are significant."""
         return r["significant"] / r["n"]
 
     biggest = max(abs(r["median"]) for r in rows)
