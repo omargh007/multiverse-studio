@@ -42,7 +42,9 @@ dev = [
     "pytest-cov>=5.0",
     "ruff>=0.6",
 ]
-exe = ["pyinstaller>=6.0"]
+# its own window instead of the browser
+desktop = ["pywebview>=5.0"]
+exe = ["pyinstaller>=6.0", "pywebview>=5.0"]
 
 [project.scripts]
 multiverse-studio = "multiverse_studio.__main__:main"

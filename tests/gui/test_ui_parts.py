@@ -8,7 +8,7 @@ from multiverse_studio.core import api
 from multiverse_studio.core.runner import Cancelled
 from multiverse_studio.gui import charts
 from multiverse_studio.gui.jobs import RunJob
-from multiverse_studio.gui.launch import streamlit_args
+from multiverse_studio.gui.launch import server_command, streamlit_args
 from multiverse_studio.gui.theme import (
     COLORS,
     css,
@@ -55,6 +55,13 @@ def test_launch_is_local_and_themed():
     assert "--theme.light.primaryColor=#256abf" in flags
     assert "--theme.dark.backgroundColor=#0b1220" in flags
     assert all(f.startswith("--theme.") for f in flags)
+
+
+def test_window_starts_a_headless_local_server():
+    cmd = server_command(8601)
+    # with options, the program runs only the server, so the window can show it
+    assert cmd[-2:] == ["--server.headless=true", "--server.port=8601"]
+    assert "--server.address=localhost" in streamlit_args(cmd[-2:])
 
 
 def test_curve_frame_and_specs():
