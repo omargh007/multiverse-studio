@@ -19,7 +19,7 @@ Can people outside computer science check a finding faster and more correctly wi
 | `results.csv` | no | You type one row per participant. |
 | `score.py` | no | Turns `results.csv` into `summary.md`. |
 | `make_data.py` | no | Rebuilds the datasets and the answer key. |
-| `walkthroughs.md` | no | Notes from two informal sessions with real users (8 December). No SUS or times. |
+| `walkthroughs.md` | no | Notes from three informal sessions with real users (8 December). App SUS from two of them, no times. |
 | `simulated-walkthroughs.md` | no | Role-played walkthroughs, not user tests. Never report them as participants. |
 
 ## Design

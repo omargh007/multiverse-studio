@@ -6,7 +6,7 @@
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; the paper's required parts filled (authors, affiliation, draft CRediT, contact email, declarations, usability, acknowledgements); usability study cut to app versus Excel; slides 1, 10 and 13 and the demo script updated; the `.exe` rebuilt at v1.0.0 (pull requests #29 and #30). Earlier the same day: the app in its own window plus the `.exe` (#28), a session leader guide (#26), two walkthroughs with real users (#27). Check `git log origin/main` and `gh pr list` for anything newer.
+Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; the paper's required parts filled (authors, affiliation, draft CRediT, contact email, declarations, usability, acknowledgements); usability study cut to app versus Excel; slides 1, 10 and 13 and the demo script updated; the `.exe` rebuilt at v1.0.0 (pull requests #29 and #30). Earlier the same day: the app in its own window plus the `.exe` (#28), a session leader guide (#26), two walkthroughs with real users (#27). Later: a third walkthrough (P3, computer science student, set B, no SUS). Check `git log origin/main` and `gh pr list` for anything newer.
 
 **What is left.** Decided 8 December: finish only what the brief requires. Everything below needs a person; the code, tests and docs are done.
 
@@ -22,7 +22,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
    - Read the declaration before the references, make it true, and delete its blank.
    - Rebuild the PDF (`paper/placeholder.md`, *Building the PDF*) and copy it to `multiverse-studio-paper-draft.pdf` beside the repository.
 3. **Presentation**: agree who is Speaker 1, 2 and 3 in `presentation/demo-script.md`, then rehearse the demo once with a stopwatch on the presenting laptop (setup steps are at the top of the script). Slide 1 already lists the three names.
-4. **Usability**: nothing to do unless you want timed sessions. Decided 8 December to report the two informal sessions (SUS 72.5 and 30) and say the timed comparison with Excel was not run; the paper, slide 10 and the demo script say so. For timed sessions, follow `docs/usability/README.md` (app versus Excel only) and `leader-guide.md`.
+4. **Usability**: nothing to do unless you want timed sessions. Decided 8 December to report the informal sessions (three people; SUS 72.5 and 30 from the first two) and say the timed comparison with Excel was not run; the paper, slide 10 and the demo script say so. For timed sessions, follow `docs/usability/README.md` (app versus Excel only) and `leader-guide.md`.
 5. *Optional, skip if short of time:* item B and the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; bug 27; research features R1 to R5.
 
 **How the work is done**
@@ -43,7 +43,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
 | two course documents | the project brief and the extra information |
 
 **Waiting on people**
-- **Now:** two people took part informally on 8 December (app SUS in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
+- **Now:** three people took part informally on 8 December (app SUS from two, in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
 - **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.

@@ -1,6 +1,6 @@
 # Walkthroughs with real users
 
-These are sessions with real people, unlike `simulated-walkthroughs.md`. They are informal observations. Both people filled in the SUS questionnaire for the app after their session (scored with `score.py`). No task time was recorded, so none is reported. People are numbered (P1, P2, ...) and not named.
+These are sessions with real people, unlike `simulated-walkthroughs.md`. They are informal observations. P1 and P2 filled in the SUS questionnaire for the app after their session; P3 did not (scored with `score.py`). No task time was recorded, so none is reported. People are numbered (P1, P2, ...) and not named.
 
 ## P1 (8 December 2026)
 
@@ -59,3 +59,31 @@ A correct answer can hide a wrong reading of what the result shows. This matches
 
 **What it suggests**
 A user can follow what the example shows without understanding why. The app says a collider "is caused by both the factor and the outcome" and that keeping it equal "distorts the effect" (`core/guardrails.py`), but for P2 that one sentence was not enough to explain the reversal. P2 also could not tell which of the two verdicts to trust.
+
+## P3 (8 December 2026)
+
+| | |
+|---|---|
+| Background | Final-year computer science student. Knows basic probability and statistical terms, little applied statistics. Strong programming. |
+| Prior use | First time with the app. |
+| Session | Remote, led by Imad. Free exploration, then task sheet set B. App version current on 8 December (commit not recorded). |
+
+**What happened**
+- Started clicking controls straight away instead of reading the instructions, and learned the app from its controls and outputs.
+- Found the app inconsistent when the verdict changed, and looked for the reason in the analysis settings.
+- Rightly suspected that different analysis choices lead to different conclusions, but expected the app to pick the best one automatically.
+- Completed the tasks. Feedback on clarity was mixed.
+
+**What they said** (as remembered by the session leader)
+- "Why isn't it just selecting the best analysis?"
+- "I can see what changed, but what tells me which one is valid?"
+- "The interface is simple, but the logic isn't obvious."
+
+**What they liked**
+- The interactive controls and the immediate feedback.
+- Seeing different outcomes without calculating them by hand.
+
+**SUS:** not collected.
+
+**What it suggests**
+Like P2, P3 asked which result to trust when the verdict changed. P3 also expected the app to choose one best analysis, which is the opposite of what a multiverse analysis is for. The app never says that it does not pick a single analysis on purpose, or why.
