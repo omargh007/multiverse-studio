@@ -1,8 +1,8 @@
 # Session leader guide
 
-For the team members who run the sessions. It teaches the three tools so you can check them before the first participant. **Never show this guide to a participant**: it holds set A's answers, and the study measures people who get no training.
+For the team members who run the sessions. It teaches the app and Excel so you can check them before the first participant. **Never show this guide to a participant**: it holds set A's answers, and the study measures people who get no training.
 
-Do one practice run with each tool, on **set A** (`data/study_a.csv`), and compare your numbers with the key at the end. If they match, the tool and its help sheet work.
+Do one practice run with each of the two tools, on **set A** (`data/study_a.csv`), and compare your numbers with the key at the end. If they match, the tool and its help sheet work.
 
 A team member's own run is not a participant row. If you record one anyway, give it a `T` code (`T01`), write "team member" in `notes`, and report it apart from the participants.
 
@@ -32,17 +32,6 @@ A team member's own run is not a participant row. If you record one anyway, give
 6. **Ways 3 and 4:** steps 3 and 4 again on the new sheet, with ranges ending at row 195.
 7. Close Excel **without saving**.
 
-## PSPP (20 minutes with the install)
-1. **Once per laptop:** install PSPP with the Windows installer linked from [gnu.org/software/pspp/get.html](https://www.gnu.org/software/pspp/get.html). The `.sav` files are already in `data/`.
-2. **File > Open** → `study_a.sav`.
-3. **Way 1:** **Analyze > Regression > Linear…**. Move `grade` into **Dependent** and `sleep_hours` into **Independent(s)**, press **OK**. In the *Coefficients* table, row `sleep_hours`: **B** is the effect, **Sig.** the p-value (`.000` means below 0.0005).
-4. **Way 2:** back in the data window, the same with `study_hours` also in Independent(s).
-5. **Remove extreme students:**
-   1. **Analyze > Descriptive Statistics > Descriptives…**: move `grade` and `sleep_hours` into Variables, tick **Save Z-scores of selected variables as new variables**, press **OK**.
-   2. **Data > Select Cases… > If condition is satisfied > If…**: type `ABS(Zgrade) <= 3 AND ABS(Zsleep_hours) <= 3`, confirm, keep **Filtered**, press **OK**.
-6. **Ways 3 and 4:** steps 3 and 4 again.
-7. Close PSPP **without saving**.
-
 ## Practice answer key (set A only)
 | Way | Extreme values | Study hours | Effect | p-value | Clear? |
 |---|---|---|---|---|---|
@@ -55,6 +44,6 @@ Q1 = 2.74, Q2 = 0.11, Q3 = 2, Q4 = study hours. Set B's answers are in `data/ans
 
 ## Running a participant
 Follow [README.md](README.md): *Before each participant*, the *Session script* and *Recording*. In short:
-1. Make a desktop folder with their code (`P01`) holding fresh `study_a.csv` and `study_b.csv` (and the two `.sav` files for a PSPP person). Never copy the answer key.
+1. Make a desktop folder with their code (`P01`) holding fresh `study_a.csv` and `study_b.csv`. Never copy the answer key.
 2. Read the script, time each task (15 minutes at most), give the SUS after each tool. Don't help: "Do what you would do if I weren't here."
 3. The same day, type their row into `results.csv` (code only, no names), then run `python docs/usability/score.py`.

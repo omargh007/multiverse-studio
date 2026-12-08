@@ -19,11 +19,11 @@
 
 \title{Multiverse Studio: a no-code workbench for checking whether a finding survives defensible analysis choices}
 
-\author[inst]{\ph{AUTHOR-1}\corref{cor}}
-\author[inst]{\ph{AUTHOR-2}}
-\author[inst]{\ph{AUTHOR-3}}
+\author[inst]{Omar AlGhadban\corref{cor}}
+\author[inst]{Nour Ghannam}
+\author[inst]{Imad Mahmoud}
 \cortext[cor]{Corresponding author. Email address: \ph{CORRESPONDING-EMAIL}}
-\address[inst]{\ph{AFFILIATION}}
+\address[inst]{Department of Computer Science and Mathematics, Lebanese American University, Beirut, Lebanon}
 
 \begin{abstract}
 A finding can change with choices that careful analysts could each defend, such as which extreme values to drop or which variables to keep equal. Multiverse analysis runs all of those combinations, but the tools we found that run it require programming. Multiverse Studio is a free, open-source application that runs on the user's own computer and takes a non-programmer from a spreadsheet to a specification curve. It suggests choices from the data, fits every combination with linear, logistic or Poisson regression, and summarises the result in plain language. Three further functions address common ways of going wrong: short questions about each variable leave out analyses that adjust for, or select on, something the factor or outcome causes; the plan, including a fingerprint of the data, can be locked before results are shown; and a reported estimate can be compared with all admissible analyses. Every run can be exported as a Python script. Simulated data with known answers and re-analyses of two published questions illustrate what the software does and where it can mislead.
@@ -46,17 +46,17 @@ multiverse analysis \sep specification curve \sep robustness \sep reproducibilit
 \hline
 \textbf{Nr.} & \textbf{Code metadata description} & \textbf{Information} \\
 \hline
-C1 & Current code version & \ph{VERSION} \\
+C1 & Current code version & v1.0.0 \\
 \hline
-C2 & Permanent GitHub link to code/repository used for this code version & \ph{RELEASE-LINK} \\
+C2 & Permanent GitHub link to code/repository used for this code version & \url{https://github.com/omargh007/multiverse-studio/releases/tag/v1.0.0} \\
 \hline
 C3 & Legal Code License & MIT \\
 \hline
 C4 & Code versioning system used & git \\
 \hline
-C5 & Software code languages, tools, and services used & Python; Streamlit, statsmodels, pandas, NumPy, Matplotlib, Altair, openpyxl \\
+C5 & Software code languages, tools, and services used & Python; Streamlit, statsmodels, pandas, NumPy, Matplotlib, Altair, openpyxl, pywebview \\
 \hline
-C6 & Compilation requirements, operating environments \& dependencies & Python 3.10 or later; dependencies are installed by pip. Tested automatically on Windows and Linux; macOS is not tested. A web browser on the same computer \\
+C6 & Compilation requirements, operating environments \& dependencies & Python 3.10 or later; dependencies are installed by pip. Tested automatically on Windows and Linux; macOS is not tested. The application window uses the system web view (WebView2 on Windows); without it, a web browser on the same computer \\
 \hline
 C7 & If available Link to developer documentation/manual & \url{https://github.com/omargh007/multiverse-studio/blob/main/docs/user-guide.md} \\
 \hline
@@ -72,7 +72,7 @@ An analysis of observational data is a chain of decisions: how to treat extreme 
 
 Multiverse analysis \cite{steegen2016} and specification-curve analysis \cite{simonsohn2020} respond by running every defensible combination of choices and reporting the whole set. The reader sees how the estimate moves, which decisions move it and whether the pattern is stronger than chance would produce.
 
-Existing software that runs such analyses is mostly used from code, for example the R packages specr \cite{specr} and multiverse \cite{sarma2023}, the Boba language with its result viewer \cite{liu2021}, and the Python libraries RobustiPy \cite{robustipy}, specification-curve \cite{speccurve} and multiversum \cite{multiversum}. Graphical tools cover parts of the task: SMART helps researchers define and document a multiverse but does not run it \cite{short2025}, and metaMultiverse targets meta-analyses of study-level effect sizes \cite{metamultiverse}. A browser view that would fit and show a specification curve has been proposed for the Scatterize application but was not released when we last checked, on 29 November 2026 \cite{scatterize}. In a search of SoftwareX, the Journal of Open Source Software, package indexes, GitHub, and the jamovi and JASP module lists (22 November 2026), we found no free tool that lets a non-programmer run a multiverse on their own individual-level data through a graphical interface. Table~\ref{tab:related} compares the closest tools.
+Existing software that runs such analyses is mostly used from code, for example the R packages specr \cite{specr} and multiverse \cite{sarma2023}, the Boba language with its result viewer \cite{liu2021}, and the Python libraries RobustiPy \cite{robustipy}, specification-curve \cite{speccurve} and multiversum \cite{multiversum}. Graphical tools cover parts of the task: SMART helps researchers define and document a multiverse but does not run it \cite{short2025}, and metaMultiverse targets meta-analyses of study-level effect sizes \cite{metamultiverse}. A browser view that would fit and show a specification curve has been proposed for the Scatterize application but was not released when we last checked, on 8 December 2026 \cite{scatterize}. In a search of SoftwareX, the Journal of Open Source Software, package indexes, GitHub, and the jamovi and JASP module lists (22 November 2026), we found no free tool that lets a non-programmer run a multiverse on their own individual-level data through a graphical interface. Table~\ref{tab:related} compares the closest tools.
 
 \begin{table}[!htb]
 \footnotesize
@@ -106,7 +106,7 @@ The intended users are students, researchers, analysts and reviewers who work wi
 
 Figure~\ref{fig:arch} shows the layers. The analysis engine (\texttt{core}) and the file and figure modules (\texttt{io}, \texttt{plots}) never import the interface, which an automated test enforces, so they can be used from scripts. The interface reaches the analyses through one public module, \texttt{core.api}. A single \texttt{Session} data class holds the question, choices, fairness answers, seed, plan fingerprint and results, and every export starts from it. One seed drives all random steps, with a separate random stream for each purpose.
 
-The interface is a page served by Streamlit on \texttt{localhost} only, with usage statistics turned off: it opens in a browser, but no data leave the computer. Analyses run in a worker thread, so the page stays usable, shows progress and can cancel. Models are fitted with statsmodels \cite{seabold2010}.
+The interface is a page served by Streamlit on \texttt{localhost} only, with usage statistics turned off. It opens in its own desktop window (pywebview), or in a browser if that is not available, and no data leave the computer. Analyses run in a worker thread, so the page stays usable, shows progress and can cancel. Models are fitted with statsmodels \cite{seabold2010}.
 
 \begin{figure}[!htb]
 \centering
@@ -120,7 +120,7 @@ The interface is a page served by Streamlit on \texttt{localhost} only, with usa
 \textbf{Data and question.} The user loads a file or one of five simulated examples. Each column is classified, and the type of the outcome selects linear, logistic or Poisson regression. When a column holds two words, or a yes/no outcome is stored as two numbers other than 0 and 1, the user states which value the effect is about.
 
 \medskip
-\textbf{Suggested choices.} The software proposes alternatives that fit the data: keeping extreme values or dropping them beyond three standard deviations or 1.5 interquartile ranges; nested sets of up to four variables to keep equal; restriction to the groups of up to two categorical variables; a log scale for strongly skewed variables; and two treatments of missing values. The user can untick any of them. The number of combinations is shown, and above a limit (1,000 by default) a seeded random sample is run.
+\textbf{Suggested choices.} The software proposes alternatives that fit the data: keeping extreme values or dropping them beyond three standard deviations or 1.5 interquartile ranges; nested sets of up to six variables to keep equal, which the user picks and orders; restriction to the groups of up to two categorical variables; a log scale for strongly skewed variables; and two treatments of missing values. The user can untick any of them. The number of combinations is shown, and above a limit (1,000 by default) a seeded random sample is run.
 
 \medskip
 \textbf{Causal guardrails.} For each variable that an analysis adjusts for or selects on, the user is asked whether it happens before the factor, whether the factor could cause it and whether the outcome could cause it. The answers classify it following the account of good and bad controls in \cite{cinelli2024}. Analyses that adjust for, or restrict the data to one level of, a mediator, a collider or a consequence of the outcome are marked as unfair and left out of the verdict, although they remain visible. ``Not sure'' answers keep the analysis and flag it, and the results name any variable that was not assessed.
@@ -146,7 +146,7 @@ The interface is a page served by Streamlit on \texttt{localhost} only, with usa
 
 \subsection{Availability and installation}
 
-{\sloppy The source code is public at \url{https://github.com/omargh007/multiverse-studio} under the MIT licence. \ph{PYPI-RELEASE} The archived release has the identifier \ph{ZENODO-DOI}. After installation, \texttt{python -m multiverse\_studio} starts the application. Continuous integration lints the code and runs the tests on Windows and Linux with Python 3.10 and 3.12, and builds the package. More than 200 automated tests cover about 98\% of the lines of the library and the interface controller; the page-drawing and launcher modules are excluded from that figure.\par}
+{\sloppy The source code is public at \url{https://github.com/omargh007/multiverse-studio} under the MIT licence. \ph{PYPI-RELEASE} The archived release has the identifier \ph{ZENODO-DOI}. After installation, \texttt{python -m multiverse\_studio} starts the application. For Windows users without Python, a standalone executable is built with PyInstaller. Continuous integration lints the code and runs the tests on Windows and Linux with Python 3.10 and 3.12, and builds the package. More than 200 automated tests cover about 98\% of the lines of the library and the interface controller; the page-drawing and launcher modules are excluded from that figure.\par}
 
 \subsection{Sample code}
 
@@ -242,15 +242,15 @@ The plans, results and saved analyses for both questions, with the scripts that 
 
 Multiverse Studio is meant to make a robustness check available at the point where many analyses are actually done, by people who work in spreadsheets or menu-driven statistics programs. A researcher can ask which defensible decisions a conclusion depends on; a reviewer can place a reported estimate among the alternatives; and a teacher can show, with data whose truth is known, how adjusting for the wrong variable creates an effect. The exported script lets someone who does program inspect and repeat what a colleague did without writing code.
 
-We are not aware of use outside the development team, and the software has no publications based on it yet.
+Apart from the two informal sessions described below, we are not aware of use outside the development team, and the software has no publications based on it yet.
 
 \subsection{Usability study}
 
-We designed a study in which adults outside computer science answer the same four-analysis question twice, on two simulated data sets: once with Multiverse Studio and once with either Excel or PSPP, in counterbalanced order. We record time on task, correct answers, completion within 15 minutes and the System Usability Scale \cite{brooke1996} for each tool. Written help is provided for the comparison tool only, so that an advantage for the application cannot come from better instructions. The protocol, materials and scoring script are in the repository.
+We designed a study in which adults outside computer science answer the same four-analysis question twice, on two simulated data sets: once with Multiverse Studio and once with Excel, in counterbalanced order. We record time on task, correct answers, completion within 15 minutes and the System Usability Scale \cite{brooke1996} for each tool. Written help is provided for the comparison tool only, so that an advantage for the application cannot come from better instructions. The protocol, materials and scoring script are in the repository.
 
-\ph{USABILITY-RESULTS}
+The timed study has not been run. Before it, two students outside computer science tried the application in informal remote sessions led by one of the authors, and each completed the System Usability Scale for the application afterwards. A second-year business student finished the task on the first data set, partly with help, and scored the application 72.5; they reported the right number but read the result as proof of an effect, and overlooked some of the uncertainty warnings. A third-year sociology student worked through the built-in collider example with some help and scored it 30; they expected that keeping more variables equal always improves an analysis, and could not say why the verdict reversed or which of the two results to trust. Two informal sessions cannot show that the application is easier to use than the alternatives. They suggest that reading the verdict, more than operating the interface, is where users need help.
 
-\ph{ETHICS-STATEMENT}
+The course instructor confirmed that this course study did not need ethics committee approval. Both participants took part voluntarily, and their notes are stored under codes, without names.
 
 \section{Conclusions}
 
@@ -260,19 +260,19 @@ The software fits linear, logistic and Poisson regression only, to data with one
 
 \section*{CRediT authorship contribution statement}
 
-\ph{CREDIT-STATEMENT}
+\textbf{Omar AlGhadban:} Conceptualization, Methodology, Software, Validation, Visualization, Project administration. \textbf{Nour Ghannam:} Software, Visualization, Validation. \textbf{Imad Mahmoud:} Software, Validation, Investigation, Formal analysis, Data curation, Writing -- original draft, Project administration.
 
 \section*{Declaration of competing interest}
 
-\ph{COMPETING-INTERESTS}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \section*{Funding}
 
-\ph{FUNDING}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
 
-The data for both case studies are in \texttt{examples/data} of the repository. They come from the R package multiverse, version 0.6.2, and are licensed under the GNU General Public License, version 3 or later. The simulated data are produced by the software. \ph{USABILITY-DATA}
+The data for both case studies are in \texttt{examples/data} of the repository. They come from the R package multiverse, version 0.6.2, and are licensed under the GNU General Public License, version 3 or later. The simulated data are produced by the software. Notes and questionnaire answers from the two usability sessions are in \texttt{docs/usability/walkthroughs.md}, under codes and without names.
 
 \section*{Acknowledgements}
 
@@ -310,7 +310,7 @@ During the preparation of this work the authors used Claude (Anthropic) to draft
 
 \bibitem{metamultiverse} Plessen CY. metaMultiverse: principled multiverse meta-analysis in R. Version 0.4.0 [software]. Zenodo; 2026. \url{https://doi.org/10.5281/zenodo.22827054}.
 
-\bibitem{scatterize} Scatterize. Scatterverse: multiverse / specification-curve view, issue 65. GitHub. \url{https://github.com/njvack/scatterize/issues/65} [accessed 29 November 2026].
+\bibitem{scatterize} Scatterize. Scatterverse: multiverse / specification-curve view, issue 65. GitHub. \url{https://github.com/njvack/scatterize/issues/65} [accessed 8 December 2026].
 
 \bibitem{cinelli2024} Cinelli C, Forney A, Pearl J. A crash course in good and bad controls. Sociol Methods Res 2024;53:1071-104. \url{https://doi.org/10.1177/00491241221099552}.
 

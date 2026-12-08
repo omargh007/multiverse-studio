@@ -8,13 +8,12 @@ New to the work? Read **Pick up here** first. Update this file when you finish a
 ## Pick up here
 Last work (8 December), all merged into `main`: two walkthroughs with real users and their app SUS scores (pull request #27, `docs/usability/walkthroughs.md`), a session leader guide for the study (#26), the app in its own window plus a Windows `.exe` (#28), and **Before and after the fairness check** under the verdict (#25). Before that (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses, bugs 25 and 26 fixed, **What each choice does** added, dark-mode contrast fixed. Check `git log origin/main` and `gh pr list` for anything newer.
 
-**Next tasks**, in this order:
-1. **Usability study** (To do 4). Two informal remote sessions held on 8 December (`docs/usability/walkthroughs.md`): app SUS 72.5 and 30, no task times. The course brief asks for SUS plus time-on-task.
-2. **Item B plus what the real users found**: the "Which choice matters most?" wording, "Consistent" read as "it worked" (P1), and "Which result am I supposed to trust?" after the verdict flips (P2). One small wording change in the app and the PDF.
-3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them. The demo should also say the app now opens in its own window.
-4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
-5. **Bug 27** (small wording) if there is time.
-6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
+**Next tasks**, in this order. Decided 8 December: finish only what the brief requires; items marked *optional* can be skipped.
+1. **Release** (To do 5): version 1.0.0 is set and `.github/workflows/release.yml` publishes to PyPI. Needs people: the one-time PyPI and Zenodo steps in To do 5, then the GitHub release. Afterwards fill `PYPI-RELEASE` and `ZENODO-DOI` in the paper, the `doi:` line in `CITATION.cff`, and the release line on slide 10.
+2. **Paper blanks that only the team can fill** (`paper/placeholder.md`): the corresponding and support emails, acknowledgements, and the declaration before the references. Check the author order (alphabetical for now) and the CRediT roles drafted from Git. Each member rewrites part of the text.
+3. **Rehearse the demo** with `presentation/demo-script.md` (updated 8 December for the app window). Agree who is Speaker 1, 2 and 3.
+4. **Usability**: decided 8 December to report the two informal sessions (SUS 72.5 and 30) and say plainly that the timed comparison with Excel was not run. The paper, slide 10 and the demo script say this. If timed sessions happen after all, follow `docs/usability/README.md` (app versus Excel only).
+5. *Optional:* item B and the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; bug 27; research features R1 to R5.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -37,13 +36,12 @@ Last work (8 December), all merged into `main`: two walkthroughs with real users
 - **Now:** two people took part informally on 8 December (app SUS in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
 - **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
-- **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
+- **Team, before the study:** switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
 - **Repository owner:** connecting Zenodo probably needs the owner's account.
 
 **Small stale text still to fix**
 - `README.md`, Development: it says the interface test skips without a display. It does not.
-- `CHANGELOG.md` has two "Unreleased" headings.
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
 - `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
 - `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
@@ -166,11 +164,11 @@ Seven hypotheses on public datasets with a known answer, run with the app's sugg
 |---|---|---|
 | 3 | **Case study 3 (optional): collider trap simulation** | The simulator shows a false effect without guardrails (−1.66, 65% significant) and none with them (+0.19). This is a strong demo. See D-6. |
 | 4 | **Usability study** (kit ready, sessions not started) | Real participants decided 28 November (at least 3 to 5; the kit and plan ask for 5). **Invite them now.** Bugs 14 to 16 are fixed and no ethics approval is needed (8 December), so sessions can start once PSPP has had one practice run. Follow `docs/usability/README.md`; results go in `docs/usability/results.csv`. |
-| 5 | **Release** | 1. Bump the version to 1.0.0. 2. Build and upload to TestPyPI, then PyPI. 3. Make a GitHub release. 4. Connect Zenodo to create the DOI, then add it to CITATION.cff and the README. |
+| 5 | **Release** (version 1.0.0 set, 8 December) | Publishing is automatic: `.github/workflows/release.yml` uploads to PyPI when a GitHub release is published. Once, before the first release: (1) on pypi.org, under *Your account > Publishing*, add a **pending publisher**: PyPI project `multiverse-studio`, owner `omargh007`, repository `multiverse-studio`, workflow `release.yml`, environment left empty. (2) The repository owner signs in to zenodo.org with GitHub and switches on `omargh007/multiverse-studio` under *GitHub*. Then make the release: GitHub > Releases > *Draft a new release*, tag `v1.0.0`, title `v1.0.0`, notes from CHANGELOG, *Publish*. Afterwards fill `PYPI-RELEASE` and `ZENODO-DOI` in the paper and the `doi:` line in `CITATION.cff`. |
 | 6 | **Windows `.exe`** (built 8 December) | `packaging/multiverse-studio.spec` builds `dist/Multiverse Studio/` (about 330 MB, zip it to share). The app opens in its own window. Tested on the build laptop: the study task (set A) gives the answer key's numbers. **Still to do:** try it on a laptop without Python, and attach the zip to the GitHub release. |
 | 7 | **Paper: finish the draft** | Draft in `paper/` (journal template, LaTeX). Fill every blank listed in `paper/placeholder.md` (authors, release identifiers, usability results, declarations), and have all three authors rewrite and check it. It builds with Tectonic (14 pages); not tried in Overleaf. The current journal template has metadata items C1 to C8; the course brief lists C1 to C10, so ask the instructor. |
 | 8 | **Slides and demo: rehearse** | First version made on 29 November: 13 slides (11 plus 2 backups) and a timed run sheet, kept outside the repository. Fill in the speaker names, rehearse on the presentation laptop and update the usability line if sessions happen. Update the slides and demo script with every change to the workflow or features. |
-| 9 | Final novelty re-check | Check again that Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still unreleased. Last checked 29 November: open, nothing released. |
+| 9 | ~~Final novelty re-check~~ **Done 8 December** | Scatterize "Scatterverse" (GitHub njvack/scatterize issue #65) is still open, with no release since February 2026. The paper's date is updated. |
 
 ## Features to build next (research extensions)
 Ideas that would turn the software paper into a research contribution. Not started; the team chooses which to take on. Ranked by value for the paper.
