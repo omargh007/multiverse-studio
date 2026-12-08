@@ -1,17 +1,18 @@
 # Project status
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-08
 **Presentation:** about 7 December 2026
 
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Work paused after pull request #20 (merged 1 December). Nothing is half done: every finished change is in `main`. Check `gh pr list` and `git log origin/main` for anything newer.
+All open bugs are fixed and the **before and after** card is added, on branch `fix-open-bugs` (two commits, pushed 8 December). **Merge it into `main` before submitting**: until then `main` has none of this work. Check `gh pr list` and `git log origin/main` for anything newer.
 
 **Next task** (take the first that can start):
-1. **Item A, 500 shuffles**, only once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say the app starts at 100.
-2. **Bug 6**, then the other open bugs in table order, one pull request each. Bugs 2 and 11 need a decision before any code.
-3. **Release preparation** (To do 5).
+1. **Open and merge the `fix-open-bugs` pull request** once its checks pass.
+2. **Slides and paper**: add the before and after card (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only) and the bug fixes. The user guide is already updated.
+3. **Item A, 500 shuffles**, only once the teammates agree. Then time the demo again and update the demo script, slides, `docs/user-guide.md` and the paper, which all say the app starts at 100.
+4. **Release preparation** (To do 5).
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -32,7 +33,7 @@ Work paused after pull request #20 (merged 1 December). Nothing is half done: ev
 
 **Waiting on people**
 - **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
-- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); hear about the new `api.level_decision` in `core/api.py`.
+- **Teammates:** answer on item A; read and rewrite the paper (each member writes part); agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers); hear about the new functions in `core/api.py`: `level_decision`, `role_label`, `mixes_scales` and `summarize_without_guardrails`. None changes an existing signature.
 - **Instructor:** ethics approval or exemption; whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
@@ -44,9 +45,9 @@ Work paused after pull request #20 (merged 1 December). Nothing is half done: ev
 - `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 228 tests.
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 244 tests.
 
-What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. 14 known bugs are still open (table below).
+What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Every bug in the table below is fixed.
 
 ## Done
 - [x] Repo, packaging (`pyproject.toml`), MIT license, CITATION.cff, CHANGELOG, CI on Windows and Linux with a 70% coverage gate
@@ -66,7 +67,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Auto-written methods and results paragraphs
 - [x] Streamlit interface (plan beside evidence), light and dark mode, text size for projectors
 - [x] Charts: specification curve (clickable) and decision importance, with a palette checked for colour-blind safety
-- [x] Docs: architecture, decisions D-1 to D-13, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
+- [x] Docs: architecture, decisions D-1 to D-15, PRODUCT.md, DESIGN.md, README with screenshots, short user guide (`docs/user-guide.md`)
 - [x] Novelty search: SoftwareX, JOSS, PyPI, GitHub, jamovi/JASP (`docs/planning/novelty-search.md`)
 
 ## Done since 24 November
@@ -88,6 +89,8 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 - [x] Bug fixed: a yes/no outcome stored as 1 and 2 (or other numbers) stopped every analysis (bug 7 below, decision D-9). Checked in the app in light and dark mode.
+- [x] All remaining bugs fixed on 3 December (2, 6, 9 to 13, 17 to 23), each reproduced first and given a regression test. Bugs 2 and 11 needed decisions: D-14 and D-15, which the team still has to confirm. Checked in the running app.
+- [x] **Before and after the fairness check** (8 December): when unfair analyses are left out, a card under the verdict shows the result with every analysis next to the result with fair ones only, and says whether leaving them out changed the answer. On the Collider trap example: Consistent (67% significant) before, Fragile (0%) after. Adds `api.summarize_without_guardrails`. Checked in the running app; still to look at in light and dark mode.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
 
@@ -101,7 +104,7 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 
 ## Bugs found on 28 November (fix order, one pull request each)
 
-All listed bugs are fixed. Added on 8 December: the "before and after the fairness check" card under the verdict (`api.summarize_without_guardrails`, team to confirm the new API function). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+All listed bugs are fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
