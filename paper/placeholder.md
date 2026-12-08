@@ -14,12 +14,7 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 | `SUPPORT-EMAIL` | Metadata C8 | Address for questions. It is published |
 | `PYPI-RELEASE` | Section 2.3 | After publishing on PyPI: "It is distributed on PyPI and installed with `pip install multiverse-studio`." If not published, delete the blank |
 | `ZENODO-DOI` | Section 2.3 | The DOI that Zenodo gives the GitHub release. Without one, delete the sentence |
-| `USABILITY-RESULTS` | Section 4.1 | After the sessions: how many people took part and who they were, then a small table with, for each tool, the median time, correct answers, completions and mean SUS score (from `docs/usability/score.py`), and two or three sentences on what it shows and does not show. Say that the planned PSPP comparison was dropped. If no sessions are held, delete the whole subsection and say in section 4 that usability has not been tested. Never use the simulated walkthroughs as results |
-| `ETHICS-STATEMENT` | Section 4.1 | The ethics approval (committee, date, reference number) or why the study is exempt, and that participants gave written consent. Required for any study with people |
-| `USABILITY-DATA` | Data availability | Where the anonymised results are (`docs/usability/results.csv`), or why they are not shared. Delete if there was no study |
 | `CREDIT-STATEMENT` | CRediT section | For each author, their roles from: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing - original draft, Writing - review and editing. It should agree with the Git history |
-| `COMPETING-INTERESTS` | Competing interest | If there are none: "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper." The journal also asks for its declarations form |
-| `FUNDING` | Funding | If there is none: "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors." |
 | `ACKNOWLEDGEMENTS` | Acknowledgements | People to thank, with their permission. Delete the section if none |
 | `DECLARATION-CONFIRM` | Declaration before the references | Read the statement. It says all of you reviewed and edited the content and take responsibility for it. Make that true, correct the wording to match what happened, then delete the blank |
 

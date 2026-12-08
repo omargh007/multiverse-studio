@@ -8,13 +8,12 @@ New to the work? Read **Pick up here** first. Update this file when you finish a
 ## Pick up here
 Last work (8 December), all merged into `main`: two walkthroughs with real users and their app SUS scores (pull request #27, `docs/usability/walkthroughs.md`), a session leader guide for the study (#26), the app in its own window plus a Windows `.exe` (#28), and **Before and after the fairness check** under the verdict (#25). Before that (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses, bugs 25 and 26 fixed, **What each choice does** added, dark-mode contrast fixed. Check `git log origin/main` and `gh pr list` for anything newer.
 
-**Next tasks**, in this order:
-1. **Usability study** (To do 4). Two informal remote sessions held on 8 December (`docs/usability/walkthroughs.md`): app SUS 72.5 and 30, no task times. The course brief asks for SUS plus time-on-task.
-2. **Item B plus what the real users found**: the "Which choice matters most?" wording, "Consistent" read as "it worked" (P1), and "Which result am I supposed to trust?" after the verdict flips (P2). One small wording change in the app and the PDF.
-3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them. The demo should also say the app now opens in its own window.
-4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
-5. **Bug 27** (small wording) if there is time.
-6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
+**Next tasks**, in this order. Decided 8 December: finish only what the brief requires; items marked *optional* can be skipped.
+1. **Release** (To do 5): version 1.0.0 is set and `.github/workflows/release.yml` publishes to PyPI. Needs people: the one-time PyPI and Zenodo steps in To do 5, then the GitHub release. Afterwards fill `PYPI-RELEASE` and `ZENODO-DOI` in the paper, the `doi:` line in `CITATION.cff`, and the release line on slide 10.
+2. **Paper blanks that only the team can fill** (`paper/placeholder.md`): authors and their order, emails, affiliation, CRediT roles, acknowledgements, and the declaration before the references. Each member rewrites part of the text.
+3. **Rehearse the demo** with `presentation/demo-script.md` (updated 8 December for the app window). Put the speaker names on slide 1.
+4. **Usability**: decided 8 December to report the two informal sessions (SUS 72.5 and 30) and say plainly that the timed comparison with Excel was not run. The paper, slide 10 and the demo script say this. If timed sessions happen after all, follow `docs/usability/README.md` (app versus Excel only).
+5. *Optional:* item B and the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; bug 27; research features R1 to R5.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
