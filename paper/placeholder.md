@@ -6,8 +6,6 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 
 | Blank | Where | What to write |
 |---|---|---|
-| `PYPI-RELEASE` | Section 2.3 | After publishing on PyPI: "It is distributed on PyPI and installed with `pip install multiverse-studio`." If not published, delete the blank |
-| `ZENODO-DOI` | Section 2.3 | The DOI that Zenodo gives the GitHub release. Without one, delete the sentence |
 | `DECLARATION-CONFIRM` | Declaration before the references | Read the statement. It says all of you reviewed and edited the content and take responsibility for it. Make that true, correct the wording to match what happened, then delete the blank |
 
 ## Before submitting

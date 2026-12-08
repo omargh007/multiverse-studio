@@ -21,5 +21,4 @@ keywords:
   - robustness
   - reproducibility
   - causal inference
-# Add after the first GitHub release is archived on Zenodo:
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.24984745

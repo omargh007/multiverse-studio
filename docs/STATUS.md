@@ -10,7 +10,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
 
 **What is left.** Decided 8 December: finish only what the brief requires. Everything below needs a person; the code, tests and docs are done.
 
-1. **Release v1.0.0, on hold by choice (8 December).** Three steps, in this order:
+1. **Release v1.0.0: done 8 December.** Published on GitHub, PyPI (pypi.org/project/multiverse-studio) and Zenodo (DOI 10.5281/zenodo.24984745); the DOI is in the paper, `CITATION.cff` and the README. Left over: change the release line on slide 10 and move the `[1.0.0]` date in `CHANGELOG.md` only if the release day differs. The steps used, for the record:
    1. **PyPI** (any member, about 3 minutes): on pypi.org, *Your account > Publishing > Add a new pending publisher*, GitHub tab: project `multiverse-studio`, owner `omargh007`, repository `multiverse-studio`, workflow `release.yml`, environment empty.
    2. **Zenodo** (Omar, the repository owner, about 2 minutes): zenodo.org, *Log in with GitHub*, account menu *GitHub*, switch `omargh007/multiverse-studio` **On**. It must be on before the release, or no DOI is made.
    3. **GitHub release**: *Releases > Draft a new release*, tag `v1.0.0`, title `v1.0.0`, notes from `CHANGELOG.md`, *Publish*. `.github/workflows/release.yml` then uploads to PyPI; check the Actions tab and pypi.org/project/multiverse-studio.

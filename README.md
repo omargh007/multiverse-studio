@@ -19,7 +19,7 @@ What makes it different from existing tools such as specr, RobustiPy and Boba:
 ## Install
 
 ```bash
-pip install "multiverse-studio[desktop]"   # after the first PyPI release
+pip install "multiverse-studio[desktop]"
 multiverse-studio                          # opens the app in its own window
 ```
 
@@ -100,7 +100,7 @@ ruff check src tests    # lint
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff). A Zenodo DOI will be added with the first release.
+See [CITATION.cff](CITATION.cff). Archived release v1.0.0: [10.5281/zenodo.24984745](https://doi.org/10.5281/zenodo.24984745).
 
 ## License
 
