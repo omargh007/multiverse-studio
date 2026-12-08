@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Things to keep equal: choose which columns go into the list and in what order, instead of always the first four usable columns of the file (bug 26). Changing the columns keeps your ticks on every other choice. `suggest_decisions` takes `controls=[...]`, and `api.control_candidates` lists the columns that may be used.
 ### Added
 - **Windows app:** `Multiverse Studio.exe` runs without Python. Build it with `packaging/multiverse-studio.spec`.
+- **Before and after the fairness check**: when unfair comparisons are left out, the results show the verdict with every analysis next to the verdict with fair analyses only, and say whether leaving them out changed the answer.
 - **What each choice does** (explainability): for every option of every choice, the fair analyses that used it, their typical effect and how many are significant, with one plain sentence such as: With "weight" the effect almost disappears (`api.option_effects`). In the app and in the PDF report.
 - A short user guide with screenshots (`docs/user-guide.md`).
 - Case study 2 (`examples/fertility/`): an adapted re-analysis of the fertility and religiosity multiverse, with its data (GPL-3, kept out of the published package), locked plans, results and two saved analyses.

@@ -7,6 +7,7 @@ Can people outside computer science check a finding faster and more correctly wi
 ## Files
 | File | Print? | What it is |
 |---|---|---|
+| `leader-guide.md` | 1 per session leader | How to use the app, Excel and PSPP, for the team. **Never show it to a participant.** |
 | `consent.md` | 1 per person | Information and signature. Fill in the names first. |
 | `task-sheet.md` | 2 per person | The same questions for both tools. |
 | `excel-help.md` | 1, reusable | Given **only** during an Excel task. |
@@ -18,6 +19,8 @@ Can people outside computer science check a finding faster and more correctly wi
 | `results.csv` | no | You type one row per participant. |
 | `score.py` | no | Turns `results.csv` into `summary.md`. |
 | `make_data.py` | no | Rebuilds the datasets and the answer key. |
+| `walkthroughs.md` | no | Notes from two informal sessions with real users (8 December). No SUS or times. |
+| `simulated-walkthroughs.md` | no | Role-played walkthroughs, not user tests. Never report them as participants. |
 
 ## Design
 - **Participants:** 8 recommended (minimum 5, maximum 10). Adults whose studies or job are not computer science or data science. Anyone who has used Multiverse Studio before, or helped build it, is excluded. Give out codes at random: shuffle the booked people before numbering them.
@@ -52,7 +55,7 @@ With fewer than eight people, fill P01 and P05, then P02 and P06, and so on, so 
    cd docs/usability/data
    pspp ../make_sav.sps        # use the full path to pspp.exe if it isn't found
    ```
-4. Do one full practice run yourself with each of the three tools, following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
+4. Do one full practice run yourself with each of the three tools (`leader-guide.md` walks through each), following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
 5. **Ethics:** not required. The instructor told the team that this small course project needs no ethics approval (recorded 8 December 2026). Every participant still signs the consent form.
 6. Fill in the names, email and withdrawal date in `consent.md` and print the sheets.
 

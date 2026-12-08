@@ -1,17 +1,17 @@
 # Project status
 
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-08
 **Presentation:** about 7 December 2026
 
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-Last work (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses (see **Real-data test** below), bug 25 fixed, bug 26 fixed with option (a) (the user picks the columns to keep equal), **What each choice does** added to the app and the PDF, dark-mode contrast fixed. Every finished change is in `main`. Check `git log origin/main` and `gh pr list` for anything newer.
+Last work (8 December), all merged into `main`: two walkthroughs with real users and their app SUS scores (pull request #27, `docs/usability/walkthroughs.md`), a session leader guide for the study (#26), the app in its own window plus a Windows `.exe` (#28), and **Before and after the fairness check** under the verdict (#25). Before that (7 December): item A merged (the app starts the luck check at 500 shuffles); the demo sets it to 100 to fit the time. Before that (4 December): real-data test of 7 published hypotheses, bugs 25 and 26 fixed, **What each choice does** added, dark-mode contrast fixed. Check `git log origin/main` and `gh pr list` for anything newer.
 
 **Next tasks**, in this order:
-1. **Usability study** (To do 4). The most urgent: no participant has taken part yet. Invite 3 to 5 people now.
-2. **Item B**, the "Which choice matters most?" wording (one small change in the app and the PDF).
-3. **Update the slides, paper and guide screenshots** for the two new features: the column picker under "Things to keep equal" and **What each choice does**. Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them.
+1. **Usability study** (To do 4). Two informal remote sessions held on 8 December (`docs/usability/walkthroughs.md`): app SUS 72.5 and 30, no task times. The course brief asks for SUS plus time-on-task.
+2. **Item B plus what the real users found**: the "Which choice matters most?" wording, "Consistent" read as "it worked" (P1), and "Which result am I supposed to trust?" after the verdict flips (P2). One small wording change in the app and the PDF.
+3. **Update the slides, paper and guide screenshots** for the three new features: the column picker under "Things to keep equal", **What each choice does** and **Before and after the fairness check** (best picture: the Collider trap example, Consistent with every analysis, Fragile with fair ones only). Add the real-data table to the paper's examples or impact section. The paper's **Suggested choices** paragraph still says "nested sets of up to four variables"; the user now picks up to six. The slides, demo script and backup pictures date from 29 November, so they also miss pull request #22 and the dark-mode button fix. The slides still match `last-build.sha256`, so `build.js` can rebuild them. The demo should also say the app now opens in its own window.
 4. **Release** (To do 5): version 1.0.0, PyPI, GitHub release, Zenodo DOI (Zenodo needs the repository owner's account).
 5. **Bug 27** (small wording) if there is time.
 6. **After the presentation:** the research features R1 to R5 (section **Features to build next** below). R1 and R2 are the strongest for the paper.
@@ -34,8 +34,8 @@ Last work (7 December): item A merged (the app starts the luck check at 500 shuf
 | two course documents | the project brief and the extra information |
 
 **Waiting on people**
-- **Now:** invite the usability participants. None has taken part and `docs/usability/results.csv` is empty.
-- **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`.
+- **Now:** two people took part informally on 8 December (app SUS in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
+- **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
@@ -94,8 +94,10 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 - [x] Bug fixed: a yes/no outcome stored as 1 and 2 (or other numbers) stopped every analysis (bug 7 below, decision D-9). Checked in the app in light and dark mode.
+- [x] All remaining bugs fixed on 3 December (2, 6, 9 to 13, 17 to 23), each reproduced first and given a regression test. Bugs 2 and 11 needed decisions: D-14 and D-15, which the team still has to confirm. Checked in the running app.
+- [x] **Before and after the fairness check** (8 December): when unfair analyses are left out, a card under the verdict shows the result with every analysis next to the result with fair ones only, and says whether leaving them out changed the answer. On the Collider trap example: Consistent (67% significant) before, Fragile (0%) after. Adds `api.summarize_without_guardrails`. Checked in the running app; still to look at in light and dark mode.
 
-Four **simulated** walkthroughs were run on 28 November. They are not user tests and no real participant has taken part yet.
+Four **simulated** walkthroughs were run on 28 November. They are not user tests. Walkthroughs with real users started on 8 December (`docs/usability/walkthroughs.md`), with app SUS scores but no timed sessions yet.
 
 ## Found while preparing the study (do these before the first session)
 
