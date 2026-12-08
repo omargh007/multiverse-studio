@@ -62,6 +62,10 @@ C7 & If available Link to developer documentation/manual & \url{https://github.c
 \hline
 C8 & Support email for questions & imadmahm333@gmail.com \\
 \hline
+C9 & Link to a reproducible capsule or reproduction folder & \url{https://github.com/omargh007/multiverse-studio/tree/v1.0.0/examples} (data, locked plans, scripts and results of both case studies) \\
+\hline
+C10 & Permanent archive DOI (Zenodo) & \ph{ZENODO-DOI} \\
+\hline
 \end{tabular}
 \caption{Code metadata (mandatory)}
 \end{table}
@@ -72,27 +76,38 @@ An analysis of observational data is a chain of decisions: how to treat extreme 
 
 Multiverse analysis \cite{steegen2016} and specification-curve analysis \cite{simonsohn2020} respond by running every defensible combination of choices and reporting the whole set. The reader sees how the estimate moves, which decisions move it and whether the pattern is stronger than chance would produce.
 
-Existing software that runs such analyses is mostly used from code, for example the R packages specr \cite{specr} and multiverse \cite{sarma2023}, the Boba language with its result viewer \cite{liu2021}, and the Python libraries RobustiPy \cite{robustipy}, specification-curve \cite{speccurve} and multiversum \cite{multiversum}. Graphical tools cover parts of the task: SMART helps researchers define and document a multiverse but does not run it \cite{short2025}, and metaMultiverse targets meta-analyses of study-level effect sizes \cite{metamultiverse}. A browser view that would fit and show a specification curve has been proposed for the Scatterize application but was not released when we last checked, on 8 December 2026 \cite{scatterize}. In a search of SoftwareX, the Journal of Open Source Software, package indexes, GitHub, and the jamovi and JASP module lists (22 November 2026), we found no free tool that lets a non-programmer run a multiverse on their own individual-level data through a graphical interface. Table~\ref{tab:related} compares the closest tools.
+\subsection{Review of related software}
+
+\textbf{Search protocol.} We asked whether a free tool exists that lets a non-programmer run a multiverse or specification-curve analysis on their own individual-level data through a graphical interface. On 22 November 2026 we searched SoftwareX (ScienceDirect), the Journal of Open Source Software, the Python Package Index, CRAN, GitHub and Shiny app listings, and the module lists of jamovi and JASP, with the terms ``multiverse analysis'', ``specification curve'', ``multiverse'' with ``GUI'' or ``Shiny'', and ``robustness'' with ``point-and-click''. We re-checked the closest candidate on 8 December 2026. A tool was included if it is publicly available and either runs or documents a multiverse or specification curve. We dropped tools for a single narrow estimator or domain (for example a split-half reliability function in an R package for cognitive tasks) and tools that were only proposed and had no release. This is a structured search by the authors, not a full systematic review: one searcher screened the results and no counts of records per source were kept.
+
+\medskip
+\textbf{Findings.} The tools we found fall into three groups. \emph{Code-based engines} run the analyses but need programming: the R packages specr \cite{specr} and multiverse \cite{sarma2023}, rdfanalysis \cite{rdfanalysis}, the Boba language with its result viewer \cite{liu2021}, and the Python libraries RobustiPy \cite{robustipy}, specification-curve \cite{speccurve} and multiversum \cite{multiversum}. \emph{Graphical tools} cover only one step: SMART helps researchers define and document a multiverse but does not run it \cite{short2025}, and metaMultiverse targets meta-analyses of study-level effect sizes rather than raw data \cite{metamultiverse}. Multiverse plots, a graphical summary of a multiverse with code for Stata and R, show results but do not run the analyses in a graphical interface \cite{krahmer2026}. \emph{General statistics suites} with a graphical interface, JASP \cite{jasp} and jamovi \cite{jamovi}, offer no multiverse module in the lists we searched. A browser view that would fit and show a specification curve has been proposed for the Scatterize application but had no release when we last checked \cite{scatterize}. SoftwareX and the Journal of Open Source Software had no paper on a graphical multiverse tool. We found no free tool that combines a graphical workflow on the user's own data with running the models, and none that helps the user leave out analyses with harmful adjustment, lock the plan before results are shown, or compare a reported estimate with all analyses. Table~\ref{tab:related} compares them.
 
 \begin{table}[!htb]
 \footnotesize
-\begin{tabular}{|l|p{3.1cm}|c|c|c|c|}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
 \hline
-\textbf{Tool} & \textbf{Used through} & \textbf{Runs} & \textbf{Causal} & \textbf{Plan} & \textbf{Code} \\
- & & \textbf{models} & \textbf{checks} & \textbf{lock} & \textbf{export} \\
+\textbf{Tool} & \textbf{Used through} & \textbf{Own data} & \textbf{Runs} & \textbf{Offline} & \textbf{Causal} & \textbf{Plan} & \textbf{Code} \\
+ & & \textbf{by GUI} & \textbf{models} & & \textbf{checks} & \textbf{lock} & \textbf{export} \\
 \hline
-specr \cite{specr} & R code & yes & -- & -- & is code \\
-multiverse \cite{sarma2023} & R code & yes & -- & -- & is code \\
-Boba \cite{liu2021} & Boba code; viewer & yes & -- & -- & yes \\
-RobustiPy \cite{robustipy} & Python code & yes & -- & -- & is code \\
-specification-curve \cite{speccurve} & Python code & yes & -- & -- & is code \\
-multiversum \cite{multiversum} & Python code, config & yes & -- & -- & is code \\
-SMART \cite{short2025} & web forms & no & -- & -- & -- \\
-metaMultiverse \cite{metamultiverse} & R code; graphical & meta & -- & -- & -- \\
-Multiverse Studio & graphical; Python & yes & yes & yes & yes \\
+specr \cite{specr} & R code & -- & yes & yes & -- & -- & is code \\
+multiverse \cite{sarma2023} & R code & -- & yes & yes & -- & -- & is code \\
+rdfanalysis \cite{rdfanalysis} & R code; Shiny viewer & -- & yes & yes & -- & -- & is code \\
+Boba \cite{liu2021} & Boba code; viewer & -- & yes & yes & -- & -- & yes \\
+RobustiPy \cite{robustipy} & Python code & -- & yes & yes & -- & -- & is code \\
+specification-curve \cite{speccurve} & Python code & -- & yes & yes & -- & -- & is code \\
+multiversum \cite{multiversum} & Python code, config & -- & yes & yes & -- & -- & is code \\
+SMART \cite{short2025} & web forms & yes & no & no & -- & -- & documents \\
+metaMultiverse \cite{metamultiverse} & R code; graphical & yes & meta & yes & -- & -- & -- \\
+Multiverse plots \cite{krahmer2026} & Stata or R code & -- & plots only & yes & -- & -- & is code \\
+JASP \cite{jasp}, jamovi \cite{jamovi} & graphical & yes & no module & yes & -- & -- & -- \\
+Multiverse Studio & graphical; Python & yes & yes & yes & yes & yes & yes \\
 \hline
-\end{tabular}
-\caption{Related tools. ``Causal checks'': analyses with unsuitable adjustment or selection variables are identified and excluded. ``Plan lock'': the software fingerprints the plan before showing results. A dash means we found no such function in the sources consulted in November 2026. ``meta'': meta-analytic models only.}
+\end{tabular}%
+}
+\caption{Related tools. ``Own data by GUI'': a user can load their own data and define the analysis without code. ``Causal checks'': analyses with unsuitable adjustment or selection variables are identified and excluded. ``Plan lock'': the software fingerprints the plan before showing results. A dash means we found no such function in the sources consulted in November 2026. ``meta'': meta-analytic models only. ``documents'': it records the multiverse but does not run it.}
 \label{tab:related}
 \end{table}
 
@@ -260,7 +275,7 @@ The software fits linear, logistic and Poisson regression only, to data with one
 
 \section*{CRediT authorship contribution statement}
 
-\textbf{Omar AlGhadban:} Conceptualization, Methodology, Software, Validation, Visualization, Project administration. \textbf{Nour Ghannam:} Software, Visualization, Validation. \textbf{Imad Mahmoud:} Software, Validation, Investigation, Formal analysis, Data curation, Writing -- original draft, Project administration.
+\textbf{Omar AlGhadban:} Conceptualization, Methodology, Software, Validation, Investigation, Visualization, Writing -- original draft, Project administration. \textbf{Nour Ghannam:} Software, Visualization, Validation. \textbf{Imad Mahmoud:} Software, Validation, Investigation, Formal analysis, Data curation, Writing -- original draft, Project administration.
 
 \section*{Declaration of competing interest}
 
@@ -298,6 +313,8 @@ During the preparation of this work the authors used Claude (Anthropic) to draft
 
 \bibitem{sarma2023} Sarma A, Kale A, Moon MJ, Taback N, Chevalier F, Hullman J, et al. multiverse: multiplexing alternative data analyses in R notebooks. In: Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems; 2023, p. 1-15. \url{https://doi.org/10.1145/3544548.3580726}.
 
+\bibitem{rdfanalysis} Gassen J. rdfanalysis: robustness of researcher degrees of freedom, with a Shiny specification curve [software]. R package. \url{https://rdrr.io/pkg/rdfanalysis/man/shiny_rdf_spec_curve.html} [accessed 22 November 2026].
+
 \bibitem{liu2021} Liu Y, Kale A, Althoff T, Heer J. Boba: authoring and visualizing multiverse analyses. IEEE Trans Vis Comput Graph 2021;27:1753-63. \url{https://doi.org/10.1109/TVCG.2020.3028985}.
 
 \bibitem{robustipy} Valdenegro D, Yan J, Dai D, Rahal C. RobustiPy: an efficient next generation multiversal library with model selection, averaging, resampling, and explainable artificial intelligence [preprint]. arXiv 2025. \url{https://arxiv.org/abs/2506.19958}.
@@ -309,6 +326,12 @@ During the preparation of this work the authors used Claude (Anthropic) to draft
 \bibitem{short2025} Short CA, Inceler YC, Frank M, Hildebrandt A. The Systematic Multiverse Analysis Registration Tool for defining multiverse analyses. R Soc Open Sci 2025;12:250800. \url{https://doi.org/10.1098/rsos.250800}.
 
 \bibitem{metamultiverse} Plessen CY. metaMultiverse: principled multiverse meta-analysis in R. Version 0.4.0 [software]. Zenodo; 2026. \url{https://doi.org/10.5281/zenodo.22827054}.
+
+\bibitem{krahmer2026} Kr{\"a}hmer, Young (initials to be checked against the article). Visualizing vastness: graphical methods for multiverse analysis. 2026. \url{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12875576/} [accessed 8 December 2026].
+
+\bibitem{jasp} JASP Team. JASP: a fresh way to do statistics [software]. \url{https://jasp-stats.org} [accessed 22 November 2026].
+
+\bibitem{jamovi} The jamovi project. jamovi [software]. \url{https://www.jamovi.org} [accessed 22 November 2026].
 
 \bibitem{scatterize} Scatterize. Scatterverse: multiverse / specification-curve view, issue 65. GitHub. \url{https://github.com/njvack/scatterize/issues/65} [accessed 8 December 2026].
 
