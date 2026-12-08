@@ -37,7 +37,7 @@ Last work (8 December), all merged into `main`: two walkthroughs with real users
 - **Now:** two people took part informally on 8 December (app SUS in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
 - **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
-- **Team, before the study:** one PSPP practice run, switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
+- **Team, before the study:** switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
 - **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
 - **Repository owner:** connecting Zenodo probably needs the owner's account.
 

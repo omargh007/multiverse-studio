@@ -1,18 +1,18 @@
 # Usability study
 
-Can people outside computer science check a finding faster and more correctly with Multiverse Studio than with Excel or PSPP, and how usable do they find each?
+Can people outside computer science check a finding faster and more correctly with Multiverse Studio than with Excel, and how usable do they find each?
 
-[PSPP](https://www.gnu.org/software/pspp/) is a free program with menus like those of SPSS. It is **not** SPSS: report it as PSPP and make no claim about SPSS.
+**8 December 2026:** the PSPP comparison was dropped to save time. Every participant compares the app with Excel. The PSPP files below are kept but not used.
 
 ## Files
 | File | Print? | What it is |
 |---|---|---|
-| `leader-guide.md` | 1 per session leader | How to use the app, Excel and PSPP, for the team. **Never show it to a participant.** |
+| `leader-guide.md` | 1 per session leader | How to use the app and Excel, for the team. **Never show it to a participant.** |
 | `consent.md` | 1 per person | Information and signature. Fill in the names first. |
 | `task-sheet.md` | 2 per person | The same questions for both tools. |
 | `excel-help.md` | 1, reusable | Given **only** during an Excel task. |
-| `pspp-help.md` | 1, reusable | Given **only** during a PSPP task. |
-| `make_sav.sps` | no | Makes the PSPP data files from the CSV files. |
+| `pspp-help.md` | no | Not used (PSPP comparison dropped). |
+| `make_sav.sps` | no | Not used. Makes the PSPP data files from the CSV files. |
 | `questionnaire.md` | 1 per person | Background questions, then SUS once per tool. |
 | `data/study_a.csv`, `data/study_b.csv` | no | The two datasets. Simulated, safe to share. |
 | `data/answer_key.json` | **never show** | Correct answers. |
@@ -23,17 +23,16 @@ Can people outside computer science check a finding faster and more correctly wi
 | `simulated-walkthroughs.md` | no | Role-played walkthroughs, not user tests. Never report them as participants. |
 
 ## Design
-- **Participants:** 8 recommended (minimum 5, maximum 10). Adults whose studies or job are not computer science or data science. Anyone who has used Multiverse Studio before, or helped build it, is excluded. Give out codes at random: shuffle the booked people before numbering them.
-- **Two tools each:** every person uses the app and **one** other tool, Excel or PSPP, once on set A and once on set B. Half the people get Excel and half get PSPP.
-- **Who gets which:** don't choose by experience. Spread people who have used SPSS evenly over the Excel and PSPP codes, and assign the rest at random.
+- **Participants:** 4 recommended (minimum 3, maximum 8). Adults whose studies or job are not computer science or data science. Anyone who has used Multiverse Studio before, or helped build it, is excluded. Give out codes at random: shuffle the booked people before numbering them.
+- **Two tools each:** every person uses the app and Excel, once on set A and once on set B.
 - **Place:** in person, one laptop, same screen and mouse for everyone.
 - **Task:** four analyses of "do students who sleep more get higher grades?" (see the task sheet).
 - **Measures:** time on task, correct answers (Q1 to Q4), completion within 15 minutes, SUS score for each tool.
-- **Help:** Excel and PSPP tasks come with a written help sheet. App tasks get none. This favours the other tool on purpose, so a speed or accuracy advantage for the app cannot come from better instructions.
+- **Help:** Excel tasks come with a written help sheet. App tasks get none. This favours the other tool on purpose, so a speed or accuracy advantage for the app cannot come from better instructions.
 - **Choosing options in the app is part of the task.** The app also suggests a third extreme-value rule (1.5 IQR), which the participant has to untick. Record how many analyses they ran.
 
 ### Order (counterbalancing)
-With fewer than eight people, fill P01 and P05, then P02 and P06, and so on, so both comparisons grow together. A ninth and tenth person repeat P01 and P05.
+Fill P01 to P04 in order. A fifth to eighth person repeat that order as P05 to P08.
 
 | Participant | First task | Second task |
 |---|---|---|
@@ -41,29 +40,19 @@ With fewer than eight people, fill P01 and P05, then P02 and P06, and so on, so 
 | P02 | Excel, set A | App, set B |
 | P03 | App, set B | Excel, set A |
 | P04 | Excel, set B | App, set A |
-| P05 | App, set A | PSPP, set B |
-| P06 | PSPP, set A | App, set B |
-| P07 | App, set B | PSPP, set A |
-| P08 | PSPP, set B | App, set A |
 
 ## Before the first session
 1. Turn on Excel's regression tool once: **File > Options > Add-ins**, choose *Excel Add-ins* next to **Manage**, press **Go**, tick **Analysis ToolPak**. A **Data Analysis** button appears on the **Data** tab.
 2. Check the app starts: `python -m multiverse_studio`.
-3. Install PSPP from its [official download page](https://www.gnu.org/software/pspp/get.html). Then make its data files:
-
-   ```bash
-   cd docs/usability/data
-   pspp ../make_sav.sps        # use the full path to pspp.exe if it isn't found
-   ```
-4. Do one full practice run yourself with each of the three tools (`leader-guide.md` walks through each), following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
+3. Do one full practice run yourself with both tools (`leader-guide.md` walks through each), following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
 5. **Ethics:** not required. The instructor told the team that this small course project needs no ethics approval (recorded 8 December 2026). Every participant still signs the consent form.
 6. Fill in the names, email and withdrawal date in `consent.md` and print the sheets.
 
 ## Before each participant (3 minutes)
-1. Make a new folder on the desktop named with the code (`P01`) and copy fresh `study_a.csv` and `study_b.csv` into it, plus `study_a.sav` and `study_b.sav` for a PSPP person. Do not copy the answer key.
-2. Close Excel and PSPP. Don't save changes from the last person.
+1. Make a new folder on the desktop named with the code (`P01`) and copy fresh `study_a.csv` and `study_b.csv` into it, Do not copy the answer key.
+2. Close Excel. Don't save changes from the last person.
 3. In the app's browser tab, press refresh. The welcome screen should appear with no data loaded.
-4. Set the browser and Excel to 100% zoom, and use the same window size for PSPP every time.
+4. Set Excel to 100% zoom.
 
 ## Session script (about 45 minutes)
 Read the quoted lines aloud, the same way every time.
@@ -71,7 +60,7 @@ Read the quoted lines aloud, the same way every time.
 1. **Welcome and consent** (3 min). "We are testing two tools, not you. You can stop at any time." Don't say which tool the team made. Collect the signature.
 2. **Background questions** (2 min).
 3. **First task** (15 min at most).
-   - App: the browser shows the welcome screen. Excel or PSPP: the program is closed.
+   - App: the browser shows the welcome screen. Excel: the program is closed.
    - Give the task sheet face down. "The file is in the folder on the desktop. Use only this tool. Say *done* when you have written your answers. I can't help during the task."
    - "Start." Turn the sheet over and start the timer.
    - Stop the timer at *done*. At 15:00, stop them, record 900 seconds and *completed = no*, and keep whatever they wrote.
@@ -89,7 +78,7 @@ Type one row per participant into `results.csv` on the same day.
 | Column | Value |
 |---|---|
 | `participant` | code only, `P01` |
-| `comparator` | `excel` or `pspp`: the other tool this person used |
+| `comparator` | `excel` |
 | `first_tool` | `app` or `other` |
 | `app_set`, `other_set` | `A` or `B` |
 | `background` | the area they ticked, nothing more detailed |
@@ -116,13 +105,13 @@ It checks the rows and writes `summary.md`. Q1 and Q2 count as correct within 0.
 `make_data.py` takes the first simulator seed, counting from 1, where the app offers exactly the task's two choices, removing extreme values drops at least one student, and every p-value is below 0.001 or above 0.5 in the pattern the scenario implies. The rule looks only at the data, never at the app's verdict. It favours clear-cut cases, so report it.
 
 ## Reporting
-- Report app against Excel and app against PSPP **separately**: people, medians and ranges, completion and correct-answer counts, and mean SUS. Never pool Excel and PSPP.
-- With about four people per comparison, one slow or confused person can decide it. Include the per-person table.
-- With 5 to 10 people these are descriptions. Don't report significance tests or claim the result holds for everyone. Show each person's times as well as the medians.
+- Report app against Excel: people, medians and ranges, completion and correct-answer counts, and mean SUS. Say that a planned PSPP comparison was dropped.
+- With about four people, one slow or confused person can decide it. Include the per-person table.
+- With so few people these are descriptions. Don't report significance tests or claim the result holds for everyone. Show each person's times as well as the medians.
 - Report the dataset and first-task rows from `summary.md`. The two sets are not identical in difficulty, and knowledge from the first task carries into the second.
 - Times that hit the 15-minute limit are really "longer than 15 minutes". Say how many there were.
 - Report problems people had with the app as plainly as the successes.
-- State these limits: the session leader is one of the developers; the task is exactly the kind of job the app was built for; Excel and PSPP tasks had a help sheet and app tasks did not; a harder step in one help sheet can look like a harder tool; PSPP is not SPSS; the data are simulated and clear-cut.
+- State these limits: the session leader is one of the developers; the task is exactly the kind of job the app was built for; Excel tasks had a help sheet and app tasks did not; the data are simulated and clear-cut.
 - SUS is from Brooke, J. (1996). *SUS: A "quick and dirty" usability scale.* In Usability Evaluation in Industry. Taylor & Francis.
 
 ## Privacy
