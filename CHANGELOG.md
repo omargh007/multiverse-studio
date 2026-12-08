@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-08
+First release.
+
 ### Added
 - **Windows app:** `Multiverse Studio.exe` runs without Python. Build it with `packaging/multiverse-studio.spec`.
 - **Before and after the fairness check**: when unfair comparisons are left out, the results show the verdict with every analysis next to the verdict with fair analyses only, and say whether leaving them out changed the answer.

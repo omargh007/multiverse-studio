@@ -11,8 +11,6 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 | `AUTHOR-3` | Title page | Full name of the third author |
 | `CORRESPONDING-EMAIL` | Title page | Email of the one corresponding author. It is published. Move `\corref{cor}` if the corresponding author is not the first |
 | `AFFILIATION` | Title page | Department, university, postal address and country. If authors differ, add one `\address` per place and point each author to it |
-| `VERSION` | Metadata C1 | The released version, for example v1.0.0. Must match `pyproject.toml` and `CITATION.cff` |
-| `RELEASE-LINK` | Metadata C2 | Address of that version's tag or release on GitHub |
 | `SUPPORT-EMAIL` | Metadata C8 | Address for questions. It is published |
 | `PYPI-RELEASE` | Section 2.3 | After publishing on PyPI: "It is distributed on PyPI and installed with `pip install multiverse-studio`." If not published, delete the blank |
 | `ZENODO-DOI` | Section 2.3 | The DOI that Zenodo gives the GitHub release. Without one, delete the sentence |

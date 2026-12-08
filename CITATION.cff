@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Multiverse Studio, please cite it as below."
 title: "Multiverse Studio: a no-code workbench for multiverse analysis with causal guardrails, blind mode and cherry-pick checks"
 type: software
-version: 0.1.0.dev0
+version: 1.0.0
 license: MIT
 repository-code: "https://github.com/omargh007/multiverse-studio"
 authors:
