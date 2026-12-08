@@ -1,6 +1,6 @@
 # Walkthroughs with real users
 
-These are sessions with real people, unlike `simulated-walkthroughs.md`. They are informal observations: no SUS score or task time was recorded, so none is reported. People are numbered (P1, P2, ...) and not named.
+These are sessions with real people, unlike `simulated-walkthroughs.md`. They are informal observations. Both people filled in the SUS questionnaire for the app after their session (scored with `score.py`). No task time was recorded, so none is reported. People are numbered (P1, P2, ...) and not named.
 
 ## P1 (8 December 2026)
 
@@ -24,6 +24,8 @@ These are sessions with real people, unlike `simulated-walkthroughs.md`. They ar
 **What they liked**
 - The app gives a concrete result instead of making them calculate it by hand.
 - The final summary is easy to find.
+
+**SUS for the app:** 72.5 (answers 4, 2, 4, 2, 4, 2, 4, 2, 3, 2). The lowest answer was on confidence (item 9, 3 of 5): they could operate the app but were not sure how to read the results.
 
 **What it suggests**
 A correct answer can hide a wrong reading of what the result shows. This matches a point the simulated walkthroughs raised but no real user had confirmed: "consistent" and "effect of" read as proof of cause. The missed uncertainty warnings are new.
@@ -52,6 +54,8 @@ A correct answer can hide a wrong reading of what the result shows. This matches
 **What they liked**
 - Being able to compare results.
 - The example makes an abstract idea feel concrete.
+
+**SUS for the app:** 30 (answers 3, 4, 2, 4, 3, 4, 2, 4, 2, 4). They found it complex, felt they would need statistical help, saw some outputs as inconsistent and felt they needed to learn several ideas first. This agrees with what they said in the session.
 
 **What it suggests**
 A user can follow what the example shows without understanding why. The app says a collider "is caused by both the factor and the outcome" and that keeping it equal "distorts the effect" (`core/guardrails.py`), but for P2 that one sentence was not enough to explain the reversal. P2 also could not tell which of the two verdicts to trust.
