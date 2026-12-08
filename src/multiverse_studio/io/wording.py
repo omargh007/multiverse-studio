@@ -39,7 +39,7 @@ VERDICT_WORDS = {
 }
 
 _UNIT_WORDS = {
-    "linear": "points of {y}",
+    "linear": "change in {y}",
     "logistic": "change in the log-odds of {y}",
     "poisson": "change in the log count of {y}",
 }
@@ -59,7 +59,21 @@ def unit_words(session: Session) -> str:
     outcome = _UNIT_WORDS[session.family].format(y=y)
     if p := levels.get("level_x"):
         return f"{outcome}, {session.x} = {p['value']} compared with {p['other']}"
+    col = None
+    if session.profile is not None and session.x in session.profile.names:
+        col = session.profile.column(session.x)
+    if col is not None and col.n_unique == 2:
+        return f"{outcome} for {session.x} = 1 compared with 0"
     return f"{outcome} for each one-unit increase in {session.x}"
+
+
+def importance_sentence(label: str, share: float, verdict_label: str | None) -> str:
+    """One sentence under "Which choice matters most?", honest when all analyses agree."""
+    if verdict_label == "consistent":
+        return "The analyses agree whichever choice is made, so no choice changes the conclusion."
+    if share >= 0.05:
+        return f"{label} changes the answer most ({share:.0%} of the variation)."
+    return "No single choice changes the answer much."
 
 
 ROLE_WORDS = {

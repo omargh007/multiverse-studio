@@ -42,6 +42,7 @@ from multiverse_studio.io.wording import (
     VERDICT_WORDS,
     fair_word,
     honest,
+    importance_sentence,
     interval_words,
     unchecked,
     unchecked_sentence,
@@ -1097,10 +1098,8 @@ def results_view(wb: Workbench) -> None:
                 for label, share in imp
             )
             top_label, top_share = imp[0]
-            sentence = (
-                f"{top_label} changes the answer most ({top_share:.0%} of the variation)."
-                if top_share >= 0.05
-                else "No single choice changes the answer much."
+            sentence = importance_sentence(
+                top_label, top_share, wb.session.verdict.label if wb.session.verdict else None
             )
             st.html(
                 f'{bars}<div class="ms-secondary" style="margin-top:10px;font-size:14px">{esc(sentence)}</div>'

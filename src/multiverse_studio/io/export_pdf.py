@@ -32,6 +32,7 @@ from .wording import (
     VERDICT_WORDS,
     fair_word,
     honest,
+    importance_sentence,
     interval_words,
     unchecked_sentence,
     unit_words,
@@ -255,11 +256,7 @@ def _importance_page(s: Session) -> Figure:
     )
     if scores:
         first, share = next(iter(scores.items()))
-        sentence = (
-            f"{labels[first]} changes the answer most ({share:.0%} of the variation)."
-            if share >= 0.05
-            else "No single choice changes the answer much."
-        )
+        sentence = importance_sentence(labels[first], share, s.verdict.label if s.verdict else None)
         fig.text(0.1, 0.86, sentence, fontsize=10, family=FONT_FAMILY, color=PAL.text_primary)
     return fig
 

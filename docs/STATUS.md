@@ -23,7 +23,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
    - Rebuild the PDF (`paper/placeholder.md`, *Building the PDF*) and copy it to `multiverse-studio-paper-draft.pdf` beside the repository.
 3. **Presentation**: agree who is Speaker 1, 2 and 3 in `presentation/demo-script.md`, then rehearse the demo once with a stopwatch on the presenting laptop (setup steps are at the top of the script). Slide 1 already lists the three names.
 4. **Usability**: nothing to do unless you want timed sessions. Decided 8 December to report the informal sessions (three people; SUS 72.5 and 30 from the first two) and say the timed comparison with Excel was not run; the paper, slide 10 and the demo script say so. For timed sessions, follow `docs/usability/README.md` (app versus Excel only) and `leader-guide.md`.
-5. *Optional, skip if short of time:* item B and the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; bug 27; research features R1 to R5.
+5. *Optional, skip if short of time:* the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; research features R1 to R5.
 
 **How the work is done**
 - One task at a time. Test it, summarise it, then ask before pushing or merging. Merge only when all 10 checks pass (5 jobs, run for the push and for the pull request).
@@ -44,17 +44,13 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
 
 **Waiting on people**
 - **Now:** three people took part informally on 8 December (app SUS from two, in `walkthroughs.md`); `docs/usability/results.csv` is still empty (no task times).
-- **Teammates:** read and rewrite the paper (each member writes part); agree to the additions to `core/api.py` (CLAUDE.md rule 6): `level_decision`, and since 4 December `control_candidates`, `controls_decision`, `option_effects` and the `controls=` argument of `suggest_decisions`; since 8 December `summarize_without_guardrails`. Also agree to decisions D-14 (one scale for sizes) and D-15 (model choice for whole numbers).
+- **Teammates:** read and rewrite the paper (each member writes part). The team has confirmed the additions to `core/api.py` (`level_decision`, `control_candidates`, `controls_decision`, `option_effects`, the `controls=` argument of `suggest_decisions`, `summarize_without_guardrails`) and decisions D-14, D-15 and D-16.
 - **Instructor:** whether metadata items C9 and C10 are still wanted; whether the 15 minutes include questions.
 - **Team, before the study:** switch on Excel's Analysis ToolPak, fill names and dates in `consent.md`.
-- **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`, author names in `CITATION.cff`.
+- **Team, before submitting or presenting:** speaker names on slide 1, the blanks in `paper/placeholder.md`.
 - **Repository owner:** connecting Zenodo probably needs the owner's account.
 
-**Small stale text still to fix**
-- `README.md`, Development: it says the interface test skips without a display. It does not.
-- `docs/planning/novelty-search.md`: its draft paragraph says desktop, parallel and "first". The wording in the paper is current.
-- `docs/decisions.md` has no entry for bug 26 option (a), the user picking the columns to keep equal. Add it as D-16.
-- `CLAUDE.md`: it says coverage is about 97% (it is 98%) and its code map lists decisions D-2 to D-7 (there are 15).
+**Small stale text**: fixed on 8 December (README note, novelty paragraph, D-16, CLAUDE.md).
 
 ## Where we are
 The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 252 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
@@ -102,7 +98,7 @@ What is left is mostly **evidence and release work**: the usability study, the P
 - [x] Bug fixed: fairness answers carried over to a different question (bug 24 below, decision D-12). Checked in the app.
 - [x] Bug fixed: models with no finite estimate counted as results (bug 5 below, decision D-13).
 - [x] Bug fixed: a yes/no outcome stored as 1 and 2 (or other numbers) stopped every analysis (bug 7 below, decision D-9). Checked in the app in light and dark mode.
-- [x] All remaining bugs fixed on 3 December (2, 6, 9 to 13, 17 to 23), each reproduced first and given a regression test. Bugs 2 and 11 needed decisions: D-14 and D-15, which the team still has to confirm. Checked in the running app.
+- [x] All remaining bugs fixed on 3 December (2, 6, 9 to 13, 17 to 23), each reproduced first and given a regression test. Bugs 2 and 11 needed decisions: D-14 and D-15, confirmed by the team. Checked in the running app.
 - [x] **Before and after the fairness check** (8 December): when unfair analyses are left out, a card under the verdict shows the result with every analysis next to the result with fair ones only, and says whether leaving them out changed the answer. On the Collider trap example: Consistent (67% significant) before, Fragile (0%) after. Adds `api.summarize_without_guardrails`. Checked in the running app; still to look at in light and dark mode.
 
 Four **simulated** walkthroughs were run on 28 November. They are not user tests. Walkthroughs with real users started on 8 December (`docs/usability/walkthroughs.md`), with app SUS scores but no timed sessions yet.
@@ -112,12 +108,12 @@ Four **simulated** walkthroughs were run on 28 November. They are not user tests
 | # | Task | Notes |
 |---|---|---|
 | A | ~~False "fragile" verdicts~~ **Done 7 December**: the app starts at 500 shuffles; the demo uses 100 for time | With 100 shuffles a clear real effect was labelled fragile in 4 of 22 simulated cases (0 of 22 with 500), and a very strong yes/no effect with 3 analyses gave p = 0.069 at 100 and 0.032 at 500. Using the median effect instead was tested and rejected: it called 20 of 24 vanishing effects consistent. |
-| B | **"Which choice matters most?" wording** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
+| B | ~~"Which choice matters most?" wording~~ **Done 8 December** | It says a choice "changes the answer most" even when every analysis agrees. Affects the app and the PDF report. |
 | D | ~~Ethics answer~~ **Done 8 December** | The instructor said this small course project needs no ethics approval. Recorded in `docs/usability/README.md`. |
 
 ## Bugs found on 28 November and 4 December (fix order, one pull request each)
 
-Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were decided while fixing bugs 2 and 11 and need the team's agreement.
+Every listed bug is fixed. D-14 and D-15 were decided while fixing bugs 2 and 11 and are confirmed by the team.
 
 | # | Bug | Effect | State |
 |---|---|---|---|
@@ -128,10 +124,10 @@ Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were deci
 | 5 | Perfect separation in logistic counts as a valid analysis | Absurd estimate enters the median | Fixed |
 | 7 | A yes/no outcome stored as 1/2 | Every analysis fails | Fixed |
 | 6 | An ID column is offered as a thing to keep equal | Wrong suggestion | Fixed |
-| 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Fixed (D-14, team to confirm) |
+| 2 | Log and raw versions of the factor are pooled in one median | Mixes two scales; needs a design decision | Fixed (D-14, confirmed) |
 | 9 | Same column used as subgroup and control | Some analyses fail | Fixed |
 | 10 | Cancel during the luck check | Page freezes about 10 s | Fixed |
-| 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Fixed (D-15, team to confirm) |
+| 11 | Whole-number scores always get Poisson, with no override | Wrong model, needs a decision | Fixed (D-15, confirmed) |
 | 12 | `.xls` accepted without its reader; "95% interval" ignores alpha; large files load on the main thread | Minor | Fixed |
 | 13 | Choice rows under the chart overlap when there are only two or three | Labels unreadable | Fixed |
 | 14 | Cherry-pick check ignores direction | Wrong verdict on a reported result | Fixed |
@@ -147,7 +143,7 @@ Every listed bug is fixed except bug 27 (small wording). D-14 and D-15 were deci
 | 24 | Changing the question keeps the fairness answers given for the old one, and they can be confirmed unchanged | Wrong analyses left out or kept | Fixed |
 | 25 | A row-name column (`rownames`, `Unnamed: 0`, `...1`) is offered as a thing to keep equal | Effect hidden: birth weight, smoking -284 g became -2 g | Fixed |
 | 26 | "Things to keep equal" is the first four usable columns in file order, nested. An unfair column early in the chain makes every richer set unfair, and key confounders further right are never offered | Too few fair analyses, or the important control missing | Fixed with option (a): the user picks the columns and their order (up to six). Option (b) not done |
-| 27 | A 0/1 factor without words is described as "for each one-unit increase in smoke", and a linear outcome as "points of bwt" (grams) | Awkward wording | Open (small) |
+| 27 | A 0/1 factor without words is described as "for each one-unit increase in smoke", and a linear outcome as "points of bwt" (grams) | Awkward wording | Fixed |
 
 Numbers 1 and 3 to 8 were reproduced a second time. Number 2 and 9 to 10 were reproduced by the reviewer only. Numbers 14 to 22 came from the simulated walkthroughs (`docs/usability/simulated-walkthroughs.md`) and were reproduced. Number 23 was seen while reopening case study 2. Number 24 was found while fixing bug 4 and reproduced. Numbers 25 to 27 came from the real-data test on 4 December (below).
 

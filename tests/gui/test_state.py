@@ -318,7 +318,7 @@ def test_the_chosen_word_reaches_results_wording_and_exports(wb):
     run_to_end(wb)
     s = wb.session
     assert s.verdict.median_estimate > 1.5
-    assert unit_words(s) == "points of score, group = drug compared with placebo"
+    assert unit_words(s) == "change in score, group = drug compared with placebo"
     assert "value': 'drug'" in wb.script_text()
     assert "compares group = drug with placebo" in api.methods_paragraph(s)
 
@@ -341,7 +341,7 @@ def test_number_factor_still_goes_straight_to_the_choices(wb):
     wb.load_example("real_effect")
     wb.set_question("grade", "sleep_hours")
     assert wb.level_choices() == [] and wb.open_block == "choices"
-    assert unit_words_for(wb) == "points of grade for each one-unit increase in sleep_hours"
+    assert unit_words_for(wb) == "change in grade for each one-unit increase in sleep_hours"
 
 
 def unit_words_for(wb: Workbench) -> str:

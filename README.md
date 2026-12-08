@@ -87,7 +87,7 @@ The example data are licensed GPL-3; see [examples/data](examples/data/README.md
 ## Development
 
 ```bash
-pytest --cov            # tests + coverage (GUI test skips itself without a display)
+pytest --cov            # tests + coverage (the interface test runs headless, no display needed)
 ruff check src tests    # lint
 ```
 

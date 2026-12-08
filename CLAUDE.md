@@ -32,7 +32,7 @@ ruff check src tests
 pytest --cov --cov-fail-under=70
 ```
 - CI runs the same checks on Windows and Linux, Python 3.10 and 3.12.
-- Coverage must stay at least 70%. It is currently about 97%.
+- Coverage must stay at least 70%. It is currently about 98%.
 - For GUI changes, also run the app (`python -m multiverse_studio`) and look at the screen you changed, in light **and** dark mode.
 
 ## Setup on a new laptop
@@ -58,7 +58,7 @@ To try the app quickly, pick **Collider trap** under *Or try an example with a k
 | `examples/` | case studies; `examples/data/` is GPL-3 data kept out of the published package |
 | `paper/` | the journal paper draft, its figures and the list of blanks |
 | `docs/architecture.md` | layers, workflow, threading |
-| `docs/decisions.md` | verdict rule (D-2), seed (D-3), processing order (D-4), limits (D-5), guardrails (D-6), datasets (D-7) |
+| `docs/decisions.md` | verdict rule (D-2), seed (D-3), processing order (D-4), limits (D-5), guardrails (D-6), datasets (D-7), and later decisions up to D-16 |
 | `docs/planning/` | novelty search and feature plan |
 | `PRODUCT.md`, `DESIGN.md` | who it's for, voice, design principles, colours, type, components |
 

@@ -24,7 +24,6 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 - [ ] Build the PDF and look at every page.
 
 ## Also needed outside the paper
-- `CITATION.cff` still holds placeholder author names.
 - The journal asks for 3 to 5 highlights (at most 85 characters each) in a separate file. Suggested:
   - Runs every combination of the chosen analysis options without any code
   - Leaves out analyses that adjust or select on unsuitable variables

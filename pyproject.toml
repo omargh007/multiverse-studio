@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-authors = [{ name = "Multiverse Studio Team" }]
+authors = [{ name = "Omar AlGhadban" }, { name = "Nour Ghannam" }, { name = "Imad Mahmoud" }]
 keywords = ["multiverse analysis", "specification curve", "robustness", "reproducibility", "statistics", "gui", "streamlit"]
 classifiers = [
     "Development Status :: 3 - Alpha",

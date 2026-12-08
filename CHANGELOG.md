@@ -4,10 +4,12 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 
-## [Unreleased]
-
 ## [1.0.0] - 2026-12-08
 First release.
+
+### Changed
+- "Which choice matters most?" no longer says a choice "changes the answer most" when every analysis agrees; it says the conclusion does not depend on the choice. In the app and in the PDF report.
+- A 0/1 factor without words is described as "for X = 1 compared with 0", and a linear outcome as a "change in" it, instead of "points of".
 
 ### Added
 - **Windows app:** `Multiverse Studio.exe` runs without Python. Build it with `packaging/multiverse-studio.spec`.
