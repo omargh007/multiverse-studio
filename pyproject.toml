@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "multiverse-studio"
-version = "1.0.0"
+version = "1.1.0"
 description = "A no-code, offline workbench for multiverse / specification-curve analysis with causal guardrails, blind mode and cherry-pick checks."
 readme = "README.md"
 license = "MIT"

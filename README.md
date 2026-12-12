@@ -14,7 +14,7 @@ What makes it different from existing tools such as specr, RobustiPy and Boba:
 - **Cherry-pick check.** Shows where a reported result sits among all fair analyses.
 - **Examples with a known answer.** Five simulated datasets (real effect, no effect, hidden common cause, mediator trap, collider trap) for learning and teaching.
 
-> Version 1.0.0.
+> Version 1.1.0.
 
 ## Install
 

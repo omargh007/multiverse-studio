@@ -130,6 +130,8 @@ def hurricane_figure() -> None:
         y_label="Effect on log(deaths + 1)",
         figsize=(8.4, 5.8),
     )
+    # the longest heading ("STORM STRENGTH KEPT EQUAL") needs more room on the left
+    figure.axes[0].get_subplotspec().get_gridspec().update(left=0.3)
     figure.savefig(OUT / "hurricanes.pdf", metadata={"CreationDate": None})
 
 
