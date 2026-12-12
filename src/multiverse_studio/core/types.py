@@ -150,7 +150,7 @@ class SpecResult:
 class CausalRole(str, Enum):
     """Role of a candidate control relative to X -> Y (Cinelli, Forney & Pearl)."""
 
-    CONFOUNDER = "confounder"  # causes X and Y: good control, keep
+    CONFOUNDER = "confounder"  # common cause of X and Y: must be kept equal (D-6)
     MEDIATOR = "mediator"  # caused by X, causes Y: bad control (blocks the effect)
     COLLIDER = "collider"  # caused by X and by Y: bad control (opens bias)
     OUTCOME_PROXY = "outcome_proxy"  # caused by Y only: bad control
@@ -162,12 +162,14 @@ class CausalRole(str, Enum):
 class GuardrailAnswers:
     """The user's plain-language answers about one candidate control.
 
-    Each answer is True / False / None (= "not sure").
+    Each answer is True / False / None (= "not sure"). The fourth was added in 1.2.0;
+    it defaults to "not sure", so earlier saved analyses keep their meaning.
     """
 
     happens_before_x: bool | None
     could_be_caused_by_x: bool | None
     could_be_caused_by_y: bool | None
+    could_affect_y: bool | None = None
 
 
 @dataclass(frozen=True)

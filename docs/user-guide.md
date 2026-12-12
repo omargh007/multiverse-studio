@@ -56,11 +56,11 @@ Untick what you could not defend, then press **Use these choices**. Do not tick 
 Under **Things to keep equal**, the box **Columns to keep equal, in the order to add them** starts with the first four usable columns of your file. Replace them with the columns that could fake the effect for your question (up to six), and put the ones you are surest about first: the options are "Nothing", then the first column, then the first two, and so on. Leave out anything that is a result of your factor or of your outcome; the fairness step checks this too.
 
 ### Fair comparisons
-For each variable, answer three questions: does it happen before the factor, could the factor cause it, and could the outcome cause it? For the example, answer Yes, No, No for `study_hours`, `has_job` and `year`, and Not sure, No, No for `tiredness`.
+For each variable, answer four questions: does it happen before the factor, could the factor cause it, could the outcome cause it, and could it affect the outcome? For the example, answer Yes, No, No, Yes for `study_hours` and `has_job`, Yes, No, No, No for `year`, and Not sure, No, No, No for `tiredness`.
 
 ![Fairness questions](screenshots/guide/fairness.png)
 
-Keeping equal something that the factor or the outcome causes distorts the effect, so those analyses are left out of the verdict. If you skip a question, the analyses are kept and the results say what was not checked. Press **Use these answers**.
+Keeping equal something that the factor or the outcome causes distorts the effect, so those analyses are left out of the verdict. Something that comes first and could affect the outcome is a common cause: *not* keeping it equal can fake an effect, so analyses that leave it out are left out too. In the example, these are `study_hours` and `has_job`. If you skip a question, the analyses are kept and the results say what was not checked. Press **Use these answers**.
 
 Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
@@ -89,10 +89,10 @@ When some analyses were left out as unfair, a box under the verdict shows two re
 ### The curve
 Each dot is one analysis, sorted by the effect it found, with its 95% interval (99% if you chose a significance level of 0.01). Blue is significant in the typical direction, orange is significant in the opposite direction, grey is not significant, and a hollow dot is left out. The rows underneath show the choices behind each dot. Click a dot, or type its position, to see that analysis and its code. Its heading gives its position on the curve and its own analysis number, which the saved files use.
 
-In the example, 10 of the 14 analyses that keep nothing equal find a significant link between more sleep and higher grades. The other 48 keep study time equal, and none of them is significant.
+In the example, 10 of the 14 analyses that keep nothing equal find a significant link between more sleep and higher grades. They leave out the common causes, so they are hollow dots. None of the 42 fair analyses is significant.
 
 ### Repeated analyses
-Different choices sometimes lead to exactly the same rows and model, for example keeping `has_job` equal among students who all have a job. The app spots these repeats, counts each distinct analysis once in the verdict and the luck check, and draws it once on the curve. A note under the verdict says how many it found: 28 of the 90 in the example.
+Different choices sometimes lead to exactly the same rows and model, for example keeping `has_job` equal among students who all have a job. The app spots these repeats, counts each distinct analysis once in the verdict and the luck check, and draws it once on the curve. A note under the verdict says how many fair analyses repeat another: 24 of the 66 in the example.
 
 ### Which choice matters most, and cherry-picking
 ![Which choice matters most, and the cherry-pick check](screenshots/guide/checks.png)

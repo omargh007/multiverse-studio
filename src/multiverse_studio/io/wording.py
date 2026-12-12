@@ -81,10 +81,15 @@ def importance_sentence(label: str, share: float, verdict_label: str | None) -> 
 
 
 ROLE_WORDS = {
-    "confounder": "Fair to keep equal",
+    "confounder": "Must be kept equal",
     "neutral": "Fair to keep equal",
     "unknown": "Kept, but flagged",
     "mediator": "Unfair: left out",
     "collider": "Unfair: left out",
     "outcome_proxy": "Unfair: left out",
 }
+
+
+def listed(items: list[str]) -> str:
+    """ "a", "a and b", "a, b and c"."""
+    return " and ".join([", ".join(items[:-1]), items[-1]] if len(items) > 1 else items)

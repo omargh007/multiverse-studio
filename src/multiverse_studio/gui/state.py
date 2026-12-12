@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from dataclasses import dataclass, field, replace
+from dataclasses import astuple, dataclass, field, fields, replace
 from pathlib import Path
 from typing import Literal
 
@@ -500,11 +500,7 @@ class Workbench:
         old = self.session.guardrails.get(var)
         if old is None and not word:
             return
-        vals = (
-            [old.happens_before_x, old.could_be_caused_by_x, old.could_be_caused_by_y]
-            if old
-            else [None, None, None]
-        )
+        vals = list(astuple(old)) if old else [None] * len(fields(GuardrailAnswers))
         vals[index] = TO_BOOL.get(word) if word else None
         new = GuardrailAnswers(*vals)
         if old != new:
@@ -515,9 +511,7 @@ class Workbench:
         a = self.session.guardrails.get(var)
         if a is None:
             return None
-        return FROM_BOOL[
-            (a.happens_before_x, a.could_be_caused_by_x, a.could_be_caused_by_y)[index]
-        ]
+        return FROM_BOOL[astuple(a)[index]]
 
     def assessment(self, var: str) -> ControlAssessment | None:
         a = self.session.guardrails.get(var)
@@ -531,11 +525,8 @@ class Workbench:
         """(fair analyses, analyses that will run) for the current plan."""
         s = self.session
         specs = api.build_specs(s.decisions, max_specs=s.max_specs, seed=s.seed)
-        bad = {a.variable for a in self.assessments() if not a.keep}
-        fair = sum(
-            not (api.conditioned_on(sp, s.decisions) & bad)  # type: ignore[arg-type]
-            for sp in specs
-        )
+        assessments = self.assessments()
+        fair = sum(api.is_fair(sp, s.decisions, assessments) for sp in specs)
         return fair, len(specs)
 
     def confirm_fairness(self) -> bool:

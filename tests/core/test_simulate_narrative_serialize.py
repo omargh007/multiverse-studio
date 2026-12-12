@@ -73,3 +73,34 @@ def test_session_roundtrip_through_json(real_run, tmp_path):
     assert back.assessments == s.assessments and back.profile == s.profile
     with pytest.raises(ValueError):
         api.session_from_dict({"format": "other"})
+
+
+def test_fourth_answer_saves_and_old_files_keep_their_meaning(real_run, tmp_path):
+    from multiverse_studio.core.serialize import (
+        answers_from_dict,
+        answers_to_dict,
+        session_from_dict,
+        session_to_dict,
+    )
+
+    old = GuardrailAnswers(True, False, False)  # saved before the fourth question
+    assert "could_affect_y" not in answers_to_dict(old)  # so old fingerprints still match
+    common = GuardrailAnswers(True, False, False, True)
+    assert answers_from_dict(answers_to_dict(common)) == common
+
+    s = _full_session(real_run, tmp_path)
+    s.guardrails["study_hours"] = old
+    data = session_to_dict(s)
+    # a 1.1 file stored "before the factor" as a confounder; it must not become required
+    data["assessments"].append(
+        {"variable": "study_hours", "role": "confounder", "keep": True, "reason": "old"}
+    )
+    back = session_from_dict(data)
+    assert {a.variable: a.role.value for a in back.assessments}["study_hours"] == "unknown"
+
+
+def test_narrative_names_the_common_cause(real_run, tmp_path):
+    s = _full_session(real_run, tmp_path)
+    s.guardrails["study_hours"] = GuardrailAnswers(True, False, False, True)
+    s.assessments = api.assess_controls(s.guardrails)
+    assert "common cause study_hours were also excluded" in api.methods_paragraph(s)

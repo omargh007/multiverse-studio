@@ -1,21 +1,22 @@
 """Causal guardrails: flag bad controls. Owner: A (Core).  [NOVEL FEATURE]
 
 Based on Cinelli, Forney & Pearl, "A Crash Course in Good and Bad Controls"
-(Sociological Methods & Research, 2022). The user answers three plain questions
+(Sociological Methods & Research, 2022). The user answers four plain questions
 per candidate control (GuardrailAnswers); these rules map answers to a role:
 
-  caused_by_x  caused_by_y  before_x  ->  role            keep?
-  -----------  -----------  --------      -------------   -----
-  True         True         any           COLLIDER        no
-  True         False/None   any           MEDIATOR        no   (None: reason names both roles)
-  False/None   True         any           OUTCOME_PROXY   no
-  False        False        True          CONFOUNDER      yes
-  False        False        False/None    NEUTRAL         yes
-  anything else (some None) ->            UNKNOWN         yes (flagged)
+  caused_by_x  caused_by_y  before_x    affects_y   ->  role            keep?
+  -----------  -----------  ----------  ----------      -------------   -----
+  True         True         any         any             COLLIDER        no
+  True         False/None   any         any             MEDIATOR        no  (None: names both)
+  False/None   True         any         any             OUTCOME_PROXY   no
+  False        False        True        True            CONFOUNDER      yes, and required
+  False        False        True        None            UNKNOWN         yes (flagged)
+  False        False        other answers               NEUTRAL         yes
+  anything else (some None) ->                          UNKNOWN         yes (flagged)
 
-Universes whose control set contains a "keep=False" variable are marked
-``valid=False``; the verdict uses valid universes only, and the GUI shows
-"all universes" vs "causally valid universes".
+A universe is fair (``valid=True``) when it conditions on no "keep=False"
+variable and on every CONFOUNDER, a common cause of the factor and the outcome
+(D-6). The verdict uses fair universes only; the others are drawn hollow.
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ from .types import (
     Decision,
     DecisionKind,
     GuardrailAnswers,
+    Spec,
     SpecResult,
 )
 
@@ -39,6 +41,7 @@ def assess_control(variable: str, answers: GuardrailAnswers) -> ControlAssessmen
     by_x = answers.could_be_caused_by_x
     by_y = answers.could_be_caused_by_y
     before = answers.happens_before_x
+    affects_y = answers.could_affect_y
 
     if by_x is True and by_y is True:
         return ControlAssessment(
@@ -71,13 +74,22 @@ def assess_control(variable: str, answers: GuardrailAnswers) -> ControlAssessmen
             )
         return ControlAssessment(variable, CausalRole.OUTCOME_PROXY, False, reason)
     if by_x is False and by_y is False:
-        if before is True:
+        if before is True and affects_y is True:
             return ControlAssessment(
                 variable,
                 CausalRole.CONFOUNDER,
                 True,
-                f"{variable} comes first and may affect both (a confounder). "
-                "Keeping it equal makes the comparison fairer.",
+                f"{variable} comes first and could affect the outcome (a common cause). "
+                "Analyses that do not keep it equal can fake an effect, so they are left out.",
+            )
+        if before is True and affects_y is None:
+            return ControlAssessment(
+                variable,
+                CausalRole.UNKNOWN,
+                True,
+                f"{variable} comes first. If it could affect the outcome, it is a common cause "
+                "and should be kept equal; answer the last question to decide. "
+                "For now every analysis counts.",
             )
         return ControlAssessment(
             variable,
@@ -146,14 +158,23 @@ def mark_validity(
     decisions: Sequence[Decision],
     assessments: Sequence[ControlAssessment],
 ) -> list[SpecResult]:
-    """Return copies of ``results`` with ``valid`` set according to the assessments.
-
-    A universe is invalid when it controls for, or subsets on, a variable whose
-    assessment says ``keep=False``.
-    """
-    bad = {a.variable for a in assessments if not a.keep}
-    marked = [replace(r, valid=not (conditioned_on(r, decisions) & bad)) for r in results]
+    """Return copies of ``results`` with ``valid`` set according to the assessments."""
+    marked = [replace(r, valid=is_fair(r, decisions, assessments)) for r in results]
     return mark_repeats(marked)  # a repeat should point at a fair copy (D-18)
+
+
+def is_fair(
+    spec: SpecResult | Spec,
+    decisions: Sequence[Decision],
+    assessments: Sequence[ControlAssessment],
+) -> bool:
+    """A universe is fair when it conditions on no bad variable and on every
+    common cause (D-6): leaving a common cause out can fake an effect.
+    """
+    used = conditioned_on(spec, decisions)  # type: ignore[arg-type]
+    bad = {a.variable for a in assessments if not a.keep}
+    common = {a.variable for a in assessments if a.role is CausalRole.CONFOUNDER}
+    return not (used & bad) and common <= used
 
 
 def variables_to_assess(decisions: Sequence[Decision]) -> list[str]:
