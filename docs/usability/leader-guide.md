@@ -7,7 +7,7 @@ Do one practice run with each of the two tools, on **set A** (`data/study_a.csv`
 A team member's own run is not a participant row. If you record one anyway, give it a `T` code (`T01`), write "team member" in `notes`, and report it apart from the participants.
 
 ## Multiverse Studio (5 minutes)
-1. Start the app: double-click **Multiverse Studio.exe** (or the desktop shortcut). From the source code, run `python -m multiverse_studio`. The welcome screen opens.
+1. Start the app: double-click **Multiverse Studio.exe** (or the desktop shortcut). **Use version 1.1.0** (the release, or `git checkout v1.1.0` before `python -m multiverse_studio`): from 1.2 the fairness step asks a fourth question, and answering it correctly for set A leaves out ways 1 and 3, so the key below would not hold. The welcome screen opens.
 2. **Your data:** click **Upload** and choose `study_a.csv`. It says 196 rows.
 3. **Your question:** *What do you want to explain?* → **grade**. *What might affect it?* → **sleep_hours**. Leave Blind mode on.
 4. **Analysis choices:** under *Extreme values*, click **Drop beyond 1.5 IQR** to untick it. The big number says **4 analyses**. Press **Use these choices**.

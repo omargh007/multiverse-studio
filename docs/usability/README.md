@@ -45,7 +45,7 @@ Fill P01 to P04 in order. A fifth to eighth person repeat that order as P05 to P
 
 ## Before the first session
 1. Turn on Excel's regression tool once: **File > Options > Add-ins**, choose *Excel Add-ins* next to **Manage**, press **Go**, tick **Analysis ToolPak**. A **Data Analysis** button appears on the **Data** tab.
-2. Check the app starts: `python -m multiverse_studio`.
+2. Check the app starts and is **version 1.1.0** (shown under its name, top left): see the leader guide, step 1.
 3. Do one full practice run yourself with both tools (`leader-guide.md` walks through each), following the help sheets word for word. Fix a sheet if anything on screen differs. Don't record it.
 5. **Ethics:** not required. The instructor told the team that this small course project needs no ethics approval (recorded 8 December 2026). Every participant still signs the consent form.
 6. Fill in the names, email and withdrawal date in `consent.md` and print the sheets.
