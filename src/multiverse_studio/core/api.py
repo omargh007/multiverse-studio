@@ -24,6 +24,8 @@ from .choices import (
     control_candidates,
     controls_decision,
     level_decision,
+    moderator_candidates,
+    moderator_decision,
     suggest_decisions,
     validate_question,
 )
@@ -76,6 +78,8 @@ __all__ = [
     "iter_multiverse",
     "level_decision",
     "lock_plan",
+    "moderator_candidates",
+    "moderator_decision",
     "mark_validity",
     "option_effects",
     "methods_paragraph",

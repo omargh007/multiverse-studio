@@ -1,0 +1,868 @@
+{
+  "format": "multiverse-studio-session",
+  "version": 1,
+  "data_path": "examples/data/fertility_prepared.csv",
+  "profile": {
+    "n_rows": 502,
+    "columns": [
+      {
+        "name": "worker",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 502,
+        "skewness": 0.0,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "religiosity",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 25,
+        "skewness": -0.37454123021639235,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F1_NMO1",
+        "kind": "binary",
+        "n_missing": 199,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F2_NMO1",
+        "kind": "binary",
+        "n_missing": 144,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F3_NMO1",
+        "kind": "binary",
+        "n_missing": 191,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F4_NMO1",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F5_NMO1",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F1_NMO2",
+        "kind": "binary",
+        "n_missing": 248,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F2_NMO2",
+        "kind": "binary",
+        "n_missing": 207,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F3_NMO2",
+        "kind": "binary",
+        "n_missing": 256,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F4_NMO2",
+        "kind": "binary",
+        "n_missing": 95,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F5_NMO2",
+        "kind": "binary",
+        "n_missing": 95,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F1_NMO3",
+        "kind": "binary",
+        "n_missing": 223,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F2_NMO3",
+        "kind": "binary",
+        "n_missing": 173,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F3_NMO3",
+        "kind": "binary",
+        "n_missing": 226,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F4_NMO3",
+        "kind": "binary",
+        "n_missing": 30,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "fertility_F5_NMO3",
+        "kind": "binary",
+        "n_missing": 30,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "status_R1",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "status_R2",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "status_R3",
+        "kind": "categorical",
+        "n_missing": 0,
+        "n_unique": 3,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "keep_computed_25_35",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "keep_reported_25_35",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "keep_certain",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      }
+    ]
+  },
+  "y": "religiosity",
+  "x": "fertility_F1_NMO1",
+  "family": "linear",
+  "decisions": [
+    {
+      "id": "cycle",
+      "kind": "subset",
+      "label": "Cycle length",
+      "explanation": "",
+      "options": [
+        {
+          "id": "none",
+          "label": "Any cycle length",
+          "params": {
+            "column": null
+          }
+        },
+        {
+          "id": "computed",
+          "label": "Computed length 25-35",
+          "params": {
+            "column": "keep_computed_25_35",
+            "value": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "certainty",
+      "kind": "subset",
+      "label": "Sure of the dates",
+      "explanation": "",
+      "options": [
+        {
+          "id": "all",
+          "label": "Everyone",
+          "params": {
+            "column": null
+          }
+        },
+        {
+          "id": "sure",
+          "label": "Sure of both dates",
+          "params": {
+            "column": "keep_certain",
+            "value": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "level_x",
+      "kind": "transform",
+      "label": "Which fertility_F1_NMO1 counts",
+      "explanation": "fertility_F1_NMO1 holds two words. The effect describes high compared with low.",
+      "options": [
+        {
+          "id": "fertility_F1_NMO1=high",
+          "label": "high compared with low",
+          "params": {
+            "column": "fertility_F1_NMO1",
+            "fn": "is",
+            "value": "high",
+            "other": "low"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moderator",
+      "kind": "interaction",
+      "label": "relationship status (partnered rather than single)",
+      "explanation": "",
+      "options": [
+        {
+          "id": "R1",
+          "label": "Rule R1",
+          "params": {
+            "column": "status_R1",
+            "value": "partnered",
+            "other": "single"
+          }
+        },
+        {
+          "id": "R2",
+          "label": "Rule R2",
+          "params": {
+            "column": "status_R2",
+            "value": "partnered",
+            "other": "single"
+          }
+        },
+        {
+          "id": "R3",
+          "label": "Rule R3",
+          "params": {
+            "column": "status_R3",
+            "value": "partnered",
+            "other": "single"
+          }
+        }
+      ]
+    }
+  ],
+  "guardrails": {
+    "keep_computed_25_35": {
+      "happens_before_x": true,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false,
+      "could_affect_y": false
+    },
+    "keep_certain": {
+      "happens_before_x": true,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false,
+      "could_affect_y": false
+    },
+    "status_R1": {
+      "happens_before_x": true,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": null
+    },
+    "status_R2": {
+      "happens_before_x": true,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": null
+    },
+    "status_R3": {
+      "happens_before_x": true,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": null
+    }
+  },
+  "assessments": [
+    {
+      "variable": "keep_computed_25_35",
+      "role": "neutral",
+      "keep": true,
+      "reason": "keep_computed_25_35 is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "keep_certain",
+      "role": "neutral",
+      "keep": true,
+      "reason": "keep_certain is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "status_R1",
+      "role": "unknown",
+      "keep": true,
+      "reason": "Not sure about status_R1: it is kept, but the result should be read with care."
+    },
+    {
+      "variable": "status_R2",
+      "role": "unknown",
+      "keep": true,
+      "reason": "Not sure about status_R2: it is kept, but the result should be read with care."
+    },
+    {
+      "variable": "status_R3",
+      "role": "unknown",
+      "keep": true,
+      "reason": "Not sure about status_R3: it is kept, but the result should be read with care."
+    }
+  ],
+  "seed": 20261207,
+  "alpha": 0.05,
+  "max_specs": 1000,
+  "sample_if_over": true,
+  "n_permutations": 500,
+  "blind": {
+    "plan": {
+      "plan_version": 1,
+      "data_file": "fertility_prepared.csv",
+      "data_sha256": "7aec28a1c83cdd5d4785a6a2cdb545c1c9903aca7ea794997320d5fd5e1418a4",
+      "y": "religiosity",
+      "x": "fertility_F1_NMO1",
+      "family": "linear",
+      "decisions": [
+        {
+          "id": "cycle",
+          "kind": "subset",
+          "label": "Cycle length",
+          "explanation": "",
+          "options": [
+            {
+              "id": "none",
+              "label": "Any cycle length",
+              "params": {
+                "column": null
+              }
+            },
+            {
+              "id": "computed",
+              "label": "Computed length 25-35",
+              "params": {
+                "column": "keep_computed_25_35",
+                "value": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "certainty",
+          "kind": "subset",
+          "label": "Sure of the dates",
+          "explanation": "",
+          "options": [
+            {
+              "id": "all",
+              "label": "Everyone",
+              "params": {
+                "column": null
+              }
+            },
+            {
+              "id": "sure",
+              "label": "Sure of both dates",
+              "params": {
+                "column": "keep_certain",
+                "value": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "level_x",
+          "kind": "transform",
+          "label": "Which fertility_F1_NMO1 counts",
+          "explanation": "fertility_F1_NMO1 holds two words. The effect describes high compared with low.",
+          "options": [
+            {
+              "id": "fertility_F1_NMO1=high",
+              "label": "high compared with low",
+              "params": {
+                "column": "fertility_F1_NMO1",
+                "fn": "is",
+                "value": "high",
+                "other": "low"
+              }
+            }
+          ]
+        },
+        {
+          "id": "moderator",
+          "kind": "interaction",
+          "label": "relationship status (partnered rather than single)",
+          "explanation": "",
+          "options": [
+            {
+              "id": "R1",
+              "label": "Rule R1",
+              "params": {
+                "column": "status_R1",
+                "value": "partnered",
+                "other": "single"
+              }
+            },
+            {
+              "id": "R2",
+              "label": "Rule R2",
+              "params": {
+                "column": "status_R2",
+                "value": "partnered",
+                "other": "single"
+              }
+            },
+            {
+              "id": "R3",
+              "label": "Rule R3",
+              "params": {
+                "column": "status_R3",
+                "value": "partnered",
+                "other": "single"
+              }
+            }
+          ]
+        }
+      ],
+      "guardrails": {
+        "keep_certain": {
+          "happens_before_x": true,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false,
+          "could_affect_y": false
+        },
+        "keep_computed_25_35": {
+          "happens_before_x": true,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false,
+          "could_affect_y": false
+        },
+        "status_R1": {
+          "happens_before_x": true,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": null
+        },
+        "status_R2": {
+          "happens_before_x": true,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": null
+        },
+        "status_R3": {
+          "happens_before_x": true,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": null
+        }
+      },
+      "seed": 20261207,
+      "alpha": 0.05,
+      "max_specs": 1000,
+      "sample_if_over": true,
+      "n_permutations": 500
+    },
+    "sha256": "1ff99a6cdccab42c244e952e9cae0b31cd5697736063e65413c60bb17ee8f8d4",
+    "locked_at": "2026-12-12T13:47:24+00:00"
+  },
+  "specs": [
+    {
+      "id": 0,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      }
+    },
+    {
+      "id": 1,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      }
+    },
+    {
+      "id": 2,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      }
+    },
+    {
+      "id": 3,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      }
+    },
+    {
+      "id": 4,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      }
+    },
+    {
+      "id": 5,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      }
+    },
+    {
+      "id": 6,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      }
+    },
+    {
+      "id": 7,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      }
+    },
+    {
+      "id": 8,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      }
+    },
+    {
+      "id": 9,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      }
+    },
+    {
+      "id": 10,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      }
+    },
+    {
+      "id": 11,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      }
+    }
+  ],
+  "results": [
+    {
+      "spec_id": 0,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      },
+      "estimate": 2.0446513499184276,
+      "std_error": 0.713773862498276,
+      "p_value": 0.004471558527830285,
+      "ci_low": 0.6399945889044703,
+      "ci_high": 3.449308110932385,
+      "n_obs": 303,
+      "error": null,
+      "valid": true,
+      "analysis_key": "e369d4078b479da3",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 1,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      },
+      "estimate": 1.852170665076044,
+      "std_error": 0.7724679529581887,
+      "p_value": 0.017110117510948708,
+      "ci_low": 0.33200806204720035,
+      "ci_high": 3.372333268104888,
+      "n_obs": 303,
+      "error": null,
+      "valid": true,
+      "analysis_key": "909c705c2efc8404",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 2,
+      "choices": {
+        "cycle": "none",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      },
+      "estimate": 2.4321163471901874,
+      "std_error": 0.8283876445052882,
+      "p_value": 0.0036734332528393374,
+      "ci_low": 0.7996468125001672,
+      "ci_high": 4.064585881880207,
+      "n_obs": 227,
+      "error": null,
+      "valid": true,
+      "analysis_key": "783cd410f0527b09",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 3,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      },
+      "estimate": 2.3054313840740606,
+      "std_error": 0.8659430306069441,
+      "p_value": 0.008391380113245634,
+      "ci_low": 0.5978815921381251,
+      "ci_high": 4.012981176009996,
+      "n_obs": 204,
+      "error": null,
+      "valid": true,
+      "analysis_key": "edcb70ae64fc616a",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 4,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      },
+      "estimate": 1.7595821087834072,
+      "std_error": 0.9781554907395631,
+      "p_value": 0.07354571242845906,
+      "ci_low": -0.1692390095327101,
+      "ci_high": 3.688403227099524,
+      "n_obs": 204,
+      "error": null,
+      "valid": true,
+      "analysis_key": "20ba41f60dcc0781",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 5,
+      "choices": {
+        "cycle": "none",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      },
+      "estimate": 2.5827743241539105,
+      "std_error": 1.0452672314969482,
+      "p_value": 0.014634867859141266,
+      "ci_low": 0.5168459089549313,
+      "ci_high": 4.64870273935289,
+      "n_obs": 149,
+      "error": null,
+      "valid": true,
+      "analysis_key": "0386b6cd9f2ea3ed",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 6,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      },
+      "estimate": 2.2650977863772104,
+      "std_error": 0.7637813904221362,
+      "p_value": 0.0033058652657671096,
+      "ci_low": 0.7610030368139804,
+      "ci_high": 3.7691925359404403,
+      "n_obs": 260,
+      "error": null,
+      "valid": true,
+      "analysis_key": "4bc7fde5b2020fa7",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 7,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      },
+      "estimate": 1.9778567837396144,
+      "std_error": 0.8236371358276048,
+      "p_value": 0.01704748569757238,
+      "ci_low": 0.35588967760351675,
+      "ci_high": 3.599823889875712,
+      "n_obs": 260,
+      "error": null,
+      "valid": true,
+      "analysis_key": "d252ccedf18eab51",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 8,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "all",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      },
+      "estimate": 2.6687052899839006,
+      "std_error": 0.8914451468537659,
+      "p_value": 0.0031248454776232784,
+      "ci_low": 0.9102449800128809,
+      "ci_high": 4.42716559995492,
+      "n_obs": 193,
+      "error": null,
+      "valid": true,
+      "analysis_key": "6447c0966b7474b8",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 9,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R1"
+      },
+      "estimate": 2.290744374671102,
+      "std_error": 0.9078096860205053,
+      "p_value": 0.01249398674393332,
+      "ci_low": 0.499358588352917,
+      "ci_high": 4.082130160989287,
+      "n_obs": 183,
+      "error": null,
+      "valid": true,
+      "analysis_key": "b4fb837c6e38a142",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 10,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R2"
+      },
+      "estimate": 1.9607742841936817,
+      "std_error": 1.0151063773784001,
+      "p_value": 0.05498887569475396,
+      "ci_low": -0.0423406462142486,
+      "ci_high": 3.963889214601612,
+      "n_obs": 183,
+      "error": null,
+      "valid": true,
+      "analysis_key": "a373cdb4332970a7",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 11,
+      "choices": {
+        "cycle": "computed",
+        "certainty": "sure",
+        "level_x": "fertility_F1_NMO1=high",
+        "moderator": "R3"
+      },
+      "estimate": 2.7239529914510174,
+      "std_error": 1.0998884493975998,
+      "p_value": 0.014559756752722416,
+      "ci_low": 0.5477967564227222,
+      "ci_high": 4.900109226479312,
+      "n_obs": 133,
+      "error": null,
+      "valid": true,
+      "analysis_key": "2f0e0da3b6f4ba1f",
+      "repeat_of": null
+    }
+  ],
+  "verdict": {
+    "n_specs": 12,
+    "n_ok": 12,
+    "n_valid": 12,
+    "median_estimate": 2.2779210805241563,
+    "share_same_sign": 1.0,
+    "share_significant": 0.8333333333333334,
+    "alpha": 0.05,
+    "permutation_p": 0.007984031936127744,
+    "label": "consistent",
+    "explanation": "10 of 12 analyses (83%) find a significant positive effect (median +2.28); 100% point in the same direction. A pattern this strong is unlikely to arise by chance (p = 0.008). The result is consistent across reasonable analyses.",
+    "n_repeats": 0
+  },
+  "reported_estimate": null,
+  "cherry_pick": null,
+  "notes": "",
+  "data_sha256": "7aec28a1c83cdd5d4785a6a2cdb545c1c9903aca7ea794997320d5fd5e1418a4"
+}

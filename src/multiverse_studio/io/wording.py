@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..core import api
-from ..core.types import Session
+from ..core.types import DecisionKind, Session
 
 
 def unchecked(session: Session) -> list[str]:
@@ -51,8 +51,27 @@ def interval_words(alpha: float) -> str:
     return f"{(1 - alpha) * 100:g}% interval"
 
 
+def depends_on(session: Session) -> str | None:
+    """With a moderator (D-20): "when g = b rather than a", "for each one-unit increase in w"."""
+    d = next((d for d in session.decisions if d.kind is DecisionKind.INTERACTION), None)
+    if d is None:
+        return None
+    if len(d.options) > 1:  # several codings of the same column, as in a case study
+        return f"with {d.label}"
+    p = d.options[0].params
+    if "value" in p:
+        return f"when {p['column']} = {p['value']} rather than {p['other']}"
+    return f"for each one-unit increase in {p['column']}"
+
+
 def unit_words(session: Session) -> str:
     """What one effect number means, naming the compared words when there are any."""
+    if how := depends_on(session):
+        return f"how much the effect grows {how}; the effect is the {_effect_unit(session)}"
+    return _effect_unit(session)
+
+
+def _effect_unit(session: Session) -> str:
     levels = {d.id: d.options[0].params for d in session.decisions if d.id.startswith("level_")}
     y = session.y
     if p := levels.get("level_y"):

@@ -30,6 +30,7 @@ from .export_json import environment_info
 from .wording import (
     ROLE_WORDS,
     VERDICT_WORDS,
+    depends_on,
     fair_word,
     honest,
     importance_sentence,
@@ -125,7 +126,10 @@ def _summary(page: _TextPages, s: Session) -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     page.write("Multiverse Studio report", muted=True)
-    page.write(f"Does {s.x} affect {s.y}?", size=20, bold=True)
+    question = f"Does {s.x} affect {s.y}?"
+    if how := depends_on(s):
+        question = f"Does the effect of {s.x} on {s.y} change {how}?"
+    page.write(question, size=20, bold=True)
     data = Path(s.data_path).name if s.data_path else "not recorded"
     rows = f" ({s.profile.n_rows:,} rows)" if s.profile else ""
     page.write(
@@ -204,7 +208,7 @@ def _curve_page(s: Session) -> Figure:
         s.decisions,
         alpha=s.alpha,
         reported_estimate=s.reported_estimate,
-        y_label=f"Effect on {short(s.y)}",
+        y_label="Change in the effect" if depends_on(s) else f"Effect on {short(s.y)}",
         figsize=LANDSCAPE,
     )
     gridspec = fig.axes[0].get_gridspec()

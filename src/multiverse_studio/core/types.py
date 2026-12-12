@@ -70,6 +70,7 @@ class DecisionKind(str, Enum):
     SUBSET = "subset"  # which rows (people) to include
     TRANSFORM = "transform"  # how to measure X or Y (raw / log / z-score)
     MISSING = "missing"  # how to handle missing values
+    INTERACTION = "interaction"  # whether the effect of X depends on another column (D-20)
 
 
 @dataclass(frozen=True)

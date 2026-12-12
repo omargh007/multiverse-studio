@@ -639,3 +639,43 @@ def test_fourth_question_marks_a_common_cause(wb):
     assert wb.answer_word("study_hours", 3) == "Yes"
     assert wb.assessment("study_hours").role.value == "confounder"
     assert 0 < wb.fair_count()[0] < everything
+
+
+def test_moderator_question_changes_what_is_estimated(wb, tmp_path):
+    """D-20: the optional "does the effect depend on ...?" in the question step."""
+    wb.load_example("real_effect")
+    wb.set_question("grade", "sleep_hours")
+    assert "has_job" in wb.moderator_options() and wb.moderator_column is None
+    first = wb.suggested[0]
+    wb.set_ticked(first.id, [first.options[0].id])
+    wb.set_moderator("has_job")
+    assert wb.ticked[first.id][first.options[1].id] is False  # the user's ticks are kept
+    ids = [d.id for d in wb.suggested]
+    assert "moderator" in ids and "subset_has_job" not in ids  # one group: nothing to compare
+    assert wb.suggested[-1].options[0].params == {
+        "column": "has_job",
+        "value": "yes",
+        "other": "no",
+    }
+    assert wb.confirm_choices() and "has_job" in wb.variables()
+    assert "grows when has_job = yes rather than no" in unit_words(wb.session)
+    wb.set_moderator("study_hours")  # a number: per one-unit increase
+    assert wb.suggested[-1].options[0].params == {"column": "study_hours"}
+    wb.set_moderator(None)
+    assert "moderator" not in [d.id for d in wb.suggested]
+    wb.set_moderator("tiredness")
+    wb.set_question("grade", "study_hours")  # a new question starts without one
+    assert wb.moderator_column is None
+
+
+def test_reopened_analysis_keeps_its_moderator(wb, tmp_path):
+    wb.load_example("real_effect")
+    wb.set_question("grade", "sleep_hours")
+    wb.set_moderator("study_hours")
+    wb.set_limit(20)
+    wb.set_run_options(0, 0.05, 1)
+    assert wb.confirm_choices() and wb.confirm_fairness()
+    run_to_end(wb)
+    other = Workbench(data_dir=tmp_path)
+    assert other.load_session_file("plan.msession", wb.session_text().encode("utf-8"))
+    assert other.moderator_column == "study_hours" and other.plan_matches() is True

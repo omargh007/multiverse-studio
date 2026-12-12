@@ -29,6 +29,7 @@ from ..core.types import (
     ControlAssessment,
     DataProfile,
     Decision,
+    DecisionKind,
     GuardrailAnswers,
     Session,
     SpecResult,
@@ -114,6 +115,7 @@ class Workbench:
     suggested: list[Decision] = field(default_factory=list)
     ticked: dict[str, dict[str, bool]] = field(default_factory=dict)
     picks: dict[str, str] = field(default_factory=dict)
+    moderator_column: str | None = None  # "does the effect depend on ...?" (D-20)
     """Column -> the word the user chose to count as 1, kept when the question changes."""
     answers: dict[tuple[str, str], dict[str, GuardrailAnswers]] = field(default_factory=dict)
     """(Y, X) -> fairness answers given for that question, for when the user comes back."""
@@ -147,6 +149,7 @@ class Workbench:
             n_permutations=DEFAULT_PERMUTATIONS,
         )
         self.suggested, self.ticked, self.picks, self.answers = [], {}, {}, {}
+        self.moderator_column = None
         self.results_seen = False
         self.data_sha256 = file_sha256(path) if path else None
         self.results_unchecked = False
@@ -225,6 +228,9 @@ class Workbench:
         self.session = s
         self.suggested = list(s.decisions)
         self.ticked = {d.id: {o.id: True for o in d.options} for d in s.decisions}
+        self.moderator_column = next(
+            (d.options[0].params["column"] for d in s.decisions if d.id == "moderator"), None
+        )
         self.choices_confirmed = self.fairness_confirmed = True
         self.blind_mode = s.blind is not None
         self.results_seen = bool(s.results)
@@ -315,6 +321,7 @@ class Workbench:
         self.invalidate_plan("question")
         self._switch_answers(y, x)
         s.y, s.x, s.family = y, x, None
+        self.moderator_column = None
         if y and x:
             try:
                 api.validate_question(s.profile, y, x)
@@ -382,9 +389,40 @@ class Workbench:
     def ensure_suggestions(self) -> None:
         s = self.session
         if not self.suggested and s.family is not None:
-            suggested = api.suggest_decisions(s.profile, s.y, s.x, self.df)
-            self.suggested = [self._with_pick(d) for d in suggested]
+            self.suggested = self._suggest()
             self.ticked = {d.id: {o.id: True for o in d.options} for d in self.suggested}
+
+    def _suggest(self, controls: list[str] | None = None) -> list[Decision]:
+        """The suggested choices, with the moderator's question when one is chosen."""
+        s = self.session
+        out = api.suggest_decisions(s.profile, s.y, s.x, self.df, controls=controls)
+        out = [self._with_pick(d) for d in out]
+        z = self.moderator_column
+        if z is None:
+            return out
+        # one group of the moderator alone leaves no difference to estimate
+        out = [d for d in out if not (d.kind is DecisionKind.SUBSET and d.id == f"subset_{z}")]
+        words = sorted(as_words(self.df[z].dropna()).unique())
+        numbers = s.profile.column(z).kind is not ColumnKind.BINARY or set(words) <= {"0", "1"}
+        if numbers:
+            return [*out, api.moderator_decision(z)]
+        return [*out, api.moderator_decision(z, words[-1], words[0])]  # D-9 default
+
+    def moderator_options(self) -> list[str]:
+        s = self.session
+        if s.family is None:
+            return []
+        return api.moderator_candidates(s.profile, s.y, s.x, self.df)
+
+    def set_moderator(self, column: str | None) -> None:
+        """Ask whether the effect of X depends on ``column`` (None: it is not asked).
+
+        Asked with the analysis choices; ticks on the other choices are kept.
+        """
+        if column == self.moderator_column:
+            return
+        self.moderator_column = column
+        self._rebuild(self.control_columns(), reset="moderator")
 
     def level_choices(self) -> list[Decision]:
         """The "which word counts as 1" choices for the current question."""
@@ -436,14 +474,16 @@ class Workbench:
         columns = list(dict.fromkeys(columns))
         if columns == self.control_columns():
             return
-        s = self.session
-        new = api.suggest_decisions(s.profile, s.y, s.x, self.df, controls=columns)
-        new = [self._with_pick(d) for d in new]
+        self._rebuild(columns, reset="controls")
+
+    def _rebuild(self, columns: list[str], reset: str) -> None:
+        """New suggestions; ticks kept except on decision ``reset``, which starts all ticked."""
+        new = self._suggest(controls=columns)
         old_ids = {d.id: {o.id for o in d.options} for d in self.suggested}
         ticked = {}
         for d in new:
             ids = {o.id for o in d.options}
-            if d.id != "controls" and old_ids.get(d.id) == ids and d.id in self.ticked:
+            if d.id != reset and old_ids.get(d.id) == ids and d.id in self.ticked:
                 ticked[d.id] = dict(self.ticked[d.id])
             else:
                 ticked[d.id] = {o.id: True for o in d.options}

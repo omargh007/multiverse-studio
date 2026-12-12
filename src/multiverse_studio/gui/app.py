@@ -40,6 +40,7 @@ from multiverse_studio.gui.theme import BLOCKS, TEXT_SIZES, css, live_tokens, to
 from multiverse_studio.io.wording import (
     ROLE_WORDS,
     VERDICT_WORDS,
+    depends_on,
     fair_word,
     honest,
     importance_sentence,
@@ -287,9 +288,11 @@ def summary(wb: Workbench, bid: str) -> str:
                 text += f"<br>Effect of {esc(d.options[0].label)}."
             else:
                 text += f"<br>Explaining {esc(p['column'])} = {esc(p['value'])}."
+        if wb.moderator_column:
+            text += f"<br>How the effect changes with <b>{esc(wb.moderator_column)}</b>."
         return text
     if bid == "choices":
-        n = sum(not d.id.startswith("level_") for d in s.decisions)
+        n = sum(not d.id.startswith("level_") and d.id != "moderator" for d in s.decisions)
         total = wb.n_total()
         sample = f", a sample of {s.max_specs:,}" if total > s.max_specs else ""
         return f"{n} choice{'s' if n != 1 else ''} → {total:,} analyses{sample}"
@@ -428,6 +431,38 @@ def question_editor(wb: Workbench) -> None:
     )
 
 
+def moderator_picker(wb: Workbench) -> None:
+    """Optional: whether the effect of X differs with another column (an interaction, D-20)."""
+    columns = wb.moderator_options()
+    if not columns:
+        return
+    s, key = wb.session, f"moderator_{wb.revision}"
+    with st.expander(
+        "Does the effect depend on something else? (optional)",
+        expanded=wb.moderator_column is not None,
+    ):
+        st.selectbox(
+            "Column the effect may depend on  ·  interaction",
+            [None, *columns],
+            index=[None, *columns].index(wb.moderator_column),
+            format_func=lambda c: "No, one effect for everyone" if c is None else c,
+            key=key,
+            on_change=lambda: wb.set_moderator(st.session_state[key]),
+            help='Pick a column to test a claim such as "the effect is larger for women". '
+            "Each analysis then reports how much the effect changes with that column, "
+            "not the effect itself.",
+        )
+        d = next((d for d in wb.suggested if d.id == "moderator"), None)
+        if d is not None:
+            p = d.options[0].params
+            how = (
+                f"when {p['column']} = {p['value']} rather than {p['other']}"
+                if "value" in p
+                else f"for each one-unit increase in {p['column']}"
+            )
+            st.caption(f"Each analysis reports how much the effect of {s.x} on {s.y} grows {how}.")
+
+
 def level_picker(wb: Workbench, d) -> None:
     """For a column holding two values that need naming: which one the effect is about."""
     p = d.options[0].params
@@ -506,7 +541,8 @@ def choices_editor(wb: Workbench) -> None:
         "Tick every option a careful researcher could defend. We run every combination and check "
         "whether the answer stays the same. Suggestions come from your data; you decide."
     )
-    choices = [d for d in wb.suggested if not d.id.startswith("level_")]
+    moderator_picker(wb)
+    choices = [d for d in wb.suggested if not d.id.startswith("level_") and d.id != "moderator"]
     if not choices:
         callout(
             "info",
@@ -988,6 +1024,9 @@ def results_view(wb: Workbench) -> None:
         if v.permutation_p < 0.05
         else " Chance alone could produce a pattern like this."
     )
+    claim = f"effect of <b>{esc(s.x)}</b> on <b>{esc(s.y)}</b>"
+    if how := depends_on(s):
+        claim = f"change in the {claim} {esc(how)}"
     explain = (
         f"The typical analysis finds {v.median_estimate:+.3g} ({esc(unit)}). "
         f"{same:,} of {v.n_valid:,} point the same way, and {n_sig:,} "
@@ -1005,7 +1044,7 @@ def results_view(wb: Workbench) -> None:
         f'<div style="display:flex;gap:16px;align-items:baseline;margin-top:10px;flex-wrap:wrap">'
         f'<span class="ms-verdict-share">{v.share_significant:.0%}</span>'
         f'<span style="font-size:15px;max-width:62ch">of the {v.n_valid:,} {fair_word(s)}analyses find a '
-        f"significant {direction} effect of <b>{esc(s.x)}</b> on <b>{esc(s.y)}</b>.</span></div>"
+        f"significant {direction} {claim}.</span></div>"
         f'<p style="margin:8px 0 0;max-width:72ch;color:{t["text"]};font-size:14.5px;line-height:1.5">{explain}</p>'
         f'<dl class="ms-facts">'
         f"<div><dt>Typical effect · median</dt><dd>{v.median_estimate:+.3g}</dd></div>"
@@ -1191,7 +1230,7 @@ def curve_specs(wb: Workbench, show_invalid: bool, dark: bool) -> tuple[dict, di
             show_invalid=show_invalid,
             reported_estimate=s.reported_estimate,
             dark=dark,
-            y_label=f"Effect on {s.y}",
+            y_label="Change in the effect" if depends_on(s) else f"Effect on {s.y}",
         )
     )
     panel = charts.choices_chart(

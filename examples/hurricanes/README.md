@@ -75,10 +75,22 @@ Simonsohn et al. report 37 of 1,728 analyses significant, a median of 1.56 addit
 
 ## Differences from the published analyses
 - The main analysis is linear on log(deaths + 1). The original study used a negative binomial model; since version 1.1 the app has one, and we report it below as a second look, not as the main result.
-- **No interaction terms.** Jung et al.'s claim rests on femininity interacting with damage. This study does not test that interaction, so it cannot refute it.
+- Jung et al.'s claim rests on femininity interacting with damage. `interaction.py` tests it (below).
 - No year or period terms, and no storm category.
 - The costliest storms are ranked by the data's own damage column (Katrina, Andrew, Sandy). The package's example drops Sandy, Andrew and Donna.
 - Two factor measures are two separate runs.
 
 ## Check
 All 96 estimates and p-values were refitted from `hurricanes.csv` with `statsmodels` alone, outside the app's code, and matched to within 1e-10.
+
+## Does the effect grow with damage? (`interaction.py`, since version 1.2)
+Jung et al. reported that feminine names were deadlier for storms with more damage. `interaction.py` adds "does the effect depend on damage?" (D-20) to the same 48 choices, with damage in millions of dollars (as in the original) or its logarithm, for the linear and the negative binomial model: 8 runs. The estimate is how much the effect of a name grows per unit of damage. `results/interaction_summary.md` has every run; `results/rating_by_damage_negbin.*` holds the run with the original model and damage measure.
+
+```bash
+python examples/hurricanes/interaction.py    # after case.py, about ten minutes
+```
+
+- **No run supports the claim.** All 8 are fragile. The direction is the claimed one (a feminine name deadlier with more damage) in almost every analysis, but few are significant.
+- **Damage in dollars:** 4 of the 112 distinct analyses are significant (p = 0.027 to 0.041), all with the negative binomial model, and all 4 drop the two deadliest storms (Katrina and Audrey), as Jung et al. did. Choosing storms by their deaths selects on the outcome, so the app leaves those analyses out; none of the fair ones is significant.
+- **log(damage):** 1 of 112 is significant (female or male name, negative binomial, every storm kept), a fair one. On its own it is what chance gives in a hundred analyses.
+

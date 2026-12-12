@@ -147,3 +147,49 @@ def test_summary_counts_match_the_analyses():
                 f"{(sig & (rows.estimate > 0)).sum()} | {(sig & (rows.estimate < 0)).sum()} |"
             )
             assert row in text, row
+
+
+def test_the_app_reproduces_the_published_interaction():
+    """D-20: through the app's own engine, the original choices give F(1,299) = 8.21,
+    p = .004, and 91 of the 210 data sets a significant interaction (as statsmodels above)."""
+    table = load_table(case.PREPARED)
+    significant = total = 0
+    for rule in case.FERTILITY:
+        for nmo in case.NEXT_PERIOD:
+            decisions = case.interaction_decisions(rule, nmo)
+            specs = api.build_specs(decisions)
+            x = f"fertility_{rule}_{nmo}"
+            results = api.run_multiverse(table, "religiosity", x, "linear", decisions, specs)
+            total += len(results)
+            significant += sum(r.ok and r.p_value < 0.05 for r in results)
+            if (rule, nmo) == case.ORIGINAL:
+                (original,) = [
+                    r
+                    for r in results
+                    if r.choices
+                    == {
+                        "cycle": "none",
+                        "certainty": "all",
+                        "level_x": "fertility_F1_NMO1=high",
+                        "moderator": "R1",
+                    }
+                ]
+                assert original.n_obs == 303
+                assert (original.estimate / original.std_error) ** 2 == pytest.approx(
+                    8.21, abs=0.005
+                )
+                assert original.p_value == pytest.approx(0.004, abs=0.0005)
+    assert (significant, total) == (91, 210)
+
+
+def test_saved_interaction_run_verifies_and_matches_its_tables():
+    saved = load_session(case.RESULTS / "original_choices_interaction.msession")
+    assert api.verify_plan(saved, saved.blind), "the plan or the data file changed"
+    assert saved.decisions == case.interaction_decisions(*case.ORIGINAL)
+    every = pd.read_csv(case.RESULTS / "interaction_analyses.csv")
+    runs = pd.read_csv(case.RESULTS / "interaction_runs.csv")
+    assert len(every) == 210 and len(runs) == 15 and (runs.repeats == 0).all()
+    assert (every.p_value < 0.05).sum() == 91
+    summary = (case.RESULTS / "interaction_summary.md").read_text(encoding="utf-8")
+    labels = " / ".join(str((runs.label == k).sum()) for k in ("consistent", "mixed", "fragile"))
+    assert f"| 210 | {every.estimate.median():+.3f} |" in summary and labels in summary
