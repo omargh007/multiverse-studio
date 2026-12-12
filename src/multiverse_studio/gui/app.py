@@ -44,6 +44,7 @@ from multiverse_studio.io.wording import (
     honest,
     importance_sentence,
     interval_words,
+    listed,
     unchecked,
     unchecked_sentence,
     unit_words,
@@ -293,16 +294,20 @@ def summary(wb: Workbench, bid: str) -> str:
         sample = f", a sample of {s.max_specs:,}" if total > s.max_specs else ""
         return f"{n} choice{'s' if n != 1 else ''} → {total:,} analyses{sample}"
     bad = [a for a in s.assessments if not a.keep]
+    common = [f"<b>{esc(a.variable)}</b>" for a in s.assessments if a.role is CausalRole.CONFOUNDER]
     fair, run_n = wb.fair_count()
     if not wb.variables():
         return "Nothing to check: every analysis is fair."
     missing = unchecked(s)
-    if bad:
+    if bad or common:
         names = ", ".join(
             f"<b>{esc(a.variable)}</b> ({esc(api.role_label(a, s.guardrails.get(a.variable)))})"
             for a in bad
         )
-        text = f"{names} left out. {fair:,} of {run_n:,} analyses "
+        text = f"{names} left out. " if bad else ""
+        if common:
+            text += f"{listed(common)} must be kept equal. "
+        text += f"{fair:,} of {run_n:,} analyses "
         text += "will count." if missing else "are fair."
     elif missing:
         text = f"{run_n:,} analyses will run."
@@ -585,7 +590,7 @@ def fairness_editor(wb: Workbench) -> None:
     t = st.session_state["_tokens"]
     st.caption(
         "Some things are not fair to keep equal, because doing so hides or fakes the effect. "
-        "Answer three quick questions for each. Not sure? Say so: we keep it and flag it."
+        "Answer four quick questions for each. Not sure? Say so: we keep it and flag it."
     )
     variables = wb.variables()
     if not variables:
@@ -594,7 +599,13 @@ def fairness_editor(wb: Workbench) -> None:
             "Nothing to check here.",
             "Your plan doesn't keep anything equal or look at sub-groups, so every analysis is fair.",
         )
-    questions = [f"Happens before {s.x}?", f"Could {s.x} cause it?", f"Could {s.y} cause it?"]
+    # same order as the fields of GuardrailAnswers
+    questions = [
+        f"Happens before {s.x}?",
+        f"Could {s.x} cause it?",
+        f"Could {s.y} cause it?",
+        f"Could it affect {s.y}?",
+    ]
     for var in variables:
         a = wb.assessment(var)
         kind, word = ROLE_CHIP[a.role] if a else ("warning", "Not answered: kept")
@@ -631,7 +642,7 @@ def fairness_editor(wb: Workbench) -> None:
             f"""<div style="display:grid;gap:12px;font-size:14px;line-height:1.45">
 <div><span class="ms-chip good">{icon("good", 13, t["good"])}Common cause: keep equal</span>
 <div class="ms-mono" style="margin:4px 0">study time → sleep, and study time → grade</div>
-<div class="ms-secondary">It affects both, so it can fake an effect. Keeping it equal makes the comparison fair.</div></div>
+<div class="ms-secondary">It affects both, so it can fake an effect. Analyses that don't keep it equal are left out.</div></div>
 <div><span class="ms-chip" style="background:{t["critical_soft"]};color:{t["critical"]}">{icon("critical", 13, t["critical"])}Mediator: don't keep equal</span>
 <div class="ms-mono" style="margin:4px 0">sleep → tiredness → grade</div>
 <div class="ms-secondary">It's the path the effect travels along. Blocking it hides part of the effect.</div></div>
@@ -1003,16 +1014,21 @@ def results_view(wb: Workbench) -> None:
         f"<div><dt>Could not be fitted</dt><dd>{v.n_specs - v.n_ok:,}</dd></div></dl></div>"
     )
     bad = [a for a in s.assessments if not a.keep]
+    common = [a.variable for a in s.assessments if a.role is CausalRole.CONFOUNDER]
     left_out = v.n_left_out
-    if bad and left_out:
+    if (bad or common) and left_out:
         names = ", ".join(
             f"{a.variable} ({api.role_label(a, s.guardrails.get(a.variable))})" for a in bad
         )
+        reasons = []
+        if bad:
+            reasons.append(f"kept {names} equal or grouped by it, which would distort the effect")
+        if common:
+            reasons.append(f"did not keep {listed(common)} equal, which can fake an effect")
         callout(
             "warning",
             f"{left_out:,} analyses left out as unfair.",
-            f"They kept {names} equal or grouped by it, which would distort the effect. They're "
-            "still shown as hollow dots on the chart.",
+            f"They {' or '.join(reasons)}. They're still shown as hollow dots on the chart.",
         )
     if v.n_repeats:
         callout(

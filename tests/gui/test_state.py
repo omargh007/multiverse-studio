@@ -627,3 +627,15 @@ def test_user_picks_columns_to_keep_equal(wb):
     assert not any(d.id == "controls" for d in wb.suggested)
     wb.set_control_columns(["study_hours"])
     assert wb.control_columns() == ["study_hours"]
+
+
+def test_fourth_question_marks_a_common_cause(wb):
+    wb.load_example("confounded")
+    wb.set_question("grade", "sleep_hours")
+    assert wb.confirm_choices()
+    everything = wb.fair_count()[0]
+    for j, word in enumerate(["Yes", "No", "No", "Yes"]):
+        wb.set_answer("study_hours", j, word)
+    assert wb.answer_word("study_hours", 3) == "Yes"
+    assert wb.assessment("study_hours").role.value == "confounder"
+    assert 0 < wb.fair_count()[0] < everything

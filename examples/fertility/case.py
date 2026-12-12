@@ -138,15 +138,17 @@ def decisions(rule: str, nmo: str, group: str) -> list[Decision]:
 
 
 def fairness_answers(plan: list[Decision]) -> dict[str, GuardrailAnswers]:
-    """(happens before fertility, caused by fertility, caused by religiosity)."""
+    """(happens before fertility, caused by fertility, caused by religiosity,
+    affects religiosity)."""
     out = {}
     for variable in api.variables_to_assess(plan):
         if variable.startswith("status_"):
             # religiosity may well influence whether someone is in a relationship
             out[variable] = GuardrailAnswers(True, False, None)
         else:
-            # cycle length and sureness about dates are not caused by either
-            out[variable] = GuardrailAnswers(True, False, False)
+            # cycle length and sureness about dates are not caused by either,
+            # and do not change how religious someone is
+            out[variable] = GuardrailAnswers(True, False, False, False)
     return out
 
 

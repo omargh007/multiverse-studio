@@ -33,14 +33,16 @@ SCREENSHOT = "docs/screenshots/paper-results.png"
 
 
 def answers(variable: str, scenario: str) -> GuardrailAnswers:
-    """The true answers, read from core/simulate.py: (before X, caused by X, caused by Y)."""
+    """The true answers, read from core/simulate.py:
+    (before X, caused by X, caused by Y, affects Y)."""
     if variable == "tiredness":
         if scenario == "mediated":
-            return GuardrailAnswers(False, True, False)
-        return GuardrailAnswers(False, False, False)
+            return GuardrailAnswers(False, True, False, True)
+        return GuardrailAnswers(False, False, False, False)
     if variable == "scholarship":
-        return GuardrailAnswers(False, True, True)
-    return GuardrailAnswers(True, False, False)  # study_hours, has_job, year
+        return GuardrailAnswers(False, True, True, False)
+    # study time and a job affect the grade in every scenario; the year does not
+    return GuardrailAnswers(True, False, False, variable != "year")
 
 
 def one_run(scenario: str, seed: int) -> list[dict]:

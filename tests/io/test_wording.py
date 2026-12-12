@@ -25,3 +25,14 @@ def test_zero_one_factor_without_words_reads_as_a_comparison():
 
 def test_number_factor_keeps_one_unit_wording():
     assert unit_words(_session(9)) == "change in bwt for each one-unit increase in smoke"
+
+
+def test_listed():
+    from multiverse_studio.io.wording import listed
+
+    assert [listed(x) for x in ([], ["a"], ["a", "b"], ["a", "b", "c"])] == [
+        "",
+        "a",
+        "a and b",
+        "a, b and c",
+    ]

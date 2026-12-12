@@ -312,7 +312,8 @@ def _details(page: _TextPages, s: Session) -> None:
             page.write(
                 f"Happens before {s.x}: {ANSWERS[answers.happens_before_x]}. "
                 f"Could {s.x} cause it: {ANSWERS[answers.could_be_caused_by_x]}. "
-                f"Could {s.y} cause it: {ANSWERS[answers.could_be_caused_by_y]}.",
+                f"Could {s.y} cause it: {ANSWERS[answers.could_be_caused_by_y]}. "
+                f"Could it affect {s.y}: {ANSWERS[answers.could_affect_y]}.",
                 muted=True,
                 gap=0,
             )

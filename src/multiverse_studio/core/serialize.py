@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from typing import Any
 
+from .guardrails import assess_control
 from .types import (
     BlindLock,
     CausalRole,
@@ -54,7 +55,9 @@ def decision_from_dict(data: dict[str, Any]) -> Decision:
 
 def answers_to_dict(a: GuardrailAnswers) -> dict[str, bool | None]:
     """Guardrail answers as plain JSON-ready data."""
-    return asdict(a)
+    # "not sure" on the fourth question is left out, so plans locked before it
+    # existed keep their fingerprint (D-6)
+    return {k: v for k, v in asdict(a).items() if k != "could_affect_y" or v is not None}
 
 
 def answers_from_dict(data: dict[str, Any]) -> GuardrailAnswers:
@@ -63,6 +66,7 @@ def answers_from_dict(data: dict[str, Any]) -> GuardrailAnswers:
         happens_before_x=data.get("happens_before_x"),
         could_be_caused_by_x=data.get("could_be_caused_by_x"),
         could_be_caused_by_y=data.get("could_be_caused_by_y"),
+        could_affect_y=data.get("could_affect_y"),
     )
 
 
@@ -122,6 +126,7 @@ def session_from_dict(data: dict[str, Any]) -> Session:
     """Rebuild a whole session from the dictionary a saved analysis holds."""
     if data.get("format") != "multiverse-studio-session":
         raise ValueError("This file is not a Multiverse Studio session.")
+    guardrails = {k: answers_from_dict(v) for k, v in data.get("guardrails", {}).items()}
     return Session(
         data_path=data.get("data_path"),
         profile=profile_from_dict(data["profile"]) if data.get("profile") else None,
@@ -129,9 +134,13 @@ def session_from_dict(data: dict[str, Any]) -> Session:
         x=data.get("x"),
         family=data.get("family"),
         decisions=[decision_from_dict(d) for d in data.get("decisions", [])],
-        guardrails={k: answers_from_dict(v) for k, v in data.get("guardrails", {}).items()},
+        guardrails=guardrails,
+        # roles follow today's rule table, so a file saved before the fourth question
+        # (D-6) does not turn its "before the factor" answers into required common causes
         assessments=[
-            ControlAssessment(**{**a, "role": CausalRole(a["role"])})
+            assess_control(a["variable"], guardrails[a["variable"]])
+            if a["variable"] in guardrails
+            else ControlAssessment(**{**a, "role": CausalRole(a["role"])})
             for a in data.get("assessments", [])
         ],
         seed=data.get("seed", Session.seed),

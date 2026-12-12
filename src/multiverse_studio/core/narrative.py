@@ -6,7 +6,7 @@ from .cherry import against
 from .guardrails import role_label, variables_to_assess
 from .scale import comparable, mixes_scales
 from .specs import count_specs
-from .types import Session
+from .types import CausalRole, Session
 
 MODEL_NAMES = {
     "linear": "linear regression (OLS)",
@@ -60,6 +60,11 @@ def methods_paragraph(session: Session) -> str:
         text.append(
             "Following the good- and bad-control criteria of Cinelli, Forney and Pearl (2022), "
             f"specifications adjusting for {roles} were excluded from inference."
+        )
+    if common := [a.variable for a in session.assessments if a.role is CausalRole.CONFOUNDER]:
+        text.append(
+            f"Specifications that did not adjust for the common cause{'s' * (len(common) > 1)} "
+            f"{_join(common)} were also excluded."
         )
     unanswered = [v for v in variables_to_assess(session.decisions) if v not in session.guardrails]
     if unanswered:
