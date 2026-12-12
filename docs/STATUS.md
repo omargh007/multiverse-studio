@@ -1,21 +1,49 @@
 # Project status
 
-**Last updated:** 2026-12-09
+**Last updated:** 2026-12-12
 **Presentation:** about 7 December 2026
 
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-**Review of 9 December (Seif's comments), led by Nour; branch `seif-review`, version 1.1.0 unreleased.** Done:
-- The luck check is now the bootstrap under the null (D-17). A simulation (`examples/simulations/luck_check.py`) found the old shuffle and the new check agree when a correlated control causes Y: 2% false alarms each, about 10% detection of a small effect. The switch is for fidelity to the published method.
-- Repeated analyses are found and counted once (D-18). Both case studies were re-run: fertility 140 distinct of 210 per group, hurricanes 28 of 48.
-- Paper: metadata in the fixed C1 to C9 order; abstract numbers (collider 51% against 8% significant); simulation section recomputed; Table 3 de-duplicated; executable statements agree; exact test count; usability text and acknowledgements say three people; AI-simulated sessions removed; why Streamlit (section 2.1); Nour's CRediT roles. 271 tests pass, coverage about 98%.
+**12 December. Version 1.1.0 is built and merged but not released.** Omar pushes, releases v1.1.0 (with the Zenodo DOI) and submits the paper. Imad does the three tasks below in the meantime.
 
-**Still needs a person:**
-- Decided 10 December: the informal sessions are out of the paper (no IRB exemption was obtained); an Ethics statement says no people took part and the timed study goes to the LAU IRB before anyone is recruited. The notes stay in `docs/usability/`. The AI declaration names Claude (Anthropic); the contact email is imad.mahmoud@lau.edu.
-- Left: the v1.1.0 Zenodo DOI (`ZENODO-DOI`) and a new results screenshot at 300 dpi (the guide's still shows the 1.0 numbers).
-- Release 1.1.0 (tag, PyPI, Zenodo) when the team agrees.
-- Not taken on from the review, say so if asked: macOS in CI, the common-cause rule, the 90% threshold, verdict stability across seeds, negative binomial models and interaction terms.
+### Omar: release v1.1.0 (nothing else needs doing first)
+1. Push everything and wait for CI (Windows, Linux, macOS) to go green.
+2. Check zenodo.org: *GitHub* page, the switch for `omargh007/multiverse-studio` is **On**.
+3. GitHub > *Releases* > *Draft a new release*: new tag `v1.1.0` on `main`, title `v1.1.0`, notes from the 1.1.0 section of `CHANGELOG.md`, *Publish*.
+4. Wait for the `release.yml` run to go green and check pypi.org/project/multiverse-studio shows 1.1.0.
+5. Open the v1.1.0 entry on Zenodo, copy its DOI (not the old 10.5281/zenodo.24984745) and send it to Imad.
+
+### Omar: after the release (needs the new DOI), then submit
+1. Put the DOI in the paper (the `ZENODO-DOI` blank, reference 22; see `paper/placeholder.md`), the `doi:` line of `CITATION.cff` and the README line about the archived release.
+2. Rebuild the paper PDF from `paper/multiverse-studio.tex` (`tectonic multiverse-studio.tex` in a copy of `paper/`). Check that no `[ZENODO-DOI]` is left and that `pytest tests/docs` passes. The text is close to the 4,000-word limit, so cut something before adding anything.
+3. Rebuild the submission zip and the slides. Both still show 1.0.0 and the old numbers. The numbers now are: 280 tests, 97.5% coverage; collider 51% against 8% significant; hurricanes 28 distinct of 48; fertility 140 distinct of 210 per group.
+4. Retake the user guide screenshots in `docs/screenshots/guide/` if the app looks different (they show the 1.0 numbers). The paper's Figure 2 screenshot is already new (`docs/screenshots/paper-results.png`).
+5. Submit the paper. Update this file and tick things off.
+
+### Imad: three tasks to do and report on (start as soon as Omar has pushed)
+From Dr. Seif's review. These are tasks, not options: the team does all three and checks the results together when Imad is done. Do them one at a time. The rule for each: **run the experiment, look at the results, and keep the change only if it helps and breaks nothing.** If it makes the app, the case studies or the paper worse, go back to the released v1.1.0 (`git checkout v1.1.0` or delete the branch) and say in this file what you tried and what happened.
+
+How to work: make a branch per experiment (for example `common-cause-rule`) from `main` at the release commit (the `v1.1.0` tag will point to the same commit). Do not touch `main` until you have decided. Before keeping a change, run the checks in `CLAUDE.md` (ruff, pytest with coverage), re-run both case studies and the simulations, and compare the numbers with the ones in the paper and the README. A kept change means a new version (1.2.0), a new release and a new DOI, and the paper, slides and zip must be updated with the new numbers. `CLAUDE.md` rules 6 and 7 apply: the team agrees before the shared types or the model families change.
+
+1. **Timed usability study (app against Excel).** Run it with the materials in `docs/usability/` (protocol, task sheets, scoring script). Use codes only, never names; the repository is public. For the course report and the slides only: the paper cannot use human data without a written LAU IRB exemption obtained before the sessions (see the ethics statement). Ask the instructor to confirm in writing that this course study needs no ethics review. If the results are bad (the app is slower or scores lower than Excel), report them anyway in the course report and say why.
+2. **Interaction terms** (for example `y ~ x * z`). Doctor's reason: the original fertility and hurricane claims rest on interactions, so with them the app could test those claims directly. It touches `core/types.py`, `core/models.py`, the luck check (`core/inference.py`), the guardrails (an interaction with a bad control is a bad control), the choices step in the app and the exports. Judge it by: can the fertility study reproduce the original interaction result, and does the interface stay simple for a non-programmer. If it makes the plain-language screens harder, drop it.
+3. **Common-cause rule.** Doctor's reason: if a variable is a common cause of the factor and the outcome (answers "before the factor" and "could cause the outcome"), analyses that do not adjust for it should also be marked unfair. The hidden-common-cause simulation shows the cost of leaving it out (24% significant where the truth is zero). Change `core/guardrails.py` and its decision record (D-6). Judge it by: the simulations (all five scenarios, 200 seeds), both case studies and the hidden-common-cause example. Keep it only if it removes false findings without leaving too few analyses to judge; if the verdicts in the case studies become unreadable or most analyses are marked unfair, go back.
+
+### Done on 11 and 12 December
+- Luck check by bootstrap under the null (D-17); repeated analyses counted once (D-18); negative binomial regression (D-19). Both case studies re-run.
+- Paper follows the doctor's review: Tk choice explained (section 2.1, with the instructor's approval of 25 November), metadata C1 to C9, ethics statement (no data from people are reported), AI tool named, Nour's roles, test count and coverage, macOS now in CI and passing, a readable results screenshot (Figure 2), the 90% cut-off checked (`examples/fertility/threshold_sensitivity.py`), verdict stability across 20 seeds (`examples/simulations/seed_stability.py`).
+
+### Things that do not help us (read before answering questions about them)
+- **Negative binomial on the hurricane data:** linear on log(deaths + 1) finds no significant analysis (the main result). Negative binomial finds 8 of 28 (rating) and 4 of 28 (female or male name); Poisson finds all 28. So the answer depends on the model, which the app cannot vary inside one multiverse. The app's luck check calls the negative binomial runs "consistent" (p = 0.002, 0.026), but shuffling the factor gives p = 0.43, so that label should not be trusted on these data. The paper reports only the shares significant; `examples/hurricanes/README.md` has the full table and the caveat.
+- **The luck check for count and yes/no models** assumes the model without the factor describes the data (D-19). It was checked on simulated data (9% false alarms at a nominal 5%, 80 data sets), not on real data.
+- **Sampling:** when the app runs only a sample of the analyses the verdict can change. With no real effect, 1 of 20 seeds gave "mixed" instead of "fragile" (paper, section 2).
+- **Fertility case study:** counting repeats once changed the labels; the paper reports the corrected table.
+- **Not done from the doctor's review:** the common-cause rule (analyses that skip a common cause marked unfair), interaction terms (so the original hurricane and fertility claims cannot be tested directly), the timed usability study (no participants, no IRB exemption), the macOS app window itself (CI runs the tests, not the window).
+- **Usability evidence is thin:** three informal sessions (two SUS scores, 72.5 and 30; the third had none), kept in `docs/usability/` but not in the paper. The simulated sessions are labelled as not user data.
+- **The course brief asked for Tkinter;** we use Streamlit in a pywebview window (D-8). Explain it in the course report as well as the paper.
+- **Small open items:** the LICENSE copyright line says "Multiverse Studio Team"; the SoftwareX template was checked against the journal's published article, not the template file.
 
 Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; the paper's required parts filled (authors, affiliation, draft CRediT, contact email, declarations, usability, acknowledgements); usability study cut to app versus Excel; slides 1, 10 and 13 and the demo script updated; the `.exe` rebuilt at v1.0.0 (pull requests #29 and #30). Earlier the same day: the app in its own window plus the `.exe` (#28), a session leader guide (#26), two walkthroughs with real users (#27). Later: a third walkthrough (P3, computer science student, set B, no SUS). Check `git log origin/main` and `gh pr list` for anything newer.
 
