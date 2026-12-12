@@ -49,6 +49,24 @@ The simulator checks this end to end (seed 1, n = 300, collider scenario, true e
 | Without guardrails | −1.66 | 65% | mixed (a false effect) |
 | With guardrails | +0.19 | 0% | fragile (correct) |
 
+**Common causes must be kept equal (December 2026, version 1.2.0, from Dr. Seif's review).** A fourth question asks whether the variable could affect the outcome. A variable that happens before the factor, could affect the outcome and is caused by neither is a common cause: analyses that neither keep it equal nor restrict the data to one of its groups are unfair too (`is_fair`). "Not sure" on the fourth question requires nothing and flags the variable, so a file saved before the question existed keeps its results, its roles (recomputed from the answers on opening) and its plan fingerprint ("not sure" is not written into the plan).
+
+We first tried the rule with the three existing questions, treating every "before the factor, caused by neither" variable as a common cause. Over 200 seeds of each simulated scenario it removed the false finding of the hidden common cause, but it also required variables that affect nothing (`year` in the simulator), left about a quarter of the analyses fair, and left none at all in the mediator scenario (the only control sets holding `year` also hold the mediator) and in the fertility runs dated by the women's own estimate (two cycle-length filters can never both apply). So the rule asks about the outcome as well.
+
+Suggested choices, 300 rows, 200 seeds, true answers to all four questions (study time and the job affect the grade, the year does not), each distinct analysis counted once:
+
+| Scenario (true effect) | Guardrails before 1.2.0: median, share significant, fair analyses | With the common-cause rule |
+|---|---|---|
+| Real effect (3) | 3.06, 93%, 52 | 2.98, 93%, 36 |
+| No effect (0) | 0.11, 7%, 61 | 0.00, 5%, 42 |
+| Hidden common cause (0) | 0.29, 27%, 48 | 0.00, 6%, 33 |
+| Mediator (3.4) | 3.60, 95%, 25 | 3.33, 95%, 11 |
+| Collider (0) | 0.14, 8%, 47 | 0.00, 5%, 28 |
+
+Fair analyses are the average number of distinct fair analyses per data set. Without any guardrails the hidden common cause gives the same 0.29 and 27%, the collider −1.48 and 51%. Source: `paper/make_figures.py` (`paper/figures/simulation_summary.csv`). The two case studies keep their results: no hurricane variable comes before the name, and the fertility filters (cycle length, sure of the dates) do not affect religiosity.
+
+Because the suggested control sets are nested, a common cause listed after a bad control can leave no fair analysis; the fairness step then says "0 analyses are fair" and the user reorders the columns to keep equal.
+
 ## D-7: Datasets for case studies (to confirm licenses)
 - Hurricane names (Jung et al., 2014; re-analysed by Simonsohn et al., 2020)
 - Fertility and religiosity (Durante et al., 2013; re-analysed by Steegen et al., 2016)

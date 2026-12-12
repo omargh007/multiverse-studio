@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 
+## [Unreleased]
+Adds a field to `core/types.py` (`GuardrailAnswers.could_affect_y`, default "not sure").
+
+### Added
+- **Common causes must be kept equal** (D-6, from Dr. Seif's review). The fairness step asks a fourth question, "Could it affect the outcome?". A variable that comes before the factor, could affect the outcome and is caused by neither is a common cause: analyses that do not keep it equal (or look at one of its groups) are left out as unfair, like those that keep a mediator or collider equal. Over 200 simulated data sets with a hidden common cause and no real effect, the share of significant analyses fell from 27% to 6%. Fewer analyses stay fair: with a mediator, 11 of 47 distinct analyses on average (25 before). "Not sure" requires nothing, so analyses saved with 1.1.0 open with the same results and the same plan fingerprint. `api.is_fair` checks one analysis.
+
+### Changed
+- A common cause is labelled "Must be kept equal". A variable that comes before the factor but has no answer to the fourth question is "Kept, but flagged" instead of "Fair to keep equal".
+- The verdict's note, the plan summary, the methods text and the PDF report name the common causes that analyses were left out for.
+- The paper's simulation figure and its paragraph were run again with the rule; the two case studies keep their results.
+
 ## [1.1.0] - 2026-12-12
 Changes after the review of 9 December 2026.
 

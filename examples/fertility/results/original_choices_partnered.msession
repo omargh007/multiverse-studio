@@ -311,12 +311,14 @@
     "keep_computed_25_35": {
       "happens_before_x": true,
       "could_be_caused_by_x": false,
-      "could_be_caused_by_y": false
+      "could_be_caused_by_y": false,
+      "could_affect_y": false
     },
     "keep_certain": {
       "happens_before_x": true,
       "could_be_caused_by_x": false,
-      "could_be_caused_by_y": false
+      "could_be_caused_by_y": false,
+      "could_affect_y": false
     }
   },
   "assessments": [
@@ -340,15 +342,15 @@
     },
     {
       "variable": "keep_computed_25_35",
-      "role": "confounder",
+      "role": "neutral",
       "keep": true,
-      "reason": "keep_computed_25_35 comes first and may affect both (a confounder). Keeping it equal makes the comparison fairer."
+      "reason": "keep_computed_25_35 is not caused by the factor or the outcome, so it is safe to keep equal."
     },
     {
       "variable": "keep_certain",
-      "role": "confounder",
+      "role": "neutral",
       "keep": true,
-      "reason": "keep_certain comes first and may affect both (a confounder). Keeping it equal makes the comparison fairer."
+      "reason": "keep_certain is not caused by the factor or the outcome, so it is safe to keep equal."
     }
   ],
   "seed": 20261207,
@@ -466,12 +468,14 @@
         "keep_certain": {
           "happens_before_x": true,
           "could_be_caused_by_x": false,
-          "could_be_caused_by_y": false
+          "could_be_caused_by_y": false,
+          "could_affect_y": false
         },
         "keep_computed_25_35": {
           "happens_before_x": true,
           "could_be_caused_by_x": false,
-          "could_be_caused_by_y": false
+          "could_be_caused_by_y": false,
+          "could_affect_y": false
         },
         "status_R1": {
           "happens_before_x": true,
@@ -495,8 +499,8 @@
       "sample_if_over": true,
       "n_permutations": 500
     },
-    "sha256": "c773ca9f204b64c6037837a279e2aec61ed88c12ef774fbe60f97e0d4b27bb67",
-    "locked_at": "2026-12-09T12:55:22+00:00"
+    "sha256": "548ea2fac72c2eeaa98ae5fcdf2f14f041a4598f1033e4cfcbebbadbe704cf9e",
+    "locked_at": "2026-12-12T13:06:29+00:00"
   },
   "specs": [
     {
@@ -617,11 +621,11 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.1621477937323088,
-      "std_error": 0.5509162400360632,
-      "p_value": 0.03679121048407935,
-      "ci_low": 0.07238101731977586,
-      "ci_high": 2.2519145701448418,
+      "estimate": 1.1621477937323093,
+      "std_error": 0.5509162400360638,
+      "p_value": 0.036791210484079455,
+      "ci_low": 0.07238101731977542,
+      "ci_high": 2.251914570144843,
       "n_obs": 134,
       "error": null,
       "valid": true,
@@ -636,11 +640,11 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.5205032618879764,
-      "std_error": 0.6698372417075044,
-      "p_value": 0.025519786121758342,
-      "ci_low": 0.19033925198881274,
-      "ci_high": 2.85066727178714,
+      "estimate": 1.5205032618879757,
+      "std_error": 0.6698372417075042,
+      "p_value": 0.02551978612175836,
+      "ci_low": 0.1903392519888123,
+      "ci_high": 2.850667271787139,
       "n_obs": 95,
       "error": null,
       "valid": true,
@@ -676,7 +680,7 @@
       },
       "estimate": 1.4567307692370184,
       "std_error": 0.7243682920355661,
-      "p_value": 0.047607284247210856,
+      "p_value": 0.04760728424721088,
       "ci_low": 0.015731483689343184,
       "ci_high": 2.8977300547846934,
       "n_obs": 84,
@@ -693,11 +697,11 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.5822021116181628,
-      "std_error": 0.4399109273747104,
-      "p_value": 0.18713710740942804,
-      "ci_low": -0.28505353727012184,
-      "ci_high": 1.4494577605064474,
+      "estimate": 0.5822021116181617,
+      "std_error": 0.4399109273747103,
+      "p_value": 0.18713710740942882,
+      "ci_low": -0.28505353727012284,
+      "ci_high": 1.4494577605064463,
       "n_obs": 210,
       "error": null,
       "valid": true,
@@ -712,11 +716,11 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.697311046517479,
-      "std_error": 0.5240983562655627,
-      "p_value": 0.18540112253369118,
-      "ci_low": -0.33837150416488937,
-      "ci_high": 1.7329935971998474,
+      "estimate": 0.6973110465174771,
+      "std_error": 0.5240983562655626,
+      "p_value": 0.18540112253369223,
+      "ci_low": -0.3383715041648908,
+      "ci_high": 1.7329935971998451,
       "n_obs": 150,
       "error": null,
       "valid": true,
@@ -731,11 +735,11 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.6096028154907224,
-      "std_error": 0.4711922527132057,
-      "p_value": 0.19742960472183,
+      "estimate": 0.6096028154907227,
+      "std_error": 0.47119225271320586,
+      "p_value": 0.19742960472182997,
       "ci_low": -0.32023897084578534,
-      "ci_high": 1.53944460182723,
+      "ci_high": 1.5394446018272308,
       "n_obs": 180,
       "error": null,
       "valid": true,
@@ -750,11 +754,11 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.6935520619796769,
-      "std_error": 0.5515739742138924,
-      "p_value": 0.21082701209822408,
-      "ci_low": -0.3975157776483138,
-      "ci_high": 1.7846199016076676,
+      "estimate": 0.6935520619796788,
+      "std_error": 0.551573974213893,
+      "p_value": 0.21082701209822333,
+      "ci_low": -0.39751577764831303,
+      "ci_high": 1.7846199016076705,
       "n_obs": 134,
       "error": null,
       "valid": true,
@@ -769,11 +773,11 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.1621477937323088,
-      "std_error": 0.5509162400360632,
-      "p_value": 0.03679121048407935,
-      "ci_low": 0.07238101731977586,
-      "ci_high": 2.2519145701448418,
+      "estimate": 1.1621477937323093,
+      "std_error": 0.5509162400360638,
+      "p_value": 0.036791210484079455,
+      "ci_low": 0.07238101731977542,
+      "ci_high": 2.251914570144843,
       "n_obs": 134,
       "error": null,
       "valid": true,
@@ -788,11 +792,11 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.5205032618879764,
-      "std_error": 0.6698372417075044,
-      "p_value": 0.025519786121758342,
-      "ci_low": 0.19033925198881274,
-      "ci_high": 2.85066727178714,
+      "estimate": 1.5205032618879757,
+      "std_error": 0.6698372417075042,
+      "p_value": 0.02551978612175836,
+      "ci_low": 0.1903392519888123,
+      "ci_high": 2.850667271787139,
       "n_obs": 95,
       "error": null,
       "valid": true,
@@ -828,7 +832,7 @@
       },
       "estimate": 1.4567307692370184,
       "std_error": 0.7243682920355661,
-      "p_value": 0.047607284247210856,
+      "p_value": 0.04760728424721088,
       "ci_low": 0.015731483689343184,
       "ci_high": 2.8977300547846934,
       "n_obs": 84,
@@ -842,7 +846,7 @@
     "n_specs": 12,
     "n_ok": 12,
     "n_valid": 8,
-    "median_estimate": 0.9297294201248939,
+    "median_estimate": 0.9297294201248931,
     "share_same_sign": 1.0,
     "share_significant": 0.5,
     "alpha": 0.05,

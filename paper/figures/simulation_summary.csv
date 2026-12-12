@@ -1,11 +1,11 @@
 scenario,guardrails,true_effect,median,lowest,highest,significant
 real_effect,off,3.0,3.06,1.951,4.089,0.925
-real_effect,on,3.0,3.06,1.951,4.089,0.925
+real_effect,on,3.0,2.976,1.856,4.044,0.927
 no_effect,off,0.0,0.111,-0.871,1.064,0.069
-no_effect,on,0.0,0.111,-0.871,1.064,0.069
+no_effect,on,0.0,0.002,-0.952,0.957,0.049
 confounded,off,0.0,0.288,-0.762,1.326,0.274
-confounded,on,0.0,0.288,-0.762,1.326,0.274
+confounded,on,0.0,-0.002,-1.052,1.064,0.056
 mediated,off,3.4,2.764,1.195,3.925,0.679
-mediated,on,3.4,3.596,2.47,4.622,0.946
+mediated,on,3.4,3.333,2.158,4.368,0.947
 collider,off,0.0,-1.476,-2.541,-0.555,0.51
-collider,on,0.0,0.142,-0.765,1.093,0.075
+collider,on,0.0,-0.004,-0.943,0.948,0.05
