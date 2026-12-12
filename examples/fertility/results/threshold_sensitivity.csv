@@ -1,0 +1,7 @@
+group,cutoff,consistent,mixed,fragile
+partnered,0.8,6,0,9
+partnered,0.9,6,0,9
+partnered,0.95,6,0,9
+single,0.8,1,0,14
+single,0.9,1,0,14
+single,0.95,1,0,14

@@ -13,6 +13,9 @@ Changes after the review of 9 December 2026.
 
 ### Added
 - **Repeated analyses** are found and counted once (D-18). Two analyses repeat each other when different choices lead to the same rows and the same model. Each result carries a fingerprint (`SpecResult.analysis_key`); repeats point at the first fair copy (`repeat_of`) and stay out of the verdict, the luck check, the importance and cherry-pick checks and the curve. The app, the PDF report and the methods text say how many were found (`Verdict.n_repeats`). In the fertility case study a third of the planned analyses were repeats, in the hurricane study 20 of 48.
+- `examples/simulations/seed_stability.py`: how stable the verdict is across 20 sampling seeds when only a random sample of the analyses is run.
+- `examples/fertility/threshold_sensitivity.py`: re-labels the 30 fertility runs with 80%, 90% and 95% same-direction cut-offs (no label changes).
+- CI: a macOS job (Python 3.12) that does not block merges until it has been seen to pass.
 - `examples/simulations/luck_check.py`: compares how often the shuffle and the bootstrap luck checks call an effect when there is none and when there is a small one.
 
 ### Removed
