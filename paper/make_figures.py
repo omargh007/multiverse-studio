@@ -29,7 +29,7 @@ SCENARIOS = {
     "mediated": "Mediator trap",
     "collider": "Collider trap",
 }
-SCREENSHOT = "docs/screenshots/guide/results.png"
+SCREENSHOT = "docs/screenshots/paper-results.png"
 
 
 def answers(variable: str, scenario: str) -> GuardrailAnswers:
