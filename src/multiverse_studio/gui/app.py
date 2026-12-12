@@ -403,7 +403,9 @@ def question_editor(wb: Workbench) -> None:
                 required=True,
                 on_change=lambda: wb.set_family(st.session_state[kf]),
                 help="Whole numbers are read as a count. If they are really a score or a "
-                "measurement (a rating from 1 to 10, say), linear regression fits better.",
+                "measurement (a rating from 1 to 10, say), linear regression fits better. "
+                "If a few cases have far larger counts than the rest, negative binomial is "
+                "more honest than Poisson.",
             )
         for d in wb.level_choices():
             level_picker(wb, d)

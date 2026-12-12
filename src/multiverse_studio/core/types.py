@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Literal
 
-ModelFamily = Literal["linear", "logistic", "poisson"]
+ModelFamily = Literal["linear", "logistic", "poisson", "negbin"]
 """Regression family. Chosen from the outcome column type (see profiling.suggest_family)."""
 
 

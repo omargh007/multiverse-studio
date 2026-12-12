@@ -42,6 +42,7 @@ _UNIT_WORDS = {
     "linear": "change in {y}",
     "logistic": "change in the log-odds of {y}",
     "poisson": "change in the log count of {y}",
+    "negbin": "change in the log count of {y}",
 }
 
 

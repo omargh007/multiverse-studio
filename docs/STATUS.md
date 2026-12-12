@@ -200,11 +200,11 @@ Ideas that would turn the software paper into a research contribution. Not start
 
 ## Known limitations (say these honestly in the report)
 - English only.
-- Linear, logistic and Poisson models only. No mixed or panel models.
+- Linear, logistic, Poisson and negative binomial models only (D-19). No mixed or panel models, no interaction terms.
 - Data must be one row per case.
 - Text files that are neither UTF-8, UTF-16 nor Windows-1252 (for example Arabic Windows-1256) load with garbled letters; save them as UTF-8.
 - Guardrails depend on the user's answers about causal order.
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
-- The luck check (bootstrap under the null, D-17) refits every analysis for every draw, so it is slow for very large logistic or Poisson multiverses. The GUI defaults to 500 draws; choosing fewer is faster but can label a real effect fragile.
+- The luck check (bootstrap under the null, D-17) refits every analysis for every draw, so it is slow for very large logistic, Poisson or negative binomial multiverses. The GUI defaults to 500 draws; choosing fewer is faster but can label a real effect fragile.
 - Repeated analyses are found only when they use exactly the same rows and columns. Two analyses that differ only in a column that carries the same information (a copy of another column, say) are counted twice.

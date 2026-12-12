@@ -66,11 +66,13 @@ MODEL_WORDS = {
     "linear": "is a number, so we'll use linear regression.",
     "logistic": "is a yes / no answer, so we'll use logistic regression.",
     "poisson": "is a count, so we'll use Poisson regression.",
+    "negbin": "is a count that varies a lot, so we'll use negative binomial regression.",
 }
 MODEL_NAMES = {
     "linear": "Linear regression",
     "logistic": "Logistic regression",
     "poisson": "Poisson regression",
+    "negbin": "Negative binomial regression",
 }
 PERMUTATION_CHOICES = {"Skip": 0, "100 draws": 100, "200 draws": 200, "500 draws": 500}
 ALPHAS = (0.05, 0.01, 0.10)
@@ -331,14 +333,15 @@ class Workbench:
         """Models the reader may choose for the outcome (bug 11).
 
         A whole-number score (a rating from 1 to 10, say) is read as a count, but it
-        may just as well be a measurement, so the reader can pick linear regression.
+        may just as well be a measurement, so the reader can pick linear regression. Counts that
+        vary far more than Poisson allows (deaths per storm) fit better with negative binomial.
         Other outcomes have one fitting model.
         """
         s = self.session
         if s.family is None or s.profile is None or not s.y:
             return []
         if s.profile.column(s.y).kind is ColumnKind.COUNT:
-            return ["poisson", "linear"]
+            return ["poisson", "negbin", "linear"]
         return [s.family]
 
     def set_family(self, family: str) -> None:

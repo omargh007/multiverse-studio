@@ -26,7 +26,7 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-from .models import DataPrepError, _design, fit_one, prepare_data
+from .models import DataPrepError, _design, fit_negbin, fit_one, prepare_data
 from .runner import Cancelled, ProgressFn
 from .scale import comparable, mixes_scales
 from .seed import rng_for
@@ -216,6 +216,16 @@ def permutation_test(
 
 
 # ------------------------------------------------------------ bootstrap under the null
+def _standardised(exog: np.ndarray, col: int) -> np.ndarray:
+    """Columns other than the constant and column ``col`` rescaled to mean 0, SD 1."""
+    out = exog.copy()
+    for j in range(out.shape[1]):
+        sd = out[:, j].std()
+        if j != col and sd > 0:
+            out[:, j] = (out[:, j] - out[:, j].mean()) / sd
+    return out
+
+
 def _count_in_direction(est: np.ndarray, p: np.ndarray, alpha: float) -> int:
     """Significant results in the direction of their median (as count_significant)."""
     ok = np.isfinite(est) & np.isfinite(p)
@@ -275,12 +285,26 @@ class _NullAnalysis:
             # no y - b x for 0/1 or counts: fit the model without X and draw new
             # outcomes from it (a parametric bootstrap under the same null)
             without_x = np.delete(self.exog, self.col, axis=1)
-            fam = sm.families.Binomial() if family == "logistic" else sm.families.Poisson()
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                fit = sm.GLM(endog.to_numpy(dtype=float), without_x, family=fam).fit()
-            self.null_y = None
-            self.null_mean = np.asarray(fit.fittedvalues, dtype=float)
+            self.alpha = 0.0
+            if family == "negbin":
+                # overdispersed counts: the null model is a negative binomial without X.
+                # Its overdispersion is estimated once and kept fixed in the draws, which
+                # keeps each refit fast; columns other than X are standardised
+                self.exog = _standardised(self.exog, self.col)
+                without_x = np.delete(self.exog, self.col, axis=1)
+                names = [c for c in exog.columns if c != x]
+                frame = pd.DataFrame(without_x, columns=names)
+                null = fit_negbin(pd.Series(endog.to_numpy(dtype=float)), frame, "const")
+                self.alpha = float(null.params["alpha"])
+                self.null_y = None
+                self.null_mean = np.asarray(null.predict(), dtype=float)
+            else:
+                fam = sm.families.Binomial() if family == "logistic" else sm.families.Poisson()
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    fit = sm.GLM(endog.to_numpy(dtype=float), without_x, family=fam).fit()
+                self.null_y = None
+                self.null_mean = np.asarray(fit.fittedvalues, dtype=float)
 
     def draw(
         self, counts: np.ndarray, rng: np.random.Generator, alpha: float
@@ -300,6 +324,9 @@ class _NullAnalysis:
             if np.ptp(endog) == 0:
                 return np.nan, np.nan
             fam = sm.families.Binomial()
+        elif self.family == "negbin":
+            endog = rng.negative_binomial(1 / self.alpha, 1 / (1 + self.alpha * mean)).astype(float)
+            fam = sm.families.NegativeBinomial(alpha=self.alpha)
         else:
             endog = rng.poisson(mean).astype(float)
             fam = sm.families.Poisson()

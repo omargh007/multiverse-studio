@@ -32,9 +32,21 @@ DEADLIEST = (1, 2)  # drop this many of the storms with the most deaths
 COSTLIEST = (1, 2, 3)  # drop this many of the storms with the most damage
 DRAWS = 500
 RUNS = {
-    # file name: the factor
-    "rating": "femininity",  # coders' rating, 1 (very masculine) to 11 (very feminine)
-    "female_or_male": "female_name",
+    # file name: (the factor, the model)
+    # the first two are the main analyses, on log(deaths + 1); the rest are the same
+    # choices with the death count itself, to see what the choice of count model does
+    "rating": ("femininity", "linear"),  # coders' rating, 1 (very masculine) to 11 (very feminine)
+    "female_or_male": ("female_name", "linear"),
+    "rating_negbin": ("femininity", "negbin"),  # the model of the original study
+    "female_or_male_negbin": ("female_name", "negbin"),
+    "rating_poisson": ("femininity", "poisson"),
+    "female_or_male_poisson": ("female_name", "poisson"),
+}
+OUTCOME = {"linear": "log_deaths", "negbin": "deaths", "poisson": "deaths"}
+EFFECT_WORDS = {
+    "linear": "log(deaths + 1)",
+    "negbin": "log(expected deaths)",
+    "poisson": "log(expected deaths)",
 }
 
 
@@ -104,14 +116,14 @@ def fairness_answers() -> dict[str, GuardrailAnswers]:
     return answers
 
 
-def plan(x: str, table: pd.DataFrame) -> Session:
+def plan(x: str, table: pd.DataFrame, family: str = "linear") -> Session:
     guardrails = fairness_answers()
     return Session(
         data_path=PREPARED.as_posix(),
         profile=api.profile_data(table),
-        y="log_deaths",
+        y=OUTCOME[family],
         x=x,
-        family="linear",
+        family=family,
         decisions=decisions(x),
         guardrails=guardrails,
         assessments=api.assess_controls(guardrails),
@@ -125,7 +137,7 @@ def run(session: Session, table: pd.DataFrame):
         session.decisions, max_specs=session.max_specs, seed=session.seed
     )
     results = api.run_multiverse(
-        table, session.y, session.x, "linear", session.decisions, session.specs
+        table, session.y, session.x, session.family, session.decisions, session.specs
     )
     session.results = api.mark_validity(results, session.decisions, session.assessments)
     verdicts = []
@@ -134,7 +146,7 @@ def run(session: Session, table: pd.DataFrame):
             table,
             session.y,
             session.x,
-            "linear",
+            session.family,
             session.decisions,
             session.specs,
             counted,
@@ -166,15 +178,16 @@ def main() -> None:
     lines = [
         "# Hurricane results",
         "",
-        "Written by `case.py`. The effect is the change in log(deaths + 1) for one more point "
+        "Written by `case.py`. The effect is the change in log(deaths + 1) (linear) or in the "
+        "log of the expected number of deaths (negative binomial, Poisson) for one more point "
         "of femininity (rating), or for a female compared with a male name.",
         "",
         "| Factor | Analyses counted | Number | Median effect | Same sign | Significant | "
         "Luck check p | Label |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    for name, x in RUNS.items():
-        session = plan(x, table)
+    for name, (x, family) in RUNS.items():
+        session = plan(x, table, family)
         session.blind = api.lock_plan(session)  # before any result exists
         everything = run(session, table)
         lines.append(_row(name, "fair only", session.verdict))
@@ -184,7 +197,7 @@ def main() -> None:
         export_pdf(session, RESULTS / f"{name}.pdf")
         export_script(session, RESULTS / f"{name}.py")
         figure = spec_curve_figure(
-            session.results, session.decisions, y_label="Effect on log(deaths + 1)"
+            session.results, session.decisions, y_label=f"Effect on {EFFECT_WORDS[family]}"
         )
         figure.savefig(RESULTS / f"{name}_curve.png", dpi=150)
         lines.append(f"<!-- {name} plan sha256 {session.blind.sha256} -->")

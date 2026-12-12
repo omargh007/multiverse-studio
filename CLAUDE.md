@@ -21,7 +21,7 @@ The full brief from the instructor is in the course document. The requirements t
 4. **Long work runs off the main thread.** Use `gui/jobs.py` (thread + queue); the page polls it with a timed `st.fragment`. Never call Streamlit from the worker thread.
 5. **One seed.** Any random step uses `core.seed.rng_for(seed, purpose)`. See `docs/decisions.md`, D-3.
 6. **Don't change the contract casually.** Changes to `core/types.py` or the signatures in `core/api.py` affect everyone. Explain the change and get the team to agree first.
-7. **Keep scope locked:** linear, logistic and Poisson models only. No new statistical families unless the team agrees.
+7. **Keep scope locked:** linear, logistic, Poisson and negative binomial models only. No new statistical families unless the team agrees.
 8. **Update `docs/STATUS.md`** when a task is finished or started, and `CHANGELOG.md` for user-visible changes.
 
 ## Before saying something is done

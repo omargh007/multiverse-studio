@@ -43,7 +43,7 @@ def test_prepared_table_matches_the_generator():
 def test_saved_analysis_still_verifies_and_repeats(name):
     saved = load_session(case.RESULTS / f"{name}.msession")
     assert api.verify_plan(saved, saved.blind), "the plan or the data file changed"
-    assert saved.decisions == case.decisions(case.RUNS[name])
+    assert saved.decisions == case.decisions(case.RUNS[name][0])
     assert saved.guardrails == case.fairness_answers()
 
     table = load_table(case.PREPARED)

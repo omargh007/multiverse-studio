@@ -56,8 +56,25 @@ The effect is the change in log(deaths + 1): per extra point of femininity (rati
 ## Compared with the published result
 Simonsohn et al. report 37 of 1,728 analyses significant, a median of 1.56 additional deaths, and joint tests of p = 0.54, 0.85 and 0.51: not robust. Our smaller set agrees in direction of conclusion: no robust evidence for the effect. The numbers are not comparable, because the analyses differ.
 
+## The same choices with a count model
+`case.py` also runs the 48 choices with the death count itself (`rating_negbin`, `female_or_male_negbin`, and for comparison `rating_poisson`, `female_or_male_poisson`). The effect is then the change in the log of the expected number of deaths. The plans are locked before the runs, like the main ones.
+
+| Factor | Model | Analyses counted | Number | Median effect | Significant | Luck check p |
+|---|---|---|---|---|---|---|
+| Rating | negative binomial | fair only | 16 | +0.086 | 8 | 0.002 |
+| Rating | negative binomial | all, as the papers count | 28 | +0.065 | 8 | 0.002 |
+| Female or male | negative binomial | fair only | 16 | +0.458 | 4 | 0.004 |
+| Female or male | negative binomial | all, as the papers count | 28 | +0.370 | 4 | 0.026 |
+| Rating | Poisson | all, as the papers count | 28 | +0.121 | 28 | 0.002 |
+| Female or male | Poisson | all, as the papers count | 28 | +0.660 | 28 | 0.002 |
+
+- **The model changes the answer.** Linear on log(deaths + 1) finds no significant analysis. The negative binomial model finds 8 of 28 (rating) and 4 of 28 (female or male); Poisson finds all 28, which is too sure of itself because the death counts vary far more than Poisson allows.
+- With negative binomial the median effect is +0.065 per rating point, about 7% more deaths, and about 45% more deaths for a female name. These are small effects with wide intervals.
+- **Read the luck check with care here.** For count models it draws new outcomes from the fitted model without the factor, so it assumes that model is right. For `rating_negbin` it gives p = 0.007 with 150 draws (0.002 with 500), while shuffling the factor gives p = 0.43. The two disagree, so we report the share of significant analyses and do not rest a conclusion on the label.
+- The app cannot vary the model inside one multiverse, so the linear and count-model results are separate runs.
+
 ## Differences from the published analyses
-- No negative binomial regression, the original model. We do not use the app's Poisson model instead, because the death counts vary far more than Poisson allows and it would overstate certainty.
+- The main analysis is linear on log(deaths + 1). The original study used a negative binomial model; since version 1.1 the app has one, and we report it below as a second look, not as the main result.
 - **No interaction terms.** Jung et al.'s claim rests on femininity interacting with damage. This study does not test that interaction, so it cannot refute it.
 - No year or period terms, and no storm category.
 - The costliest storms are ranked by the data's own damage column (Katrina, Andrew, Sandy). The package's example drops Sandy, Andrew and Donna.

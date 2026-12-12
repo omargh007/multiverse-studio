@@ -39,8 +39,6 @@ jobs:
   test-macos:
     name: Tests (macOS, Python 3.12)
     runs-on: macos-latest
-    # Not yet confirmed on this platform, so a failure here does not block a merge.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 

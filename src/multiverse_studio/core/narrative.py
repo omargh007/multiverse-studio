@@ -12,6 +12,7 @@ MODEL_NAMES = {
     "linear": "linear regression (OLS)",
     "logistic": "logistic regression",
     "poisson": "Poisson regression",
+    "negbin": "negative binomial regression",
 }
 
 
@@ -71,7 +72,8 @@ def methods_paragraph(session: Session) -> str:
         + (
             "Joint inference used the bootstrap under the null of Simonsohn, Simmons and "
             f"Nelson (2020) with {session.n_permutations} draws: in each specification the "
-            "estimated effect was removed from the outcome (for logistic and Poisson models, "
+            "estimated effect was removed from the outcome (for logistic, Poisson and negative "
+            "binomial models, "
             "outcomes were drawn from the model without the predictor), rows were resampled "
             "with replacement and all specifications were estimated again."
             if session.n_permutations

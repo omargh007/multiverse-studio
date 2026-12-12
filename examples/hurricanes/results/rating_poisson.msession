@@ -1,0 +1,1814 @@
+{
+  "format": "multiverse-studio-session",
+  "version": 1,
+  "data_path": "examples/data/hurricanes_prepared.csv",
+  "profile": {
+    "n_rows": 94,
+    "columns": [
+      {
+        "name": "name",
+        "kind": "text",
+        "n_missing": 0,
+        "n_unique": 85,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "year",
+        "kind": "count",
+        "n_missing": 0,
+        "n_unique": 50,
+        "skewness": -0.1284817852035108,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "femininity",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 63,
+        "skewness": -0.6407992210432762,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "female_name",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "deaths",
+        "kind": "count",
+        "n_missing": 0,
+        "n_unique": 36,
+        "skewness": 8.555890907518028,
+        "n_outliers_3sd": 1
+      },
+      {
+        "name": "log_deaths",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 36,
+        "skewness": 0.8203430907502377,
+        "n_outliers_3sd": 1
+      },
+      {
+        "name": "damage",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 86,
+        "skewness": 3.545021591011091,
+        "n_outliers_3sd": 3
+      },
+      {
+        "name": "log_damage",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 86,
+        "skewness": -0.6192028147161615,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "pressure",
+        "kind": "numeric",
+        "n_missing": 0,
+        "n_unique": 53,
+        "skewness": -0.448287495970191,
+        "n_outliers_3sd": 1
+      },
+      {
+        "name": "wind",
+        "kind": "count",
+        "n_missing": 0,
+        "n_unique": 31,
+        "skewness": -0.0651530744927198,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "without_1_deadliest",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "without_2_deadliest",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "without_1_costliest",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "without_2_costliest",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      },
+      {
+        "name": "without_3_costliest",
+        "kind": "binary",
+        "n_missing": 0,
+        "n_unique": 2,
+        "skewness": null,
+        "n_outliers_3sd": 0
+      }
+    ]
+  },
+  "y": "deaths",
+  "x": "femininity",
+  "family": "poisson",
+  "decisions": [
+    {
+      "id": "deaths",
+      "kind": "subset",
+      "label": "Deadliest storms",
+      "explanation": "",
+      "options": [
+        {
+          "id": "all",
+          "label": "Keep every storm",
+          "params": {
+            "column": null
+          }
+        },
+        {
+          "id": "drop1",
+          "label": "Without the 1 deadliest",
+          "params": {
+            "column": "without_1_deadliest",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "drop2",
+          "label": "Without the 2 deadliest",
+          "params": {
+            "column": "without_2_deadliest",
+            "value": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "kind": "subset",
+      "label": "Costliest storms",
+      "explanation": "",
+      "options": [
+        {
+          "id": "all",
+          "label": "Keep every storm",
+          "params": {
+            "column": null
+          }
+        },
+        {
+          "id": "drop1",
+          "label": "Without the 1 costliest",
+          "params": {
+            "column": "without_1_costliest",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "drop2",
+          "label": "Without the 2 costliest",
+          "params": {
+            "column": "without_2_costliest",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "drop3",
+          "label": "Without the 3 costliest",
+          "params": {
+            "column": "without_3_costliest",
+            "value": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "kind": "controls",
+      "label": "Storm strength kept equal",
+      "explanation": "",
+      "options": [
+        {
+          "id": "damage+pressure",
+          "label": "damage + pressure",
+          "params": {
+            "columns": [
+              "damage",
+              "pressure"
+            ]
+          }
+        },
+        {
+          "id": "damage+wind",
+          "label": "damage + wind",
+          "params": {
+            "columns": [
+              "damage",
+              "wind"
+            ]
+          }
+        },
+        {
+          "id": "log_damage+pressure",
+          "label": "log_damage + pressure",
+          "params": {
+            "columns": [
+              "log_damage",
+              "pressure"
+            ]
+          }
+        },
+        {
+          "id": "log_damage+wind",
+          "label": "log_damage + wind",
+          "params": {
+            "columns": [
+              "log_damage",
+              "wind"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "guardrails": {
+    "damage": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "log_damage": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "pressure": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "wind": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "without_1_costliest": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "without_2_costliest": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "without_3_costliest": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": false
+    },
+    "without_1_deadliest": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": true
+    },
+    "without_2_deadliest": {
+      "happens_before_x": false,
+      "could_be_caused_by_x": false,
+      "could_be_caused_by_y": true
+    }
+  },
+  "assessments": [
+    {
+      "variable": "damage",
+      "role": "neutral",
+      "keep": true,
+      "reason": "damage is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "log_damage",
+      "role": "neutral",
+      "keep": true,
+      "reason": "log_damage is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "pressure",
+      "role": "neutral",
+      "keep": true,
+      "reason": "pressure is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "wind",
+      "role": "neutral",
+      "keep": true,
+      "reason": "wind is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "without_1_costliest",
+      "role": "neutral",
+      "keep": true,
+      "reason": "without_1_costliest is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "without_2_costliest",
+      "role": "neutral",
+      "keep": true,
+      "reason": "without_2_costliest is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "without_3_costliest",
+      "role": "neutral",
+      "keep": true,
+      "reason": "without_3_costliest is not caused by the factor or the outcome, so it is safe to keep equal."
+    },
+    {
+      "variable": "without_1_deadliest",
+      "role": "outcome_proxy",
+      "keep": false,
+      "reason": "without_1_deadliest is caused by the outcome. Keeping it equal distorts the effect."
+    },
+    {
+      "variable": "without_2_deadliest",
+      "role": "outcome_proxy",
+      "keep": false,
+      "reason": "without_2_deadliest is caused by the outcome. Keeping it equal distorts the effect."
+    }
+  ],
+  "seed": 20261207,
+  "alpha": 0.05,
+  "max_specs": 1000,
+  "sample_if_over": true,
+  "n_permutations": 500,
+  "blind": {
+    "plan": {
+      "plan_version": 1,
+      "data_file": "hurricanes_prepared.csv",
+      "data_sha256": "7e8e5a7a2e2500f14fe7ad14036b297629992d7cfccf7a409d1ed956a56f444e",
+      "y": "deaths",
+      "x": "femininity",
+      "family": "poisson",
+      "decisions": [
+        {
+          "id": "deaths",
+          "kind": "subset",
+          "label": "Deadliest storms",
+          "explanation": "",
+          "options": [
+            {
+              "id": "all",
+              "label": "Keep every storm",
+              "params": {
+                "column": null
+              }
+            },
+            {
+              "id": "drop1",
+              "label": "Without the 1 deadliest",
+              "params": {
+                "column": "without_1_deadliest",
+                "value": "yes"
+              }
+            },
+            {
+              "id": "drop2",
+              "label": "Without the 2 deadliest",
+              "params": {
+                "column": "without_2_deadliest",
+                "value": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "kind": "subset",
+          "label": "Costliest storms",
+          "explanation": "",
+          "options": [
+            {
+              "id": "all",
+              "label": "Keep every storm",
+              "params": {
+                "column": null
+              }
+            },
+            {
+              "id": "drop1",
+              "label": "Without the 1 costliest",
+              "params": {
+                "column": "without_1_costliest",
+                "value": "yes"
+              }
+            },
+            {
+              "id": "drop2",
+              "label": "Without the 2 costliest",
+              "params": {
+                "column": "without_2_costliest",
+                "value": "yes"
+              }
+            },
+            {
+              "id": "drop3",
+              "label": "Without the 3 costliest",
+              "params": {
+                "column": "without_3_costliest",
+                "value": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "controls",
+          "kind": "controls",
+          "label": "Storm strength kept equal",
+          "explanation": "",
+          "options": [
+            {
+              "id": "damage+pressure",
+              "label": "damage + pressure",
+              "params": {
+                "columns": [
+                  "damage",
+                  "pressure"
+                ]
+              }
+            },
+            {
+              "id": "damage+wind",
+              "label": "damage + wind",
+              "params": {
+                "columns": [
+                  "damage",
+                  "wind"
+                ]
+              }
+            },
+            {
+              "id": "log_damage+pressure",
+              "label": "log_damage + pressure",
+              "params": {
+                "columns": [
+                  "log_damage",
+                  "pressure"
+                ]
+              }
+            },
+            {
+              "id": "log_damage+wind",
+              "label": "log_damage + wind",
+              "params": {
+                "columns": [
+                  "log_damage",
+                  "wind"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "guardrails": {
+        "damage": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "log_damage": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "pressure": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "wind": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "without_1_costliest": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "without_1_deadliest": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": true
+        },
+        "without_2_costliest": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        },
+        "without_2_deadliest": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": true
+        },
+        "without_3_costliest": {
+          "happens_before_x": false,
+          "could_be_caused_by_x": false,
+          "could_be_caused_by_y": false
+        }
+      },
+      "seed": 20261207,
+      "alpha": 0.05,
+      "max_specs": 1000,
+      "sample_if_over": true,
+      "n_permutations": 500
+    },
+    "sha256": "a331d94eb8331cfae55be053b4b3bec7d1dcd6c7050a4486134147158f20ac8e",
+    "locked_at": "2026-12-12T11:31:45+00:00"
+  },
+  "specs": [
+    {
+      "id": 0,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 1,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 2,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 3,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 4,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 5,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 6,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 7,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 8,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 9,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 10,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 11,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 12,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 13,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 14,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 15,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 16,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 17,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 18,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 19,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 20,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 21,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 22,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 23,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 24,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 25,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 26,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 27,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 28,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 29,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 30,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 31,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 32,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 33,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 34,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 35,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 36,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 37,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 38,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 39,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 40,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 41,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 42,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 43,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      }
+    },
+    {
+      "id": 44,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      }
+    },
+    {
+      "id": 45,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      }
+    },
+    {
+      "id": 46,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      }
+    },
+    {
+      "id": 47,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      }
+    }
+  ],
+  "results": [
+    {
+      "spec_id": 0,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1405216756460766,
+      "std_error": 0.00793185098015588,
+      "p_value": 3.148603233902115e-70,
+      "ci_low": 0.12497553339423234,
+      "ci_high": 0.15606781789792085,
+      "n_obs": 94,
+      "error": null,
+      "valid": true,
+      "analysis_key": "d36843083f296e21",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 1,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.15222154837141771,
+      "std_error": 0.008068652834163212,
+      "p_value": 2.1796936794565758e-79,
+      "ci_low": 0.13640727941270078,
+      "ci_high": 0.16803581733013465,
+      "n_obs": 94,
+      "error": null,
+      "valid": true,
+      "analysis_key": "4db25b056c703b8f",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 2,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.2042612310272134,
+      "std_error": 0.008410450992910984,
+      "p_value": 2.7162957725943507e-130,
+      "ci_low": 0.18777704998736874,
+      "ci_high": 0.22074541206705808,
+      "n_obs": 94,
+      "error": null,
+      "valid": true,
+      "analysis_key": "dbb438d5dad8600d",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 3,
+      "choices": {
+        "deaths": "all",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.26677241477530733,
+      "std_error": 0.00860679802579639,
+      "p_value": 6.189208668490789e-211,
+      "ci_low": 0.24990340062253596,
+      "ci_high": 0.2836414289280787,
+      "n_obs": 94,
+      "error": null,
+      "valid": true,
+      "analysis_key": "9b855f8c7cc92172",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 4,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1354666209061026,
+      "std_error": 0.00842139002012713,
+      "p_value": 3.1975929383416204e-58,
+      "ci_low": 0.11896099976688837,
+      "ci_high": 0.1519722420453168,
+      "n_obs": 93,
+      "error": null,
+      "valid": true,
+      "analysis_key": "758b359a3f6925e0",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 5,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.15090338262088307,
+      "std_error": 0.008565927640673784,
+      "p_value": 1.833938858513227e-69,
+      "ci_low": 0.1341144729509863,
+      "ci_high": 0.16769229229077984,
+      "n_obs": 93,
+      "error": null,
+      "valid": true,
+      "analysis_key": "a007fe0b5ea8944f",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 6,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12982116136195868,
+      "std_error": 0.008578358479206393,
+      "p_value": 9.727685756949186e-52,
+      "ci_low": 0.11300788769624036,
+      "ci_high": 0.146634435027677,
+      "n_obs": 93,
+      "error": null,
+      "valid": true,
+      "analysis_key": "61e9d00d593866c4",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 7,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.12329321511992208,
+      "std_error": 0.00882299460660901,
+      "p_value": 2.2440072774335606e-44,
+      "ci_low": 0.10600046345517727,
+      "ci_high": 0.1405859667846669,
+      "n_obs": 93,
+      "error": null,
+      "valid": true,
+      "analysis_key": "822f947505cc893e",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 8,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.10490914390041331,
+      "std_error": 0.009202832369388023,
+      "p_value": 4.1976362764581834e-30,
+      "ci_low": 0.08687192390065337,
+      "ci_high": 0.12294636390017324,
+      "n_obs": 92,
+      "error": null,
+      "valid": true,
+      "analysis_key": "93fd6a1281cf96e6",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 9,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.12185294806375391,
+      "std_error": 0.009296937185504254,
+      "p_value": 3.010976426249044e-39,
+      "ci_low": 0.10363128601363439,
+      "ci_high": 0.14007461011387343,
+      "n_obs": 92,
+      "error": null,
+      "valid": true,
+      "analysis_key": "f58186e1fbacbc24",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 10,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12555690188840374,
+      "std_error": 0.009311190115713939,
+      "p_value": 1.9292461287614078e-41,
+      "ci_low": 0.10730730460839907,
+      "ci_high": 0.1438064991684084,
+      "n_obs": 92,
+      "error": null,
+      "valid": true,
+      "analysis_key": "4548e1f052517df4",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 11,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.12613683412164395,
+      "std_error": 0.009463990097295543,
+      "p_value": 1.5893174658996974e-40,
+      "ci_low": 0.10758775438090096,
+      "ci_high": 0.14468591386238694,
+      "n_obs": 92,
+      "error": null,
+      "valid": true,
+      "analysis_key": "5fea0a916337b3f8",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 12,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.10490743062921924,
+      "std_error": 0.009213100417347953,
+      "p_value": 4.867134855702428e-30,
+      "ci_low": 0.0868500856252663,
+      "ci_high": 0.12296477563317218,
+      "n_obs": 91,
+      "error": null,
+      "valid": true,
+      "analysis_key": "069deb1a23656a69",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 13,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.12161879110646392,
+      "std_error": 0.009300334716117797,
+      "p_value": 4.467493681757929e-39,
+      "ci_low": 0.1033904700187055,
+      "ci_high": 0.13984711219422236,
+      "n_obs": 91,
+      "error": null,
+      "valid": true,
+      "analysis_key": "fbe90278b084d6f2",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 14,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12398489067167538,
+      "std_error": 0.009375576207858572,
+      "p_value": 6.357472920980783e-40,
+      "ci_low": 0.10560909896996196,
+      "ci_high": 0.1423606823733888,
+      "n_obs": 91,
+      "error": null,
+      "valid": true,
+      "analysis_key": "117ad5a4ba47d3fa",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 15,
+      "choices": {
+        "deaths": "all",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.1258859433789519,
+      "std_error": 0.009499006405958436,
+      "p_value": 4.36198225079704e-40,
+      "ci_low": 0.10726823293435811,
+      "ci_high": 0.14450365382354569,
+      "n_obs": 91,
+      "error": null,
+      "valid": true,
+      "analysis_key": "72f155127a734c33",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 16,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1354666209061026,
+      "std_error": 0.00842139002012713,
+      "p_value": 3.1975929383416204e-58,
+      "ci_low": 0.11896099976688837,
+      "ci_high": 0.1519722420453168,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "758b359a3f6925e0",
+      "repeat_of": 4
+    },
+    {
+      "spec_id": 17,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.15090338262088307,
+      "std_error": 0.008565927640673784,
+      "p_value": 1.833938858513227e-69,
+      "ci_low": 0.1341144729509863,
+      "ci_high": 0.16769229229077984,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "a007fe0b5ea8944f",
+      "repeat_of": 5
+    },
+    {
+      "spec_id": 18,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12982116136195868,
+      "std_error": 0.008578358479206393,
+      "p_value": 9.727685756949186e-52,
+      "ci_low": 0.11300788769624036,
+      "ci_high": 0.146634435027677,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "61e9d00d593866c4",
+      "repeat_of": 6
+    },
+    {
+      "spec_id": 19,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.12329321511992208,
+      "std_error": 0.00882299460660901,
+      "p_value": 2.2440072774335606e-44,
+      "ci_low": 0.10600046345517727,
+      "ci_high": 0.1405859667846669,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "822f947505cc893e",
+      "repeat_of": 7
+    },
+    {
+      "spec_id": 20,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1354666209061026,
+      "std_error": 0.00842139002012713,
+      "p_value": 3.1975929383416204e-58,
+      "ci_low": 0.11896099976688837,
+      "ci_high": 0.1519722420453168,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "758b359a3f6925e0",
+      "repeat_of": 4
+    },
+    {
+      "spec_id": 21,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.15090338262088307,
+      "std_error": 0.008565927640673784,
+      "p_value": 1.833938858513227e-69,
+      "ci_low": 0.1341144729509863,
+      "ci_high": 0.16769229229077984,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "a007fe0b5ea8944f",
+      "repeat_of": 5
+    },
+    {
+      "spec_id": 22,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12982116136195868,
+      "std_error": 0.008578358479206393,
+      "p_value": 9.727685756949186e-52,
+      "ci_low": 0.11300788769624036,
+      "ci_high": 0.146634435027677,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "61e9d00d593866c4",
+      "repeat_of": 6
+    },
+    {
+      "spec_id": 23,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.12329321511992208,
+      "std_error": 0.00882299460660901,
+      "p_value": 2.2440072774335606e-44,
+      "ci_low": 0.10600046345517727,
+      "ci_high": 0.1405859667846669,
+      "n_obs": 93,
+      "error": null,
+      "valid": false,
+      "analysis_key": "822f947505cc893e",
+      "repeat_of": 7
+    },
+    {
+      "spec_id": 24,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.10490914390041331,
+      "std_error": 0.009202832369388023,
+      "p_value": 4.1976362764581834e-30,
+      "ci_low": 0.08687192390065337,
+      "ci_high": 0.12294636390017324,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "93fd6a1281cf96e6",
+      "repeat_of": 8
+    },
+    {
+      "spec_id": 25,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.12185294806375391,
+      "std_error": 0.009296937185504254,
+      "p_value": 3.010976426249044e-39,
+      "ci_low": 0.10363128601363439,
+      "ci_high": 0.14007461011387343,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "f58186e1fbacbc24",
+      "repeat_of": 9
+    },
+    {
+      "spec_id": 26,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12555690188840374,
+      "std_error": 0.009311190115713939,
+      "p_value": 1.9292461287614078e-41,
+      "ci_low": 0.10730730460839907,
+      "ci_high": 0.1438064991684084,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "4548e1f052517df4",
+      "repeat_of": 10
+    },
+    {
+      "spec_id": 27,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.12613683412164395,
+      "std_error": 0.009463990097295543,
+      "p_value": 1.5893174658996974e-40,
+      "ci_low": 0.10758775438090096,
+      "ci_high": 0.14468591386238694,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "5fea0a916337b3f8",
+      "repeat_of": 11
+    },
+    {
+      "spec_id": 28,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.10490743062921924,
+      "std_error": 0.009213100417347953,
+      "p_value": 4.867134855702428e-30,
+      "ci_low": 0.0868500856252663,
+      "ci_high": 0.12296477563317218,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "069deb1a23656a69",
+      "repeat_of": 12
+    },
+    {
+      "spec_id": 29,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.12161879110646392,
+      "std_error": 0.009300334716117797,
+      "p_value": 4.467493681757929e-39,
+      "ci_low": 0.1033904700187055,
+      "ci_high": 0.13984711219422236,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "fbe90278b084d6f2",
+      "repeat_of": 13
+    },
+    {
+      "spec_id": 30,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.12398489067167538,
+      "std_error": 0.009375576207858572,
+      "p_value": 6.357472920980783e-40,
+      "ci_low": 0.10560909896996196,
+      "ci_high": 0.1423606823733888,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "117ad5a4ba47d3fa",
+      "repeat_of": 14
+    },
+    {
+      "spec_id": 31,
+      "choices": {
+        "deaths": "drop1",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.1258859433789519,
+      "std_error": 0.009499006405958436,
+      "p_value": 4.36198225079704e-40,
+      "ci_low": 0.10726823293435811,
+      "ci_high": 0.14450365382354569,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "72f155127a734c33",
+      "repeat_of": 15
+    },
+    {
+      "spec_id": 32,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1079169072293685,
+      "std_error": 0.008702458117560829,
+      "p_value": 2.5892625052832626e-35,
+      "ci_low": 0.09086040274198104,
+      "ci_high": 0.12497341171675597,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "9fcd6526dab8948b",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 33,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.11981242601441261,
+      "std_error": 0.00892843665780381,
+      "p_value": 4.667603606951562e-41,
+      "ci_low": 0.10231301172686998,
+      "ci_high": 0.13731184030195526,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "513aee0041c2d4db",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 34,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.08800135250185187,
+      "std_error": 0.008926124696538857,
+      "p_value": 6.276214583484172e-23,
+      "ci_low": 0.07050646957512219,
+      "ci_high": 0.10549623542858155,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "8036329ddeb6eb8a",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 35,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "all",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.08243141581229212,
+      "std_error": 0.009153515543012474,
+      "p_value": 2.1480682679073925e-19,
+      "ci_low": 0.06449085501606007,
+      "ci_high": 0.10037197660852416,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "ed2a59f396cc65ca",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 36,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.1079169072293685,
+      "std_error": 0.008702458117560829,
+      "p_value": 2.5892625052832626e-35,
+      "ci_low": 0.09086040274198104,
+      "ci_high": 0.12497341171675597,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "9fcd6526dab8948b",
+      "repeat_of": 32
+    },
+    {
+      "spec_id": 37,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.11981242601441261,
+      "std_error": 0.00892843665780381,
+      "p_value": 4.667603606951562e-41,
+      "ci_low": 0.10231301172686998,
+      "ci_high": 0.13731184030195526,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "513aee0041c2d4db",
+      "repeat_of": 33
+    },
+    {
+      "spec_id": 38,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.08800135250185187,
+      "std_error": 0.008926124696538857,
+      "p_value": 6.276214583484172e-23,
+      "ci_low": 0.07050646957512219,
+      "ci_high": 0.10549623542858155,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "8036329ddeb6eb8a",
+      "repeat_of": 34
+    },
+    {
+      "spec_id": 39,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop1",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.08243141581229212,
+      "std_error": 0.009153515543012474,
+      "p_value": 2.1480682679073925e-19,
+      "ci_low": 0.06449085501606007,
+      "ci_high": 0.10037197660852416,
+      "n_obs": 92,
+      "error": null,
+      "valid": false,
+      "analysis_key": "ed2a59f396cc65ca",
+      "repeat_of": 35
+    },
+    {
+      "spec_id": 40,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.05606210432120009,
+      "std_error": 0.009665854938374525,
+      "p_value": 6.630895960490083e-09,
+      "ci_low": 0.037117376762197396,
+      "ci_high": 0.07500683188020278,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "1e9e01c965001c50",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 41,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.06611218557967487,
+      "std_error": 0.009695542999184237,
+      "p_value": 9.178980300219822e-12,
+      "ci_low": 0.047109270490714304,
+      "ci_high": 0.08511510066863542,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "e7e19f2e7f46cebd",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 42,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.08022362474962516,
+      "std_error": 0.00963563526992685,
+      "p_value": 8.381598850929752e-17,
+      "ci_low": 0.06133812665240465,
+      "ci_high": 0.09910912284684567,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "143100cf9383f15c",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 43,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop2",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.07720427781018044,
+      "std_error": 0.009780057701810849,
+      "p_value": 2.925316896757701e-15,
+      "ci_low": 0.0580357169479076,
+      "ci_high": 0.09637283867245328,
+      "n_obs": 91,
+      "error": null,
+      "valid": false,
+      "analysis_key": "17e57aef36862416",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 44,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "damage+pressure"
+      },
+      "estimate": 0.055647338592866094,
+      "std_error": 0.009629063124247966,
+      "p_value": 7.510035852726973e-09,
+      "ci_low": 0.036774721664477344,
+      "ci_high": 0.07451995552125484,
+      "n_obs": 90,
+      "error": null,
+      "valid": false,
+      "analysis_key": "cf443a4650d07934",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 45,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "damage+wind"
+      },
+      "estimate": 0.06522282514252295,
+      "std_error": 0.009687377239911487,
+      "p_value": 1.664699118623986e-11,
+      "ci_low": 0.0462359146476434,
+      "ci_high": 0.0842097356374025,
+      "n_obs": 90,
+      "error": null,
+      "valid": false,
+      "analysis_key": "84d07bb3781ca998",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 46,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "log_damage+pressure"
+      },
+      "estimate": 0.07808693420838772,
+      "std_error": 0.009717975957710586,
+      "p_value": 9.334379014715372e-16,
+      "ci_low": 0.059040051328648833,
+      "ci_high": 0.0971338170881266,
+      "n_obs": 90,
+      "error": null,
+      "valid": false,
+      "analysis_key": "e0f7d9044a3a1810",
+      "repeat_of": null
+    },
+    {
+      "spec_id": 47,
+      "choices": {
+        "deaths": "drop2",
+        "cost": "drop3",
+        "controls": "log_damage+wind"
+      },
+      "estimate": 0.07665830244568911,
+      "std_error": 0.009824423414329793,
+      "p_value": 6.053423328478873e-15,
+      "ci_low": 0.05740278638473069,
+      "ci_high": 0.09591381850664753,
+      "n_obs": 90,
+      "error": null,
+      "valid": false,
+      "analysis_key": "eb33f89954ca6a2e",
+      "repeat_of": null
+    }
+  ],
+  "verdict": {
+    "n_specs": 48,
+    "n_ok": 48,
+    "n_valid": 16,
+    "median_estimate": 0.12601138875029794,
+    "share_same_sign": 1.0,
+    "share_significant": 1.0,
+    "alpha": 0.05,
+    "permutation_p": 0.001996007984031936,
+    "label": "consistent",
+    "explanation": "16 of 16 analyses (100%) find a significant positive effect (median +0.126); 100% point in the same direction. A pattern this strong is unlikely to arise by chance (p = 0.002). The result is consistent across reasonable analyses.",
+    "n_repeats": 0
+  },
+  "reported_estimate": null,
+  "cherry_pick": null,
+  "notes": "",
+  "data_sha256": "7e8e5a7a2e2500f14fe7ad14036b297629992d7cfccf7a409d1ed956a56f444e"
+}

@@ -57,7 +57,9 @@ def main() -> None:
     table.to_csv(f"{RESULTS}/threshold_sensitivity.csv", index=False)
     print(table.to_string(index=False))
     n_changed = int((runs.label_80 != runs.label_95).sum())
-    print(f"\nRuns whose label differs between the 80% and 95% cut-offs: {n_changed} of {len(runs)}")
+    print(
+        f"\nRuns whose label differs between the 80% and 95% cut-offs: {n_changed} of {len(runs)}"
+    )
 
 
 if __name__ == "__main__":

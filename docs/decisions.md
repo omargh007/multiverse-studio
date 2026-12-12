@@ -103,3 +103,13 @@ Different choices can lead to exactly the same analysis: two rules that pick the
 - **Effect:** repeats are left out of the verdict, the luck check, the importance and cherry-pick checks and the curve; the app, the PDF and the methods text say how many there were. Planned analyses are not removed from the plan, so the fingerprint of the plan and the saved files keep every one.
 - **Why:** counting the same analysis twice gives it double weight. In the fertility case study it changed three of 30 labels, including the run with the original choices.
 
+## D-19: Negative binomial regression (version 1.1)
+A fourth model family, `negbin`, for counts whose variance is far larger than their mean.
+
+- **Why:** Poisson regression assumes the variance equals the mean. Death counts per storm do not follow that, so Poisson gives standard errors that are too small: in the hurricane case study it found every one of the 28 analyses significant, where the negative binomial model finds 8 (rating) and 4 (female or male name). The original hurricane study used a negative binomial model, and one of Dr Seif's review comments asked for it.
+- **How:** `core.models.fit_negbin` fits `statsmodels.NegativeBinomial` by maximum likelihood (the overdispersion is estimated). The other columns are standardised and the Poisson fit gives the start values, because raw columns on very different scales (dollars next to millibars) stop the optimiser; three optimisers are tried before an analysis is called unfittable. The coefficient of X is unaffected by the scaling.
+- **Luck check:** the same bootstrap under the null as for the other count models (D-17): the model without X is fitted, new outcomes are drawn from it, rows are resampled, every analysis is fitted again. The overdispersion estimated once from the model without X is kept fixed in the draws so that each refit stays fast.
+- **Checks:** simulated overdispersed counts (`tests/core/test_negbin.py`): the interval is wider than Poisson's, Poisson is significant far more often than negative binomial when there is no effect, and the luck check rejected 9% of 80 data sets without an effect and 74% with a small one (design as in `examples/simulations/luck_check.py`).
+- **Limit:** the luck check for count models (logistic, Poisson, negative binomial) assumes the model without X describes the outcome well. On the hurricane data the negative binomial luck check (p = 0.007) and shuffling the factor (p = 0.43) disagree, so the label for count models should be read together with the share of significant analyses. The interface suggests Poisson for counts as before; the reader picks negative binomial.
+- **Scope:** no change to the signatures in `core/api.py`; `ModelFamily` gains one value.
+

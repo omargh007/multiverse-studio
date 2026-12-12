@@ -561,7 +561,7 @@ def test_count_outcome_can_use_linear_regression(wb):
     assert count_cols, "the example needs a whole-number column"
     y = count_cols[0]
     wb.set_question(y, "sleep_hours")
-    assert wb.session.family == "poisson" and wb.family_options() == ["poisson", "linear"]
+    assert wb.session.family == "poisson" and wb.family_options() == ["poisson", "negbin", "linear"]
     assert wb.open_block == "question"  # the model choice is not folded away unseen
     wb.set_family("linear")
     assert wb.session.family == "linear" and wb.suggested and not wb.choices_confirmed

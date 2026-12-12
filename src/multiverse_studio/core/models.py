@@ -164,6 +164,33 @@ def analysis_key(family: str, endog: pd.Series, exog: pd.DataFrame) -> str:
     return h.hexdigest()[:16]
 
 
+def fit_negbin(endog: pd.Series, exog: pd.DataFrame, x: str):
+    """Negative binomial regression by maximum likelihood (the overdispersion is estimated).
+
+    The other columns are standardised first and the Poisson fit supplies the start
+    values: raw columns on very different scales (a damage in dollars next to a
+    pressure in millibars) stall the optimiser. The coefficient of ``x`` is not
+    affected, because ``x`` itself is left as it is. Raises ``ValueError`` when no
+    optimiser converges.
+    """
+    scaled = exog.copy()
+    for col in scaled.columns:
+        if col not in ("const", x) and scaled[col].std() > 0:
+            scaled[col] = (scaled[col] - scaled[col].mean()) / scaled[col].std()
+    start = sm.GLM(endog, scaled, family=sm.families.Poisson()).fit().params.to_numpy()
+    start = np.append(start, 1.0)
+    for method in ("newton", "nm", "bfgs"):
+        try:
+            res = sm.NegativeBinomial(endog, scaled).fit(
+                start_params=start, disp=0, maxiter=2000, method=method
+            )
+        except Exception:  # singular Hessian and the like: try the next optimiser
+            continue
+        if res.mle_retvals["converged"] and np.isfinite(res.bse[x]):
+            return res
+    raise ValueError("the negative binomial model did not converge")
+
+
 def _error(spec: Spec, n: int, msg: str) -> SpecResult:
     return SpecResult(spec.id, dict(spec.choices), None, None, None, None, None, n, error=msg)
 
@@ -194,7 +221,8 @@ def fit_one(
 ) -> SpecResult:
     """Fit one universe with statsmodels and return the coefficient of X.
 
-    linear -> OLS, logistic -> Logit, poisson -> Poisson GLM. Categorical
+    linear -> OLS, logistic -> Logit, poisson -> Poisson GLM, negbin -> negative binomial
+    (overdispersed counts). Categorical
     controls are dummy-coded. Never raises for data problems: returns a
     SpecResult with ``error`` set instead.
     """
@@ -211,7 +239,7 @@ def fit_one(
         return _error(spec, n, f"'{x}' has only one value in these rows.")
     if family == "logistic" and endog.nunique() < 2:
         return _error(spec, n, f"'{y}' has only one value in these rows.")
-    if family == "poisson" and (col := _zero_group(data, endog, [x, *controls])):
+    if family in ("poisson", "negbin") and (col := _zero_group(data, endog, [x, *controls])):
         why = f"Every row in one group of '{col}' has a count of 0, "
         return _error(spec, n, why + "so no effect can be estimated.")
 
@@ -233,6 +261,8 @@ def fit_one(
                     unit = float(spread[x])
             elif family == "poisson":
                 res = sm.GLM(endog, exog, family=sm.families.Poisson()).fit()
+            elif family == "negbin":
+                res = fit_negbin(endog, exog, x)
             else:
                 return _error(spec, n, f"Unknown model family '{family}'.")
         if family == "logistic" and not res.mle_retvals["converged"]:
