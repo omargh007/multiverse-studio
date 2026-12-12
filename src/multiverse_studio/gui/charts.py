@@ -35,7 +35,8 @@ def curve_frame(
 ) -> pd.DataFrame:
     """One row per fitted analysis, sorted by estimate, with its rank and labels."""
     shown = sorted(
-        (r for r in results if r.ok and (show_invalid or r.valid)), key=lambda r: r.estimate
+        (r for r in results if r.ok and r.repeat_of is None and (show_invalid or r.valid)),
+        key=lambda r: r.estimate,
     )
     cats, _ = categorize(shown, alpha)
     rows = []

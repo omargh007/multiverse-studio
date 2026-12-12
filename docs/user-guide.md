@@ -65,7 +65,7 @@ Keeping equal something that the factor or the outcome causes distorts the effec
 Answers belong to your question. If you change the outcome or the factor, the questions start blank. Go back to an earlier question and its answers return, until you load other data.
 
 ### Run
-Open **Run settings**. The **Luck check** shuffles the factor to see how often chance alone gives a pattern as strong as yours. It starts at 500 shuffles, the number the verdict rule is defined with. Fewer shuffles run faster but a real effect is sometimes labelled fragile, so use fewer only while exploring.
+Open **Run settings**. The **Luck check** removes the effect of the factor from your data, resamples the rows and runs every analysis again, to see how often data with no effect give a pattern as strong as yours (the bootstrap under the null of Simonsohn, Simmons and Nelson). It starts at 500 draws, the number the verdict rule is defined with. Fewer draws run faster but a real effect is sometimes labelled fragile, so use fewer only while exploring.
 
 Press **Lock plan and run**. You can cancel while it runs.
 
@@ -89,7 +89,10 @@ When some analyses were left out as unfair, a box under the verdict shows two re
 ### The curve
 Each dot is one analysis, sorted by the effect it found, with its 95% interval (99% if you chose a significance level of 0.01). Blue is significant in the typical direction, orange is significant in the opposite direction, grey is not significant, and a hollow dot is left out. The rows underneath show the choices behind each dot. Click a dot, or type its position, to see that analysis and its code. Its heading gives its position on the curve and its own analysis number, which the saved files use.
 
-In the example, 12 of the 18 analyses that keep nothing equal find a significant link between more sleep and higher grades. The other 72 analyses keep study time equal, and none of them is significant.
+In the example, 10 of the 14 analyses that keep nothing equal find a significant link between more sleep and higher grades. The other 48 keep study time equal, and none of them is significant.
+
+### Repeated analyses
+Different choices sometimes lead to exactly the same rows and model, for example keeping `has_job` equal among students who all have a job. The app spots these repeats, counts each distinct analysis once in the verdict and the luck check, and draws it once on the curve. A note under the verdict says how many it found: 28 of the 90 in the example.
 
 ### Which choice matters most, and cherry-picking
 ![Which choice matters most, and the cherry-pick check](screenshots/guide/checks.png)
@@ -121,7 +124,7 @@ The script and the JSON report name only the data file, not where it is on your 
 **Changing the plan after you have seen results** is allowed. Press **Edit** and the app warns you. As soon as you change something, the results are cleared and the change is recorded. The note appears with later results, in the saved report and analysis files, and at the top of the script.
 
 ## 6. Before you report
-- Keep the luck check at 500 shuffles.
+- Keep the luck check at 500 draws.
 - Report the numbers (how many analyses, typical effect, how many significant), not only the label.
 - A consistent result means the answer does not depend on these choices. It does not prove that X causes Y.
 - The fairness rules are only as good as your answers about what causes what.
@@ -132,4 +135,4 @@ The script and the JSON report name only the data file, not where it is on your 
 | The file could not be loaded | Save it as "CSV UTF-8" or `.xlsx` and load it again |
 | Your column is not in the list | It was read as category, text or date. Recode it as numbers or two values |
 | Many analyses "Could not be fitted" | Too few rows after filtering (at least 10 are needed), the same column is used to keep equal and to pick who to include, or a group always gives the same yes/no answer or has only zero counts |
-| The run takes long | Untick some choices, lower **Most analyses to run**, or use fewer shuffles while exploring |
+| The run takes long | Untick some choices, lower **Most analyses to run**, or use fewer luck-check draws while exploring |

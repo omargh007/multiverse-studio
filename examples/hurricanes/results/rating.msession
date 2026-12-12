@@ -540,7 +540,7 @@
       "n_permutations": 500
     },
     "sha256": "55b6f27c9247a4788b29311a4c096be2369ffb409be2b59257697a4d7c6f73ec",
-    "locked_at": "2026-11-28T20:32:55+00:00"
+    "locked_at": "2026-12-09T12:56:21+00:00"
   },
   "specs": [
     {
@@ -943,7 +943,9 @@
       "ci_high": 0.10078185717281614,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "43c94d4d29b5609d",
+      "repeat_of": null
     },
     {
       "spec_id": 1,
@@ -952,14 +954,16 @@
         "cost": "all",
         "controls": "damage+wind"
       },
-      "estimate": 0.03285534422774997,
-      "std_error": 0.04082045785432994,
-      "p_value": 0.42301330504365986,
-      "ci_low": -0.04824162013131849,
-      "ci_high": 0.11395230858681843,
+      "estimate": 0.032855344227750154,
+      "std_error": 0.040820457854330014,
+      "p_value": 0.42301330504365814,
+      "ci_low": -0.04824162013131846,
+      "ci_high": 0.11395230858681876,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "6af329be6f2d41bf",
+      "repeat_of": null
     },
     {
       "spec_id": 2,
@@ -975,7 +979,9 @@
       "ci_high": 0.09810469306476924,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "dc4ae612f0bc904b",
+      "repeat_of": null
     },
     {
       "spec_id": 3,
@@ -991,7 +997,9 @@
       "ci_high": 0.10451999313787776,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "f77d9e242dcaf36d",
+      "repeat_of": null
     },
     {
       "spec_id": 4,
@@ -1000,14 +1008,16 @@
         "cost": "drop1",
         "controls": "damage+pressure"
       },
-      "estimate": 0.02692911818924997,
-      "std_error": 0.039072860865535755,
-      "p_value": 0.4924886966490172,
-      "ci_low": -0.05070782407934213,
+      "estimate": 0.026929118189250013,
+      "std_error": 0.039072860865535734,
+      "p_value": 0.4924886966490161,
+      "ci_low": -0.05070782407934204,
       "ci_high": 0.10456606045784206,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "b06c6e0ebdfb02eb",
+      "repeat_of": null
     },
     {
       "spec_id": 5,
@@ -1016,14 +1026,16 @@
         "cost": "drop1",
         "controls": "damage+wind"
       },
-      "estimate": 0.036795468953054036,
-      "std_error": 0.041023867993499746,
-      "p_value": 0.37217696386893623,
-      "ci_low": -0.04471808292138743,
-      "ci_high": 0.1183090208274955,
+      "estimate": 0.036795468953054085,
+      "std_error": 0.04102386799349974,
+      "p_value": 0.3721769638689355,
+      "ci_low": -0.04471808292138737,
+      "ci_high": 0.11830902082749553,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "cac30a79065f8b7b",
+      "repeat_of": null
     },
     {
       "spec_id": 6,
@@ -1032,14 +1044,16 @@
         "cost": "drop1",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.012473737580112887,
-      "std_error": 0.03717902229906543,
-      "p_value": 0.7380339618507622,
-      "ci_low": -0.06140018779659917,
-      "ci_high": 0.08634766295682494,
+      "estimate": 0.012473737580113038,
+      "std_error": 0.037179022299065424,
+      "p_value": 0.7380339618507592,
+      "ci_low": -0.061400187796599004,
+      "ci_high": 0.08634766295682508,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "c7595b487cb7ccd6",
+      "repeat_of": null
     },
     {
       "spec_id": 7,
@@ -1048,14 +1062,16 @@
         "cost": "drop1",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.013822380623334069,
-      "std_error": 0.03751179402301735,
-      "p_value": 0.7133897011133287,
-      "ci_low": -0.060712755080668444,
-      "ci_high": 0.08835751632733659,
+      "estimate": 0.013822380623334404,
+      "std_error": 0.03751179402301734,
+      "p_value": 0.7133897011133219,
+      "ci_low": -0.06071275508066808,
+      "ci_high": 0.08835751632733689,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "a9511a169f3c289c",
+      "repeat_of": null
     },
     {
       "spec_id": 8,
@@ -1064,14 +1080,16 @@
         "cost": "drop2",
         "controls": "damage+pressure"
       },
-      "estimate": 0.01362224588587898,
-      "std_error": 0.039171061772574706,
-      "p_value": 0.7288486305957098,
-      "ci_low": -0.06422200816943438,
-      "ci_high": 0.09146649994119235,
+      "estimate": 0.013622245885868123,
+      "std_error": 0.03917106177257494,
+      "p_value": 0.7288486305959188,
+      "ci_low": -0.06422200816944572,
+      "ci_high": 0.09146649994118196,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "12143e780f580e75",
+      "repeat_of": null
     },
     {
       "spec_id": 9,
@@ -1080,14 +1098,16 @@
         "cost": "drop2",
         "controls": "damage+wind"
       },
-      "estimate": 0.022363144378212053,
-      "std_error": 0.04112581760849196,
+      "estimate": 0.022363144378212067,
+      "std_error": 0.041125817608491995,
       "p_value": 0.5879721112294486,
-      "ci_low": -0.05936577613803925,
-      "ci_high": 0.10409206489446335,
+      "ci_low": -0.059365776138039304,
+      "ci_high": 0.10409206489446343,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "202fab6adba572c3",
+      "repeat_of": null
     },
     {
       "spec_id": 10,
@@ -1103,7 +1123,9 @@
       "ci_high": 0.08996579044168793,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "55ac5fc31474f113",
+      "repeat_of": null
     },
     {
       "spec_id": 11,
@@ -1112,14 +1134,16 @@
         "cost": "drop2",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.017477004109021123,
-      "std_error": 0.038299127994424,
-      "p_value": 0.6492776477824036,
-      "ci_low": -0.058634464786169384,
-      "ci_high": 0.09358847300421164,
+      "estimate": 0.017477004109021192,
+      "std_error": 0.03829912799442405,
+      "p_value": 0.6492776477824026,
+      "ci_low": -0.058634464786169425,
+      "ci_high": 0.0935884730042118,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "2353c163b9495aa4",
+      "repeat_of": null
     },
     {
       "spec_id": 12,
@@ -1128,14 +1152,16 @@
         "cost": "drop3",
         "controls": "damage+pressure"
       },
-      "estimate": 0.014429828091583198,
-      "std_error": 0.03934302905445174,
-      "p_value": 0.7146814021477568,
-      "ci_low": -0.06376870227984452,
-      "ci_high": 0.0926283584630109,
+      "estimate": 0.014429828091583444,
+      "std_error": 0.03934302905445204,
+      "p_value": 0.7146814021477542,
+      "ci_low": -0.06376870227984487,
+      "ci_high": 0.09262835846301175,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "8b4e9b369facee55",
+      "repeat_of": null
     },
     {
       "spec_id": 13,
@@ -1144,14 +1170,16 @@
         "cost": "drop3",
         "controls": "damage+wind"
       },
-      "estimate": 0.02326648968264629,
-      "std_error": 0.04124616070137198,
-      "p_value": 0.574145148950532,
-      "ci_low": -0.05871472091115433,
-      "ci_high": 0.1052477002764469,
+      "estimate": 0.023266489682646163,
+      "std_error": 0.041246160701371944,
+      "p_value": 0.5741451489505337,
+      "ci_low": -0.058714720911154386,
+      "ci_high": 0.10524770027644671,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "4afa58f2e8e2e39c",
+      "repeat_of": null
     },
     {
       "spec_id": 14,
@@ -1160,14 +1188,16 @@
         "cost": "drop3",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.012250797752305132,
-      "std_error": 0.0379004087883042,
-      "p_value": 0.7472917455373386,
-      "ci_low": -0.0630803686309395,
-      "ci_high": 0.08758196413554976,
+      "estimate": 0.01225079775230523,
+      "std_error": 0.03790040878830422,
+      "p_value": 0.7472917455373368,
+      "ci_low": -0.06308036863093944,
+      "ci_high": 0.08758196413554989,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "b065ef08c02a0a34",
+      "repeat_of": null
     },
     {
       "spec_id": 15,
@@ -1176,14 +1206,16 @@
         "cost": "drop3",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.015314111700363953,
+      "estimate": 0.015314111700364019,
       "std_error": 0.038164787263207677,
-      "p_value": 0.6892104859024173,
-      "ci_low": -0.06054253552907271,
-      "ci_high": 0.09117075892980062,
+      "p_value": 0.6892104859024161,
+      "ci_low": -0.06054253552907264,
+      "ci_high": 0.09117075892980069,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "7dfc9111f488d149",
+      "repeat_of": null
     },
     {
       "spec_id": 16,
@@ -1192,14 +1224,16 @@
         "cost": "all",
         "controls": "damage+pressure"
       },
-      "estimate": 0.02692911818924997,
-      "std_error": 0.039072860865535755,
-      "p_value": 0.4924886966490172,
-      "ci_low": -0.05070782407934213,
+      "estimate": 0.026929118189250013,
+      "std_error": 0.039072860865535734,
+      "p_value": 0.4924886966490161,
+      "ci_low": -0.05070782407934204,
       "ci_high": 0.10456606045784206,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b06c6e0ebdfb02eb",
+      "repeat_of": 4
     },
     {
       "spec_id": 17,
@@ -1208,14 +1242,16 @@
         "cost": "all",
         "controls": "damage+wind"
       },
-      "estimate": 0.036795468953054036,
-      "std_error": 0.041023867993499746,
-      "p_value": 0.37217696386893623,
-      "ci_low": -0.04471808292138743,
-      "ci_high": 0.1183090208274955,
+      "estimate": 0.036795468953054085,
+      "std_error": 0.04102386799349974,
+      "p_value": 0.3721769638689355,
+      "ci_low": -0.04471808292138737,
+      "ci_high": 0.11830902082749553,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "cac30a79065f8b7b",
+      "repeat_of": 5
     },
     {
       "spec_id": 18,
@@ -1224,14 +1260,16 @@
         "cost": "all",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.012473737580112887,
-      "std_error": 0.03717902229906543,
-      "p_value": 0.7380339618507622,
-      "ci_low": -0.06140018779659917,
-      "ci_high": 0.08634766295682494,
+      "estimate": 0.012473737580113038,
+      "std_error": 0.037179022299065424,
+      "p_value": 0.7380339618507592,
+      "ci_low": -0.061400187796599004,
+      "ci_high": 0.08634766295682508,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "c7595b487cb7ccd6",
+      "repeat_of": 6
     },
     {
       "spec_id": 19,
@@ -1240,14 +1278,16 @@
         "cost": "all",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.013822380623334069,
-      "std_error": 0.03751179402301735,
-      "p_value": 0.7133897011133287,
-      "ci_low": -0.060712755080668444,
-      "ci_high": 0.08835751632733659,
+      "estimate": 0.013822380623334404,
+      "std_error": 0.03751179402301734,
+      "p_value": 0.7133897011133219,
+      "ci_low": -0.06071275508066808,
+      "ci_high": 0.08835751632733689,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a9511a169f3c289c",
+      "repeat_of": 7
     },
     {
       "spec_id": 20,
@@ -1256,14 +1296,16 @@
         "cost": "drop1",
         "controls": "damage+pressure"
       },
-      "estimate": 0.02692911818924997,
-      "std_error": 0.039072860865535755,
-      "p_value": 0.4924886966490172,
-      "ci_low": -0.05070782407934213,
+      "estimate": 0.026929118189250013,
+      "std_error": 0.039072860865535734,
+      "p_value": 0.4924886966490161,
+      "ci_low": -0.05070782407934204,
       "ci_high": 0.10456606045784206,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b06c6e0ebdfb02eb",
+      "repeat_of": 4
     },
     {
       "spec_id": 21,
@@ -1272,14 +1314,16 @@
         "cost": "drop1",
         "controls": "damage+wind"
       },
-      "estimate": 0.036795468953054036,
-      "std_error": 0.041023867993499746,
-      "p_value": 0.37217696386893623,
-      "ci_low": -0.04471808292138743,
-      "ci_high": 0.1183090208274955,
+      "estimate": 0.036795468953054085,
+      "std_error": 0.04102386799349974,
+      "p_value": 0.3721769638689355,
+      "ci_low": -0.04471808292138737,
+      "ci_high": 0.11830902082749553,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "cac30a79065f8b7b",
+      "repeat_of": 5
     },
     {
       "spec_id": 22,
@@ -1288,14 +1332,16 @@
         "cost": "drop1",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.012473737580112887,
-      "std_error": 0.03717902229906543,
-      "p_value": 0.7380339618507622,
-      "ci_low": -0.06140018779659917,
-      "ci_high": 0.08634766295682494,
+      "estimate": 0.012473737580113038,
+      "std_error": 0.037179022299065424,
+      "p_value": 0.7380339618507592,
+      "ci_low": -0.061400187796599004,
+      "ci_high": 0.08634766295682508,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "c7595b487cb7ccd6",
+      "repeat_of": 6
     },
     {
       "spec_id": 23,
@@ -1304,14 +1350,16 @@
         "cost": "drop1",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.013822380623334069,
-      "std_error": 0.03751179402301735,
-      "p_value": 0.7133897011133287,
-      "ci_low": -0.060712755080668444,
-      "ci_high": 0.08835751632733659,
+      "estimate": 0.013822380623334404,
+      "std_error": 0.03751179402301734,
+      "p_value": 0.7133897011133219,
+      "ci_low": -0.06071275508066808,
+      "ci_high": 0.08835751632733689,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a9511a169f3c289c",
+      "repeat_of": 7
     },
     {
       "spec_id": 24,
@@ -1320,14 +1368,16 @@
         "cost": "drop2",
         "controls": "damage+pressure"
       },
-      "estimate": 0.01362224588587898,
-      "std_error": 0.039171061772574706,
-      "p_value": 0.7288486305957098,
-      "ci_low": -0.06422200816943438,
-      "ci_high": 0.09146649994119235,
+      "estimate": 0.013622245885868123,
+      "std_error": 0.03917106177257494,
+      "p_value": 0.7288486305959188,
+      "ci_low": -0.06422200816944572,
+      "ci_high": 0.09146649994118196,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "12143e780f580e75",
+      "repeat_of": 8
     },
     {
       "spec_id": 25,
@@ -1336,14 +1386,16 @@
         "cost": "drop2",
         "controls": "damage+wind"
       },
-      "estimate": 0.022363144378212053,
-      "std_error": 0.04112581760849196,
+      "estimate": 0.022363144378212067,
+      "std_error": 0.041125817608491995,
       "p_value": 0.5879721112294486,
-      "ci_low": -0.05936577613803925,
-      "ci_high": 0.10409206489446335,
+      "ci_low": -0.059365776138039304,
+      "ci_high": 0.10409206489446343,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "202fab6adba572c3",
+      "repeat_of": 9
     },
     {
       "spec_id": 26,
@@ -1359,7 +1411,9 @@
       "ci_high": 0.08996579044168793,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "55ac5fc31474f113",
+      "repeat_of": 10
     },
     {
       "spec_id": 27,
@@ -1368,14 +1422,16 @@
         "cost": "drop2",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.017477004109021123,
-      "std_error": 0.038299127994424,
-      "p_value": 0.6492776477824036,
-      "ci_low": -0.058634464786169384,
-      "ci_high": 0.09358847300421164,
+      "estimate": 0.017477004109021192,
+      "std_error": 0.03829912799442405,
+      "p_value": 0.6492776477824026,
+      "ci_low": -0.058634464786169425,
+      "ci_high": 0.0935884730042118,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "2353c163b9495aa4",
+      "repeat_of": 11
     },
     {
       "spec_id": 28,
@@ -1384,14 +1440,16 @@
         "cost": "drop3",
         "controls": "damage+pressure"
       },
-      "estimate": 0.014429828091583198,
-      "std_error": 0.03934302905445174,
-      "p_value": 0.7146814021477568,
-      "ci_low": -0.06376870227984452,
-      "ci_high": 0.0926283584630109,
+      "estimate": 0.014429828091583444,
+      "std_error": 0.03934302905445204,
+      "p_value": 0.7146814021477542,
+      "ci_low": -0.06376870227984487,
+      "ci_high": 0.09262835846301175,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "8b4e9b369facee55",
+      "repeat_of": 12
     },
     {
       "spec_id": 29,
@@ -1400,14 +1458,16 @@
         "cost": "drop3",
         "controls": "damage+wind"
       },
-      "estimate": 0.02326648968264629,
-      "std_error": 0.04124616070137198,
-      "p_value": 0.574145148950532,
-      "ci_low": -0.05871472091115433,
-      "ci_high": 0.1052477002764469,
+      "estimate": 0.023266489682646163,
+      "std_error": 0.041246160701371944,
+      "p_value": 0.5741451489505337,
+      "ci_low": -0.058714720911154386,
+      "ci_high": 0.10524770027644671,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "4afa58f2e8e2e39c",
+      "repeat_of": 13
     },
     {
       "spec_id": 30,
@@ -1416,14 +1476,16 @@
         "cost": "drop3",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.012250797752305132,
-      "std_error": 0.0379004087883042,
-      "p_value": 0.7472917455373386,
-      "ci_low": -0.0630803686309395,
-      "ci_high": 0.08758196413554976,
+      "estimate": 0.01225079775230523,
+      "std_error": 0.03790040878830422,
+      "p_value": 0.7472917455373368,
+      "ci_low": -0.06308036863093944,
+      "ci_high": 0.08758196413554989,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b065ef08c02a0a34",
+      "repeat_of": 14
     },
     {
       "spec_id": 31,
@@ -1432,14 +1494,16 @@
         "cost": "drop3",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.015314111700363953,
+      "estimate": 0.015314111700364019,
       "std_error": 0.038164787263207677,
-      "p_value": 0.6892104859024173,
-      "ci_low": -0.06054253552907271,
-      "ci_high": 0.09117075892980062,
+      "p_value": 0.6892104859024161,
+      "ci_low": -0.06054253552907264,
+      "ci_high": 0.09117075892980069,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "7dfc9111f488d149",
+      "repeat_of": 15
     },
     {
       "spec_id": 32,
@@ -1448,14 +1512,16 @@
         "cost": "all",
         "controls": "damage+pressure"
       },
-      "estimate": 0.017828455410586745,
-      "std_error": 0.036680640265900635,
-      "p_value": 0.6281431355179566,
-      "ci_low": -0.055066609225355674,
-      "ci_high": 0.09072352004652917,
+      "estimate": 0.017828455410586804,
+      "std_error": 0.03668064026590064,
+      "p_value": 0.6281431355179555,
+      "ci_low": -0.055066609225355626,
+      "ci_high": 0.09072352004652924,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "622304b82bee7f4c",
+      "repeat_of": null
     },
     {
       "spec_id": 33,
@@ -1464,14 +1530,16 @@
         "cost": "all",
         "controls": "damage+wind"
       },
-      "estimate": 0.024892342400452593,
-      "std_error": 0.038099020766802834,
-      "p_value": 0.5152282985148208,
-      "ci_low": -0.05082145542940692,
-      "ci_high": 0.10060614023031211,
+      "estimate": 0.024892342400452645,
+      "std_error": 0.03809902076680285,
+      "p_value": 0.51522829851482,
+      "ci_low": -0.0508214554294069,
+      "ci_high": 0.10060614023031218,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b5244eab9a361746",
+      "repeat_of": null
     },
     {
       "spec_id": 34,
@@ -1480,14 +1548,16 @@
         "cost": "all",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.003137674814565408,
+      "estimate": 0.003137674814565304,
       "std_error": 0.03505279205570432,
-      "p_value": 0.9288777664605639,
-      "ci_low": -0.06652238357177032,
-      "ci_high": 0.07279773320090113,
+      "p_value": 0.9288777664605662,
+      "ci_low": -0.06652238357177043,
+      "ci_high": 0.07279773320090102,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a3e1cd3520dd044d",
+      "repeat_of": null
     },
     {
       "spec_id": 35,
@@ -1496,14 +1566,16 @@
         "cost": "all",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.003834669967077358,
-      "std_error": 0.03524262285065659,
-      "p_value": 0.9136027118818718,
-      "ci_low": -0.06620263723409985,
-      "ci_high": 0.07387197716825457,
+      "estimate": 0.0038346699670776425,
+      "std_error": 0.03524262285065661,
+      "p_value": 0.9136027118818654,
+      "ci_low": -0.06620263723409961,
+      "ci_high": 0.07387197716825489,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "3502b3f47388d0b1",
+      "repeat_of": null
     },
     {
       "spec_id": 36,
@@ -1512,14 +1584,16 @@
         "cost": "drop1",
         "controls": "damage+pressure"
       },
-      "estimate": 0.017828455410586745,
-      "std_error": 0.036680640265900635,
-      "p_value": 0.6281431355179566,
-      "ci_low": -0.055066609225355674,
-      "ci_high": 0.09072352004652917,
+      "estimate": 0.017828455410586804,
+      "std_error": 0.03668064026590064,
+      "p_value": 0.6281431355179555,
+      "ci_low": -0.055066609225355626,
+      "ci_high": 0.09072352004652924,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "622304b82bee7f4c",
+      "repeat_of": 32
     },
     {
       "spec_id": 37,
@@ -1528,14 +1602,16 @@
         "cost": "drop1",
         "controls": "damage+wind"
       },
-      "estimate": 0.024892342400452593,
-      "std_error": 0.038099020766802834,
-      "p_value": 0.5152282985148208,
-      "ci_low": -0.05082145542940692,
-      "ci_high": 0.10060614023031211,
+      "estimate": 0.024892342400452645,
+      "std_error": 0.03809902076680285,
+      "p_value": 0.51522829851482,
+      "ci_low": -0.0508214554294069,
+      "ci_high": 0.10060614023031218,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b5244eab9a361746",
+      "repeat_of": 33
     },
     {
       "spec_id": 38,
@@ -1544,14 +1620,16 @@
         "cost": "drop1",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.003137674814565408,
+      "estimate": 0.003137674814565304,
       "std_error": 0.03505279205570432,
-      "p_value": 0.9288777664605639,
-      "ci_low": -0.06652238357177032,
-      "ci_high": 0.07279773320090113,
+      "p_value": 0.9288777664605662,
+      "ci_low": -0.06652238357177043,
+      "ci_high": 0.07279773320090102,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a3e1cd3520dd044d",
+      "repeat_of": 34
     },
     {
       "spec_id": 39,
@@ -1560,14 +1638,16 @@
         "cost": "drop1",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.003834669967077358,
-      "std_error": 0.03524262285065659,
-      "p_value": 0.9136027118818718,
-      "ci_low": -0.06620263723409985,
-      "ci_high": 0.07387197716825457,
+      "estimate": 0.0038346699670776425,
+      "std_error": 0.03524262285065661,
+      "p_value": 0.9136027118818654,
+      "ci_low": -0.06620263723409961,
+      "ci_high": 0.07387197716825489,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "3502b3f47388d0b1",
+      "repeat_of": 35
     },
     {
       "spec_id": 40,
@@ -1576,14 +1656,16 @@
         "cost": "drop2",
         "controls": "damage+pressure"
       },
-      "estimate": 0.003766079133353668,
-      "std_error": 0.036588756748808716,
+      "estimate": 0.0037660791333536644,
+      "std_error": 0.03658875674880871,
       "p_value": 0.9182554492288826,
-      "ci_low": -0.06895803679362654,
-      "ci_high": 0.07649019506033387,
+      "ci_low": -0.06895803679362653,
+      "ci_high": 0.07649019506033386,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "f9406b8a5b98ad8b",
+      "repeat_of": null
     },
     {
       "spec_id": 41,
@@ -1599,7 +1681,9 @@
       "ci_high": 0.08522621677719977,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "000383d89a9b5421",
+      "repeat_of": null
     },
     {
       "spec_id": 42,
@@ -1608,14 +1692,16 @@
         "cost": "drop2",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.0055155501629095315,
-      "std_error": 0.035859668833387655,
-      "p_value": 0.8781163286377507,
+      "estimate": 0.005515550162909538,
+      "std_error": 0.03585966883338766,
+      "p_value": 0.8781163286377506,
       "ci_low": -0.06575942458537326,
-      "ci_high": 0.07679052491119231,
+      "ci_high": 0.07679052491119234,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "f9a901f4b460faf8",
+      "repeat_of": null
     },
     {
       "spec_id": 43,
@@ -1631,7 +1717,9 @@
       "ci_high": 0.0790370477947592,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "3dee933dabbbba75",
+      "repeat_of": null
     },
     {
       "spec_id": 44,
@@ -1640,14 +1728,16 @@
         "cost": "drop3",
         "controls": "damage+pressure"
       },
-      "estimate": 0.004654109776157289,
-      "std_error": 0.036707993522690885,
-      "p_value": 0.8994046643606975,
-      "ci_low": -0.0683189661900003,
-      "ci_high": 0.07762718574231489,
+      "estimate": 0.004654109776157472,
+      "std_error": 0.03670799352269087,
+      "p_value": 0.8994046643606937,
+      "ci_low": -0.0683189661900001,
+      "ci_high": 0.07762718574231504,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a1e5ceec59bad3de",
+      "repeat_of": null
     },
     {
       "spec_id": 45,
@@ -1656,14 +1746,16 @@
         "cost": "drop3",
         "controls": "damage+wind"
       },
-      "estimate": 0.01064978346114482,
-      "std_error": 0.03806042471498894,
-      "p_value": 0.7802932452874783,
-      "ci_low": -0.0650118367337667,
-      "ci_high": 0.08631140365605633,
+      "estimate": 0.01064978346114492,
+      "std_error": 0.03806042471498896,
+      "p_value": 0.7802932452874763,
+      "ci_low": -0.06501183673376663,
+      "ci_high": 0.08631140365605648,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "e328725caa91b2fa",
+      "repeat_of": null
     },
     {
       "spec_id": 46,
@@ -1672,14 +1764,16 @@
         "cost": "drop3",
         "controls": "log_damage+pressure"
       },
-      "estimate": 0.003228752145526163,
-      "std_error": 0.03560412305237062,
-      "p_value": 0.9279539464454436,
-      "ci_low": -0.06754990195342463,
-      "ci_high": 0.07400740624447695,
+      "estimate": 0.003228752145526267,
+      "std_error": 0.0356041230523706,
+      "p_value": 0.9279539464454412,
+      "ci_low": -0.06754990195342447,
+      "ci_high": 0.07400740624447702,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "e6b3482eb1611cf3",
+      "repeat_of": null
     },
     {
       "spec_id": 47,
@@ -1688,29 +1782,33 @@
         "cost": "drop3",
         "controls": "log_damage+wind"
       },
-      "estimate": 0.005148890634353442,
-      "std_error": 0.03573744761746564,
-      "p_value": 0.8857779341768682,
-      "ci_low": -0.06589480392808167,
-      "ci_high": 0.07619258519678856,
+      "estimate": 0.005148890634353644,
+      "std_error": 0.03573744761746567,
+      "p_value": 0.8857779341768639,
+      "ci_low": -0.06589480392808153,
+      "ci_high": 0.07619258519678881,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "e35e43b5c7122390",
+      "repeat_of": null
     }
   ],
   "verdict": {
     "n_specs": 48,
     "n_ok": 48,
     "n_valid": 16,
-    "median_estimate": 0.019550968838644767,
+    "median_estimate": 0.0195509688386448,
     "share_same_sign": 1.0,
     "share_significant": 0.0,
     "alpha": 0.05,
     "permutation_p": 1.0,
     "label": "fragile",
-    "explanation": "0 of 16 analyses (0%) find a significant positive effect (median +0.0196); 100% point in the same direction. A pattern this strong is not unlikely to arise by chance (p = 1.000). The result is fragile: it does not hold up across reasonable analyses."
+    "explanation": "0 of 16 analyses (0%) find a significant positive effect (median +0.0196); 100% point in the same direction. A pattern this strong could arise by chance (p = 1.000). The result is fragile: it does not hold up across reasonable analyses.",
+    "n_repeats": 0
   },
   "reported_estimate": null,
   "cherry_pick": null,
-  "notes": ""
+  "notes": "",
+  "data_sha256": "7e8e5a7a2e2500f14fe7ad14036b297629992d7cfccf7a409d1ed956a56f444e"
 }

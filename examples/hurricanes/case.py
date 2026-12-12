@@ -30,7 +30,7 @@ RESULTS = Path("examples/hurricanes/results")
 
 DEADLIEST = (1, 2)  # drop this many of the storms with the most deaths
 COSTLIEST = (1, 2, 3)  # drop this many of the storms with the most damage
-SHUFFLES = 500
+DRAWS = 500
 RUNS = {
     # file name: the factor
     "rating": "femininity",  # coders' rating, 1 (very masculine) to 11 (very feminine)
@@ -115,7 +115,7 @@ def plan(x: str, table: pd.DataFrame) -> Session:
         decisions=decisions(x),
         guardrails=guardrails,
         assessments=api.assess_controls(guardrails),
-        n_permutations=SHUFFLES,
+        n_permutations=DRAWS,
     )
 
 

@@ -496,7 +496,7 @@
       "n_permutations": 500
     },
     "sha256": "c773ca9f204b64c6037837a279e2aec61ed88c12ef774fbe60f97e0d4b27bb67",
-    "locked_at": "2026-11-28T20:56:57+00:00"
+    "locked_at": "2026-12-09T12:55:22+00:00"
   },
   "specs": [
     {
@@ -617,14 +617,16 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.1621477937323093,
-      "std_error": 0.5509162400360638,
-      "p_value": 0.036791210484079455,
-      "ci_low": 0.07238101731977542,
-      "ci_high": 2.251914570144843,
+      "estimate": 1.1621477937323088,
+      "std_error": 0.5509162400360632,
+      "p_value": 0.03679121048407935,
+      "ci_low": 0.07238101731977586,
+      "ci_high": 2.2519145701448418,
       "n_obs": 134,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "f404c4b3bee2f2eb",
+      "repeat_of": null
     },
     {
       "spec_id": 1,
@@ -634,14 +636,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.5205032618879757,
-      "std_error": 0.6698372417075042,
-      "p_value": 0.02551978612175836,
-      "ci_low": 0.1903392519888123,
-      "ci_high": 2.850667271787139,
+      "estimate": 1.5205032618879764,
+      "std_error": 0.6698372417075044,
+      "p_value": 0.025519786121758342,
+      "ci_low": 0.19033925198881274,
+      "ci_high": 2.85066727178714,
       "n_obs": 95,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "80155fed38a9e75f",
+      "repeat_of": null
     },
     {
       "spec_id": 2,
@@ -658,7 +662,9 @@
       "ci_high": 2.4928417744385847,
       "n_obs": 113,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "c55b9cf400e47577",
+      "repeat_of": null
     },
     {
       "spec_id": 3,
@@ -670,12 +676,14 @@
       },
       "estimate": 1.4567307692370184,
       "std_error": 0.7243682920355661,
-      "p_value": 0.04760728424721088,
+      "p_value": 0.047607284247210856,
       "ci_low": 0.015731483689343184,
       "ci_high": 2.8977300547846934,
       "n_obs": 84,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "3d8a7a6002ba1773",
+      "repeat_of": null
     },
     {
       "spec_id": 4,
@@ -685,14 +693,16 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.5822021116181617,
-      "std_error": 0.4399109273747103,
-      "p_value": 0.18713710740942882,
-      "ci_low": -0.28505353727012284,
-      "ci_high": 1.4494577605064463,
+      "estimate": 0.5822021116181628,
+      "std_error": 0.4399109273747104,
+      "p_value": 0.18713710740942804,
+      "ci_low": -0.28505353727012184,
+      "ci_high": 1.4494577605064474,
       "n_obs": 210,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "3582c8824324f8ca",
+      "repeat_of": null
     },
     {
       "spec_id": 5,
@@ -702,14 +712,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.6973110465174771,
-      "std_error": 0.5240983562655626,
-      "p_value": 0.18540112253369223,
-      "ci_low": -0.3383715041648908,
-      "ci_high": 1.7329935971998451,
+      "estimate": 0.697311046517479,
+      "std_error": 0.5240983562655627,
+      "p_value": 0.18540112253369118,
+      "ci_low": -0.33837150416488937,
+      "ci_high": 1.7329935971998474,
       "n_obs": 150,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "6e232e5680d39c73",
+      "repeat_of": null
     },
     {
       "spec_id": 6,
@@ -719,14 +731,16 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.6096028154907227,
-      "std_error": 0.47119225271320586,
-      "p_value": 0.19742960472182997,
+      "estimate": 0.6096028154907224,
+      "std_error": 0.4711922527132057,
+      "p_value": 0.19742960472183,
       "ci_low": -0.32023897084578534,
-      "ci_high": 1.5394446018272308,
+      "ci_high": 1.53944460182723,
       "n_obs": 180,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "6f2ad37f07c1c476",
+      "repeat_of": null
     },
     {
       "spec_id": 7,
@@ -736,14 +750,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 0.6935520619796788,
-      "std_error": 0.551573974213893,
-      "p_value": 0.21082701209822333,
-      "ci_low": -0.39751577764831303,
-      "ci_high": 1.7846199016076705,
+      "estimate": 0.6935520619796769,
+      "std_error": 0.5515739742138924,
+      "p_value": 0.21082701209822408,
+      "ci_low": -0.3975157776483138,
+      "ci_high": 1.7846199016076676,
       "n_obs": 134,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "16bd5be1456d5e84",
+      "repeat_of": null
     },
     {
       "spec_id": 8,
@@ -753,14 +769,16 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.1621477937323093,
-      "std_error": 0.5509162400360638,
-      "p_value": 0.036791210484079455,
-      "ci_low": 0.07238101731977542,
-      "ci_high": 2.251914570144843,
+      "estimate": 1.1621477937323088,
+      "std_error": 0.5509162400360632,
+      "p_value": 0.03679121048407935,
+      "ci_low": 0.07238101731977586,
+      "ci_high": 2.2519145701448418,
       "n_obs": 134,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "f404c4b3bee2f2eb",
+      "repeat_of": 0
     },
     {
       "spec_id": 9,
@@ -770,14 +788,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": 1.5205032618879757,
-      "std_error": 0.6698372417075042,
-      "p_value": 0.02551978612175836,
-      "ci_low": 0.1903392519888123,
-      "ci_high": 2.850667271787139,
+      "estimate": 1.5205032618879764,
+      "std_error": 0.6698372417075044,
+      "p_value": 0.025519786121758342,
+      "ci_low": 0.19033925198881274,
+      "ci_high": 2.85066727178714,
       "n_obs": 95,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "80155fed38a9e75f",
+      "repeat_of": 1
     },
     {
       "spec_id": 10,
@@ -794,7 +814,9 @@
       "ci_high": 2.4928417744385847,
       "n_obs": 113,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "c55b9cf400e47577",
+      "repeat_of": 2
     },
     {
       "spec_id": 11,
@@ -806,27 +828,31 @@
       },
       "estimate": 1.4567307692370184,
       "std_error": 0.7243682920355661,
-      "p_value": 0.04760728424721088,
+      "p_value": 0.047607284247210856,
       "ci_low": 0.015731483689343184,
       "ci_high": 2.8977300547846934,
       "n_obs": 84,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "3d8a7a6002ba1773",
+      "repeat_of": 3
     }
   ],
   "verdict": {
     "n_specs": 12,
     "n_ok": 12,
-    "n_valid": 12,
-    "median_estimate": 1.2312995577336583,
+    "n_valid": 8,
+    "median_estimate": 0.9297294201248939,
     "share_same_sign": 1.0,
-    "share_significant": 0.6666666666666666,
+    "share_significant": 0.5,
     "alpha": 0.05,
-    "permutation_p": 0.011976047904191617,
+    "permutation_p": 0.033932135728542916,
     "label": "consistent",
-    "explanation": "8 of 12 analyses (67%) find a significant positive effect (median +1.23); 100% point in the same direction. A pattern this strong is unlikely to arise by chance (p = 0.012). The result is consistent across reasonable analyses."
+    "explanation": "4 of 8 analyses (50%) find a significant positive effect (median +0.93); 100% point in the same direction. 4 further analyses reached the same rows and model through other choices and were counted once. A pattern this strong is unlikely to arise by chance (p = 0.034). The result is consistent across reasonable analyses.",
+    "n_repeats": 4
   },
   "reported_estimate": null,
   "cherry_pick": null,
-  "notes": ""
+  "notes": "",
+  "data_sha256": "7aec28a1c83cdd5d4785a6a2cdb545c1c9903aca7ea794997320d5fd5e1418a4"
 }

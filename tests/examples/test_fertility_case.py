@@ -108,25 +108,20 @@ def test_original_choices_still_verify(group):
 
 
 def test_label_counts_match_the_runs():
-    planned = pd.read_csv(case.RESULTS / "runs.csv")
-    again = pd.read_csv(case.RESULTS / "runs_without_repeats.csv")
-    keys = ["group", "fertility", "next_period"]
-    both = planned.merge(again, on=keys, suffixes=("", "_again"), validate="1:1")
-    assert len(both) == 30 and (both.analyses_again * 3 == both.analyses * 2).all()
-    assert "mixed" not in {*both.label, *both.label_again}
+    runs = pd.read_csv(case.RESULTS / "runs.csv")
+    assert len(runs) == 30 and (runs.repeats > 0).all()
+    assert "mixed" not in set(runs.label)
     text = (CASE / "README.md").read_text(encoding="utf-8")
     for group, label in (("single", "Single"), ("partnered", "Partnered")):
-        part = both[both.group == group]
-        row = (
-            f"| {label} | {(part.label == 'consistent').sum()} of 15 | "
-            f"{(part.label_again == 'consistent').sum()} of 15 |"
-        )
+        part = runs[runs.group == group]
+        consistent = part[part.label == "consistent"]
+        row = f"| {label} | {len(consistent)} of 15"
         assert row in text, row
-    changed = both[both.label != both.label_again]
-    assert len(changed) == 3
-    for r in changed.itertuples():
-        assert f"{r.group} {r.fertility} {r.next_period}" in text
-        assert f"{r.luck_check_p:.3f} to {r.luck_check_p_again:.3f}" in text
+    single = runs[(runs.group == "single") & (runs.label == "consistent")]
+    names = ", ".join(f"{r.fertility} {r.next_period}" for r in single.itertuples())
+    assert f"| Single | {len(single)} of 15 ({names}) |" in text
+    original = runs.set_index(["group", "fertility", "next_period"]).loc[("single", "F1", "NMO1")]
+    assert f"p = {original.luck_check_p:.3f}" in text
 
 
 def test_summary_counts_match_the_analyses():
@@ -142,8 +137,8 @@ def test_summary_counts_match_the_analyses():
         ]
         pd.testing.assert_frame_equal(*same)
         for name, rows in (
-            (label, part),
-            (f"{label}, repeats removed", part[part.relationship != "R3"]),
+            (f"{label}, all {len(part)} as planned", part),
+            (f"{label}, each analysis once", part[~part.repeat]),
         ):
             sig = rows.p_value < 0.05
             row = (

@@ -37,7 +37,7 @@ def test_journal_limits():
     assert words(abstract) <= 250
     # counted: abstract, running text and captions; not titles, metadata table or references
     text = BODY.split(r"\begin{abstract}")[1].split(r"\begin{thebibliography}")[0]
-    metadata = text.split(r"\section*{Required Metadata}")[1].split(r"\section{Motivation")[0]
+    metadata = text.split(r"\section*{Code metadata}")[1].split(r"\section{Motivation")[0]
     assert words(text) - words(metadata) <= 4000
     assert BODY.count(r"\begin{figure}") <= 6
 
@@ -90,8 +90,8 @@ def test_fertility_table_matches_the_case_study():
     for group, label in (("single", "Single"), ("partnered", "Partnered")):
         part = every[every.group == group]
         for name, rows in (
-            (label, part),
-            (f"{label}, repeats removed", part[part.relationship != "R3"]),
+            (label, part[~part.repeat]),  # each distinct analysis once (D-18)
+            (f"{label}, repeats counted", part),
         ):
             sign = 1 if rows.estimate.median() > 0 else -1
             same = (rows.estimate * sign > 0).sum()

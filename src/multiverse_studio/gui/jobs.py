@@ -65,7 +65,7 @@ def run_task(
     results = api.mark_validity(results, decisions, assessments)
     emit(("validated", results))
     perm_p = None
-    if params["n_permutations"] and any(r.ok and r.valid for r in results):
+    if params["n_permutations"] and any(r.counted for r in results):
         emit(("stage", "perm"))
         perm_p = api.permutation_test(
             df,

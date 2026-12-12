@@ -26,7 +26,7 @@ from multiverse_studio.plots.spec_curve import spec_curve_figure
 SOURCE = Path("examples/data/fertility.csv")
 PREPARED = Path("examples/data/fertility_prepared.csv")
 RESULTS = Path("examples/fertility/results")
-SHUFFLES = 500
+DRAWS = 500
 
 # Fertility rule -> (cycle days counted as high, cycle days counted as low); others are left out
 FERTILITY = {
@@ -162,7 +162,7 @@ def plan(rule: str, nmo: str, group: str, table: pd.DataFrame) -> Session:
         decisions=chosen,
         guardrails=guardrails,
         assessments=api.assess_controls(guardrails),
-        n_permutations=SHUFFLES,
+        n_permutations=DRAWS,
     )
 
 
@@ -216,6 +216,14 @@ def _overview(group: str, results: list) -> None:
     figure.savefig(RESULTS / f"{group}_curve.png", dpi=150)
 
 
+def _parts(every: pd.DataFrame):
+    """Each group with every analysis, then with each distinct analysis counted once."""
+    for group in GROUPS:
+        part = every[every.group == group]
+        yield f"{group}, all", part
+        yield f"{group}, counted once", part[~part.repeat]
+
+
 def main() -> None:
     if not SOURCE.exists():
         raise SystemExit("Run this from the repository root.")
@@ -238,6 +246,7 @@ def main() -> None:
                         "fertility": rule,
                         "next_period": nmo,
                         "analyses": v.n_valid,
+                        "repeats": v.n_repeats,
                         "median_effect": round(v.median_estimate, 6),
                         "significant": round(v.share_significant * v.n_valid),
                         "luck_check_p": round(v.permutation_p, 6),
@@ -258,6 +267,7 @@ def main() -> None:
                             "std_error": r.std_error,
                             "p_value": r.p_value,
                             "rows": r.n_obs,
+                            "repeat": r.repeat_of is not None,
                         }
                     )
                     choices = r.choices | {"fertility": rule, "next_period": nmo}
@@ -279,19 +289,19 @@ def main() -> None:
         "Written by `case.py`. The effect is religiosity (1 to 9) at high minus low fertility.",
         "",
         "| Group | Analyses | Median effect | Positive | Negative | Significant positive | "
-        "Significant negative | Runs labelled consistent / mixed / fragile |",
+        "Significant negative | Runs labelled consistent / mixed / fragile "
+        "(the app counts each analysis once) |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    for group in GROUPS:
-        part = every[every.group == group]
+    for group, part in _parts(every):
         sig = part.p_value < 0.05
-        labels = [r["label"] for r in runs if r["group"] == group]
+        labels = [r["label"] for r in runs if r["group"] == group.split(",")[0]]
+        counts = "/".join(str(labels.count(k)) for k in ("consistent", "mixed", "fragile"))
         lines.append(
             f"| {group} | {len(part)} | {part.estimate.median():+.3f} | "
             f"{(part.estimate > 0).sum()} | {(part.estimate < 0).sum()} | "
             f"{(sig & (part.estimate > 0)).sum()} | {(sig & (part.estimate < 0)).sum()} | "
-            f"{labels.count('consistent')} / {labels.count('mixed')} / "
-            f"{labels.count('fragile')} |"
+            f"{counts.replace('/', ' / ') if 'once' in group else '-'} |"
         )
     text = "\n".join([*lines, ""])
     (RESULTS / "summary.md").write_text(text, encoding="utf-8", newline="\n")

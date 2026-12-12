@@ -1,11 +1,22 @@
 # Project status
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Presentation:** about 7 December 2026
 
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
+**Review of 9 December (Seif's comments), led by Nour; branch `seif-review`, version 1.1.0 unreleased.** Done:
+- The luck check is now the bootstrap under the null (D-17). A simulation (`examples/simulations/luck_check.py`) found the old shuffle and the new check agree when a correlated control causes Y: 2% false alarms each, about 10% detection of a small effect. The switch is for fidelity to the published method.
+- Repeated analyses are found and counted once (D-18). Both case studies were re-run: fertility 140 distinct of 210 per group, hurricanes 28 of 48.
+- Paper: metadata in the fixed C1 to C9 order; abstract numbers (collider 51% against 8% significant); simulation section recomputed; Table 3 de-duplicated; executable statements agree; exact test count; usability text and acknowledgements say three people; AI-simulated sessions removed; why Streamlit (section 2.1); Nour's CRediT roles. 271 tests pass, coverage about 98%.
+
+**Still needs a person:**
+- Decided 10 December: the informal sessions are out of the paper (no IRB exemption was obtained); an Ethics statement says no people took part and the timed study goes to the LAU IRB before anyone is recruited. The notes stay in `docs/usability/`. The AI declaration names Claude (Anthropic); the contact email is imad.mahmoud@lau.edu.
+- Left: the v1.1.0 Zenodo DOI (`ZENODO-DOI`) and a new results screenshot at 300 dpi (the guide's still shows the 1.0 numbers).
+- Release 1.1.0 (tag, PyPI, Zenodo) when the team agrees.
+- Not taken on from the review, say so if asked: macOS in CI, the common-cause rule, the 90% threshold, verdict stability across seeds, negative binomial models and interaction terms.
+
 Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; the paper's required parts filled (authors, affiliation, draft CRediT, contact email, declarations, usability, acknowledgements); usability study cut to app versus Excel; slides 1, 10 and 13 and the demo script updated; the `.exe` rebuilt at v1.0.0 (pull requests #29 and #30). Earlier the same day: the app in its own window plus the `.exe` (#28), a session leader guide (#26), two walkthroughs with real users (#27). Later: a third walkthrough (P3, computer science student, set B, no SUS). Check `git log origin/main` and `gh pr list` for anything newer.
 
 **What is left.** Decided 8 December: finish only what the brief requires. Everything below needs a person; the code, tests and docs are done.
@@ -22,7 +33,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
    - Read the declaration before the references, make it true, and delete its blank.
    - Rebuild the PDF (`paper/placeholder.md`, *Building the PDF*) and copy it to `multiverse-studio-paper-draft.pdf` beside the repository.
 3. **Presentation**: agree who is Speaker 1, 2 and 3 in `presentation/demo-script.md`, then rehearse the demo once with a stopwatch on the presenting laptop (setup steps are at the top of the script). Slide 1 already lists the three names.
-4. **Usability**: nothing to do unless you want timed sessions. Decided 8 December to report the informal sessions (three people; SUS 72.5 and 30 from the first two) and say the timed comparison with Excel was not run; the paper, slide 10 and the demo script say so. For timed sessions, follow `docs/usability/README.md` (app versus Excel only) and `leader-guide.md`.
+4. **Usability**: nothing to do unless you want timed sessions. Decided 8 December to report the informal sessions (three people; SUS 72.5 and 30 from the first two); on 10 December they were removed from the paper for lack of IRB review, but slide 10 and the demo script still mention them. For timed sessions, follow `docs/usability/README.md` (app versus Excel only) and `leader-guide.md`.
 5. *Optional, skip if short of time:* the wording the real users stumbled on (P1 read "Consistent" as "it worked"; P2 asked which verdict to trust); new screenshots for the guide, slides and paper; the real-data table in the paper; research features R1 to R5.
 
 **How the work is done**
@@ -53,7 +64,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
 **Small stale text**: fixed on 8 December (README note, novelty paragraph, D-16, CLAUDE.md).
 
 ## Where we are
-The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 252 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
+The software works end to end and is tested. CI is green on Windows and Linux with Python 3.10 and 3.12. Coverage is about 98% across 271 tests. On seven real public datasets the verdicts match the published answers (table **Real-data test**).
 
 What is left is mostly **evidence and release work**: the usability study, the PyPI and Zenodo release, finishing the paper, and rehearsing the presentation. Of the known bugs only 27 (small wording) is open.
 
@@ -195,5 +206,5 @@ Ideas that would turn the software paper into a research contribution. Not start
 - Guardrails depend on the user's answers about causal order.
 - Blind mode proves the plan was locked before results were shown, but a determined user could start a new session. Any re-lock after seeing results is recorded in the session notes and shown in the exports.
 - The data fingerprint is checked when the app reopens an analysis. The exported script does not check it.
-- The app does not notice when two choice combinations give the same analysis; both are counted (seen in case study 2).
-- The luck check (permutation test) is slow for very large multiverses. The GUI defaults to 500 shuffles; choosing fewer is faster but can label a real effect fragile.
+- The luck check (bootstrap under the null, D-17) refits every analysis for every draw, so it is slow for very large logistic or Poisson multiverses. The GUI defaults to 500 draws; choosing fewer is faster but can label a real effect fragile.
+- Repeated analyses are found only when they use exactly the same rows and columns. Two analyses that differ only in a column that carries the same information (a copy of another column, say) are counted twice.

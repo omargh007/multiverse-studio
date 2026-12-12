@@ -39,6 +39,7 @@ from .guardrails import (
 from .importance import decision_importance, option_effects
 from .inference import (
     count_significant,
+    null_bootstrap_test,
     permutation_test,
     summarize,
     summarize_without_guardrails,
@@ -46,7 +47,7 @@ from .inference import (
 from .models import fit_one, prepare_data
 from .narrative import methods_paragraph, results_paragraph
 from .profiling import detect_kind, profile_data, suggest_family
-from .runner import Cancelled, iter_multiverse, run_multiverse
+from .runner import Cancelled, iter_multiverse, mark_repeats, run_multiverse
 from .scale import mixes_scales
 from .seed import rng_for
 from .serialize import session_from_dict, session_to_dict
@@ -77,6 +78,7 @@ __all__ = [
     "option_effects",
     "methods_paragraph",
     "mixes_scales",
+    "null_bootstrap_test",
     "permutation_test",
     "plan_dict",
     "plan_hash",
@@ -85,6 +87,7 @@ __all__ = [
     "results_paragraph",
     "rng_for",
     "role_label",
+    "mark_repeats",
     "run_multiverse",
     "session_from_dict",
     "session_to_dict",

@@ -33,7 +33,7 @@ from .palette import (
 
 def categorize(results: Sequence[SpecResult], alpha: float) -> tuple[list[str], float]:
     """Category per result ("same" / "opp" / "ns") and the dominant direction."""
-    valid = [r.estimate for r in results if r.ok and r.valid]
+    valid = [r.estimate for r in results if r.counted]
     base = valid or [r.estimate for r in results if r.ok] or [0.0]
     direction = 1.0 if float(np.median(base)) >= 0 else -1.0
     cats = []
@@ -87,7 +87,7 @@ def spec_curve_figure(
     fig = Figure(figsize=figsize, dpi=100, facecolor=pal.surface)
     fig.ms_spec_order = []  # type: ignore[attr-defined]
 
-    shown = [r for r in results if r.ok and (show_invalid or r.valid)]
+    shown = [r for r in results if r.ok and r.repeat_of is None and (show_invalid or r.valid)]
     shown.sort(key=lambda r: r.estimate)
     cats, _ = categorize(shown, alpha)
     colors = {"same": pal.sig_same, "opp": pal.sig_opposite, "ns": pal.not_significant}

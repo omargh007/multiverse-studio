@@ -2,7 +2,8 @@
 
 Plain regressions are deterministic, so the seed only matters for:
   * random sampling of universes when the multiverse is larger than ``max_specs``,
-  * the permutation test (Simonsohn et al., 2020),
+  * the luck check (Simonsohn et al., 2020): the bootstrap under the null, and
+    the older shuffle of X,
   * blind mode (shuffling the outcome while the plan is built),
   * the teaching simulator.
 
@@ -17,7 +18,7 @@ import hashlib
 
 import numpy as np
 
-PURPOSES = ("sampling", "permutation", "blind", "simulator")
+PURPOSES = ("sampling", "permutation", "null_bootstrap", "blind", "simulator")
 
 
 def child_seed(seed: int, purpose: str) -> int:

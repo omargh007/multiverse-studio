@@ -27,9 +27,10 @@ def test_spec_curve_renders_with_invalid_and_reported(real_run, dark):
     fig = spec_curve_figure(results, decisions, reported_estimate=5.0, dark=dark)
     fig.canvas.draw()
     assert len(fig.axes) == 2
-    assert len(fig.ms_spec_order) == len(results)
+    # repeats of another analysis are drawn once (D-18)
+    assert len(fig.ms_spec_order) == sum(r.repeat_of is None for r in results)
     hidden = spec_curve_figure(results, decisions, show_invalid=False)
-    assert len(hidden.ms_spec_order) == sum(r.valid for r in results)
+    assert len(hidden.ms_spec_order) == sum(r.counted for r in results)
 
 
 def test_spec_curve_without_indicators_and_empty():
