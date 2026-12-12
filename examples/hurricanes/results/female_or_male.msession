@@ -576,7 +576,7 @@
       "n_permutations": 500
     },
     "sha256": "fa6208ed2c9187ffffdcdffc6bc046431997d7de118511591412a0bb4101b826",
-    "locked_at": "2026-11-28T20:35:08+00:00"
+    "locked_at": "2026-12-09T12:56:25+00:00"
   },
   "specs": [
     {
@@ -1021,14 +1021,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.1946496827123272,
+      "estimate": 0.19464968271232685,
       "std_error": 0.23682958363461565,
-      "p_value": 0.41330721332413933,
-      "ci_low": -0.2758536215800375,
-      "ci_high": 0.6651529870046919,
+      "p_value": 0.41330721332414005,
+      "ci_low": -0.27585362158003784,
+      "ci_high": 0.6651529870046915,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "8171515567a13fcf",
+      "repeat_of": null
     },
     {
       "spec_id": 1,
@@ -1038,14 +1040,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.23296687692495627,
-      "std_error": 0.24974982758928113,
-      "p_value": 0.3534184924379674,
-      "ci_low": -0.2632047470918241,
-      "ci_high": 0.7291385009417366,
+      "estimate": 0.23296687692495485,
+      "std_error": 0.2497498275892809,
+      "p_value": 0.3534184924379699,
+      "ci_low": -0.26320474709182506,
+      "ci_high": 0.7291385009417348,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "b0c2ef094f8c4be6",
+      "repeat_of": null
     },
     {
       "spec_id": 2,
@@ -1055,14 +1059,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.0905321662664654,
-      "std_error": 0.2366412040754542,
-      "p_value": 0.7029395410410658,
-      "ci_low": -0.3795968891517243,
-      "ci_high": 0.560661221684655,
+      "estimate": 0.0905321662664676,
+      "std_error": 0.236641204075454,
+      "p_value": 0.7029395410410588,
+      "ci_low": -0.3795968891517217,
+      "ci_high": 0.5606612216846569,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "27416c6af31967ad",
+      "repeat_of": null
     },
     {
       "spec_id": 3,
@@ -1072,14 +1078,16 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.0797785176259321,
-      "std_error": 0.24294506776340508,
-      "p_value": 0.7433864882719776,
-      "ci_low": -0.4028742632891765,
-      "ci_high": 0.5624312985410408,
+      "estimate": 0.07977851762593231,
+      "std_error": 0.24294506776340521,
+      "p_value": 0.7433864882719772,
+      "ci_low": -0.40287426328917664,
+      "ci_high": 0.5624312985410412,
       "n_obs": 94,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "61f5e430fb796a03",
+      "repeat_of": null
     },
     {
       "spec_id": 4,
@@ -1089,14 +1097,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2058928075176294,
-      "std_error": 0.23782279523824165,
-      "p_value": 0.38896029976431296,
-      "ci_low": -0.26665602087780055,
-      "ci_high": 0.6784416359130594,
+      "estimate": 0.2058928075176212,
+      "std_error": 0.23782279523824984,
+      "p_value": 0.38896029976434804,
+      "ci_low": -0.26665602087782503,
+      "ci_high": 0.6784416359130674,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "919c2bdf585fcde9",
+      "repeat_of": null
     },
     {
       "spec_id": 5,
@@ -1106,14 +1116,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2466660884717528,
-      "std_error": 0.2502794710142077,
-      "p_value": 0.32701956935133175,
-      "ci_low": -0.2506338893571776,
-      "ci_high": 0.7439660663006833,
+      "estimate": 0.24666608847175256,
+      "std_error": 0.25027947101420767,
+      "p_value": 0.32701956935133203,
+      "ci_low": -0.2506338893571778,
+      "ci_high": 0.7439660663006828,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "1c5cd0dfbf2f841d",
+      "repeat_of": null
     },
     {
       "spec_id": 6,
@@ -1123,14 +1135,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.05107642417406566,
-      "std_error": 0.2279752307683973,
-      "p_value": 0.8232367791620696,
-      "ci_low": -0.4019055033777687,
-      "ci_high": 0.5040583517259001,
+      "estimate": 0.05107642417406704,
+      "std_error": 0.22797523076839732,
+      "p_value": 0.823236779162065,
+      "ci_low": -0.40190550337776737,
+      "ci_high": 0.5040583517259014,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "973486442b1108ee",
+      "repeat_of": null
     },
     {
       "spec_id": 7,
@@ -1147,7 +1161,9 @@
       "ci_high": 0.4939638619707669,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "78e3ca66a128dff1",
+      "repeat_of": null
     },
     {
       "spec_id": 8,
@@ -1157,14 +1173,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.13119122756686546,
-      "std_error": 0.23804093360691475,
-      "p_value": 0.5829419604883397,
-      "ci_low": -0.3418651072051055,
-      "ci_high": 0.6042475623388364,
+      "estimate": 0.13119122756684726,
+      "std_error": 0.23804093360691736,
+      "p_value": 0.5829419604883962,
+      "ci_low": -0.34186510720512886,
+      "ci_high": 0.6042475623388234,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "5af4d1e0f3076f3d",
+      "repeat_of": null
     },
     {
       "spec_id": 9,
@@ -1174,14 +1192,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.1650802249736959,
-      "std_error": 0.2503625871562636,
-      "p_value": 0.5113835145044558,
-      "ci_low": -0.332462807014857,
-      "ci_high": 0.6626232569622488,
+      "estimate": 0.1650802249736285,
+      "std_error": 0.250362587156161,
+      "p_value": 0.511383514504455,
+      "ci_low": -0.3324628070147205,
+      "ci_high": 0.6626232569619774,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "57401e2ca2201220",
+      "repeat_of": null
     },
     {
       "spec_id": 10,
@@ -1191,14 +1211,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.060040108964972666,
-      "std_error": 0.23247079719544667,
-      "p_value": 0.7968020251152023,
-      "ci_low": -0.40194675017076065,
-      "ci_high": 0.522026968100706,
+      "estimate": 0.06004010896497322,
+      "std_error": 0.23247079719544658,
+      "p_value": 0.7968020251152005,
+      "ci_low": -0.40194675017076,
+      "ci_high": 0.5220269681007064,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "63af15836bc46ec7",
+      "repeat_of": null
     },
     {
       "spec_id": 11,
@@ -1208,14 +1230,16 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.055611484093457786,
-      "std_error": 0.23452178302382698,
-      "p_value": 0.8131093000586157,
-      "ci_low": -0.41045127839192813,
-      "ci_high": 0.5216742465788438,
+      "estimate": 0.05561148409345834,
+      "std_error": 0.234521783023827,
+      "p_value": 0.8131093000586138,
+      "ci_low": -0.41045127839192763,
+      "ci_high": 0.5216742465788443,
       "n_obs": 92,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "84998e61825cec51",
+      "repeat_of": null
     },
     {
       "spec_id": 12,
@@ -1232,7 +1256,9 @@
       "ci_high": 0.6131011035492846,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "fadaecbdd866efb9",
+      "repeat_of": null
     },
     {
       "spec_id": 13,
@@ -1249,7 +1275,9 @@
       "ci_high": 0.6724438461796105,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "99edad46a26de3e3",
+      "repeat_of": null
     },
     {
       "spec_id": 14,
@@ -1259,14 +1287,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.04366740644261713,
-      "std_error": 0.23160532891601004,
-      "p_value": 0.8508906506676218,
-      "ci_low": -0.41667326337100513,
-      "ci_high": 0.5040080762562393,
+      "estimate": 0.04366740644261727,
+      "std_error": 0.23160532891601013,
+      "p_value": 0.8508906506676214,
+      "ci_low": -0.4166732633710052,
+      "ci_high": 0.5040080762562397,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "0b666b4ac33653ba",
+      "repeat_of": null
     },
     {
       "spec_id": 15,
@@ -1283,7 +1313,9 @@
       "ci_high": 0.5049494759951919,
       "n_obs": 91,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "b2d9252586dabc7b",
+      "repeat_of": null
     },
     {
       "spec_id": 16,
@@ -1293,14 +1325,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2058928075176294,
-      "std_error": 0.23782279523824165,
-      "p_value": 0.38896029976431296,
-      "ci_low": -0.26665602087780055,
-      "ci_high": 0.6784416359130594,
+      "estimate": 0.2058928075176212,
+      "std_error": 0.23782279523824984,
+      "p_value": 0.38896029976434804,
+      "ci_low": -0.26665602087782503,
+      "ci_high": 0.6784416359130674,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "919c2bdf585fcde9",
+      "repeat_of": 4
     },
     {
       "spec_id": 17,
@@ -1310,14 +1344,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2466660884717528,
-      "std_error": 0.2502794710142077,
-      "p_value": 0.32701956935133175,
-      "ci_low": -0.2506338893571776,
-      "ci_high": 0.7439660663006833,
+      "estimate": 0.24666608847175256,
+      "std_error": 0.25027947101420767,
+      "p_value": 0.32701956935133203,
+      "ci_low": -0.2506338893571778,
+      "ci_high": 0.7439660663006828,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "1c5cd0dfbf2f841d",
+      "repeat_of": 5
     },
     {
       "spec_id": 18,
@@ -1327,14 +1363,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.05107642417406566,
-      "std_error": 0.2279752307683973,
-      "p_value": 0.8232367791620696,
-      "ci_low": -0.4019055033777687,
-      "ci_high": 0.5040583517259001,
+      "estimate": 0.05107642417406704,
+      "std_error": 0.22797523076839732,
+      "p_value": 0.823236779162065,
+      "ci_low": -0.40190550337776737,
+      "ci_high": 0.5040583517259014,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "973486442b1108ee",
+      "repeat_of": 6
     },
     {
       "spec_id": 19,
@@ -1351,7 +1389,9 @@
       "ci_high": 0.4939638619707669,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "78e3ca66a128dff1",
+      "repeat_of": 7
     },
     {
       "spec_id": 20,
@@ -1361,14 +1401,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2058928075176294,
-      "std_error": 0.23782279523824165,
-      "p_value": 0.38896029976431296,
-      "ci_low": -0.26665602087780055,
-      "ci_high": 0.6784416359130594,
+      "estimate": 0.2058928075176212,
+      "std_error": 0.23782279523824984,
+      "p_value": 0.38896029976434804,
+      "ci_low": -0.26665602087782503,
+      "ci_high": 0.6784416359130674,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "919c2bdf585fcde9",
+      "repeat_of": 4
     },
     {
       "spec_id": 21,
@@ -1378,14 +1420,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.2466660884717528,
-      "std_error": 0.2502794710142077,
-      "p_value": 0.32701956935133175,
-      "ci_low": -0.2506338893571776,
-      "ci_high": 0.7439660663006833,
+      "estimate": 0.24666608847175256,
+      "std_error": 0.25027947101420767,
+      "p_value": 0.32701956935133203,
+      "ci_low": -0.2506338893571778,
+      "ci_high": 0.7439660663006828,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "1c5cd0dfbf2f841d",
+      "repeat_of": 5
     },
     {
       "spec_id": 22,
@@ -1395,14 +1439,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.05107642417406566,
-      "std_error": 0.2279752307683973,
-      "p_value": 0.8232367791620696,
-      "ci_low": -0.4019055033777687,
-      "ci_high": 0.5040583517259001,
+      "estimate": 0.05107642417406704,
+      "std_error": 0.22797523076839732,
+      "p_value": 0.823236779162065,
+      "ci_low": -0.40190550337776737,
+      "ci_high": 0.5040583517259014,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "973486442b1108ee",
+      "repeat_of": 6
     },
     {
       "spec_id": 23,
@@ -1419,7 +1465,9 @@
       "ci_high": 0.4939638619707669,
       "n_obs": 93,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "78e3ca66a128dff1",
+      "repeat_of": 7
     },
     {
       "spec_id": 24,
@@ -1429,14 +1477,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.13119122756686546,
-      "std_error": 0.23804093360691475,
-      "p_value": 0.5829419604883397,
-      "ci_low": -0.3418651072051055,
-      "ci_high": 0.6042475623388364,
+      "estimate": 0.13119122756684726,
+      "std_error": 0.23804093360691736,
+      "p_value": 0.5829419604883962,
+      "ci_low": -0.34186510720512886,
+      "ci_high": 0.6042475623388234,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "5af4d1e0f3076f3d",
+      "repeat_of": 8
     },
     {
       "spec_id": 25,
@@ -1446,14 +1496,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.1650802249736959,
-      "std_error": 0.2503625871562636,
-      "p_value": 0.5113835145044558,
-      "ci_low": -0.332462807014857,
-      "ci_high": 0.6626232569622488,
+      "estimate": 0.1650802249736285,
+      "std_error": 0.250362587156161,
+      "p_value": 0.511383514504455,
+      "ci_low": -0.3324628070147205,
+      "ci_high": 0.6626232569619774,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "57401e2ca2201220",
+      "repeat_of": 9
     },
     {
       "spec_id": 26,
@@ -1463,14 +1515,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.060040108964972666,
-      "std_error": 0.23247079719544667,
-      "p_value": 0.7968020251152023,
-      "ci_low": -0.40194675017076065,
-      "ci_high": 0.522026968100706,
+      "estimate": 0.06004010896497322,
+      "std_error": 0.23247079719544658,
+      "p_value": 0.7968020251152005,
+      "ci_low": -0.40194675017076,
+      "ci_high": 0.5220269681007064,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "63af15836bc46ec7",
+      "repeat_of": 10
     },
     {
       "spec_id": 27,
@@ -1480,14 +1534,16 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.055611484093457786,
-      "std_error": 0.23452178302382698,
-      "p_value": 0.8131093000586157,
-      "ci_low": -0.41045127839192813,
-      "ci_high": 0.5216742465788438,
+      "estimate": 0.05561148409345834,
+      "std_error": 0.234521783023827,
+      "p_value": 0.8131093000586138,
+      "ci_low": -0.41045127839192763,
+      "ci_high": 0.5216742465788443,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "84998e61825cec51",
+      "repeat_of": 11
     },
     {
       "spec_id": 28,
@@ -1504,7 +1560,9 @@
       "ci_high": 0.6131011035492846,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "fadaecbdd866efb9",
+      "repeat_of": 12
     },
     {
       "spec_id": 29,
@@ -1521,7 +1579,9 @@
       "ci_high": 0.6724438461796105,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "99edad46a26de3e3",
+      "repeat_of": 13
     },
     {
       "spec_id": 30,
@@ -1531,14 +1591,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.04366740644261713,
-      "std_error": 0.23160532891601004,
-      "p_value": 0.8508906506676218,
-      "ci_low": -0.41667326337100513,
-      "ci_high": 0.5040080762562393,
+      "estimate": 0.04366740644261727,
+      "std_error": 0.23160532891601013,
+      "p_value": 0.8508906506676214,
+      "ci_low": -0.4166732633710052,
+      "ci_high": 0.5040080762562397,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "0b666b4ac33653ba",
+      "repeat_of": 14
     },
     {
       "spec_id": 31,
@@ -1555,7 +1617,9 @@
       "ci_high": 0.5049494759951919,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "b2d9252586dabc7b",
+      "repeat_of": 15
     },
     {
       "spec_id": 32,
@@ -1565,14 +1629,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.1531641111298263,
-      "std_error": 0.22326127553320815,
-      "p_value": 0.4944972069536991,
-      "ci_low": -0.29052075894659735,
-      "ci_high": 0.59684898120625,
+      "estimate": 0.15316411112984035,
+      "std_error": 0.22326127553321598,
+      "p_value": 0.49449720695367483,
+      "ci_low": -0.29052075894659884,
+      "ci_high": 0.5968489812062796,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "c064c2c18e0b33d1",
+      "repeat_of": null
     },
     {
       "spec_id": 33,
@@ -1582,14 +1648,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.18042320179356336,
-      "std_error": 0.23229886603617392,
-      "p_value": 0.43942695364472784,
-      "ci_low": -0.2812219802918986,
-      "ci_high": 0.6420683838790253,
+      "estimate": 0.18042320179356386,
+      "std_error": 0.2322988660361741,
+      "p_value": 0.43942695364472695,
+      "ci_low": -0.2812219802918985,
+      "ci_high": 0.6420683838790262,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "4fe9c7959a0a3aae",
+      "repeat_of": null
     },
     {
       "spec_id": 34,
@@ -1599,14 +1667,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": -0.004564627779600122,
-      "std_error": 0.2148359218265969,
-      "p_value": 0.9830966914202,
-      "ci_low": -0.43150587782725747,
-      "ci_high": 0.4223766222680573,
+      "estimate": -0.004564627779601288,
+      "std_error": 0.214835921826597,
+      "p_value": 0.9830966914201956,
+      "ci_low": -0.4315058778272589,
+      "ci_high": 0.4223766222680563,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "fb1b8fdd9db4167b",
+      "repeat_of": null
     },
     {
       "spec_id": 35,
@@ -1616,14 +1686,16 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": -0.017341028571092404,
-      "std_error": 0.2159989559999976,
-      "p_value": 0.9361945343300407,
-      "ci_low": -0.44659356464400135,
-      "ci_high": 0.4119115075018165,
+      "estimate": -0.017341028571092765,
+      "std_error": 0.21599895599999774,
+      "p_value": 0.9361945343300395,
+      "ci_low": -0.44659356464400196,
+      "ci_high": 0.41191150750181643,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "60d153c12d02ab4f",
+      "repeat_of": null
     },
     {
       "spec_id": 36,
@@ -1633,14 +1705,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.1531641111298263,
-      "std_error": 0.22326127553320815,
-      "p_value": 0.4944972069536991,
-      "ci_low": -0.29052075894659735,
-      "ci_high": 0.59684898120625,
+      "estimate": 0.15316411112984035,
+      "std_error": 0.22326127553321598,
+      "p_value": 0.49449720695367483,
+      "ci_low": -0.29052075894659884,
+      "ci_high": 0.5968489812062796,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "c064c2c18e0b33d1",
+      "repeat_of": 32
     },
     {
       "spec_id": 37,
@@ -1650,14 +1724,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.18042320179356336,
-      "std_error": 0.23229886603617392,
-      "p_value": 0.43942695364472784,
-      "ci_low": -0.2812219802918986,
-      "ci_high": 0.6420683838790253,
+      "estimate": 0.18042320179356386,
+      "std_error": 0.2322988660361741,
+      "p_value": 0.43942695364472695,
+      "ci_low": -0.2812219802918985,
+      "ci_high": 0.6420683838790262,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "4fe9c7959a0a3aae",
+      "repeat_of": 33
     },
     {
       "spec_id": 38,
@@ -1667,14 +1743,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": -0.004564627779600122,
-      "std_error": 0.2148359218265969,
-      "p_value": 0.9830966914202,
-      "ci_low": -0.43150587782725747,
-      "ci_high": 0.4223766222680573,
+      "estimate": -0.004564627779601288,
+      "std_error": 0.214835921826597,
+      "p_value": 0.9830966914201956,
+      "ci_low": -0.4315058778272589,
+      "ci_high": 0.4223766222680563,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "fb1b8fdd9db4167b",
+      "repeat_of": 34
     },
     {
       "spec_id": 39,
@@ -1684,14 +1762,16 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": -0.017341028571092404,
-      "std_error": 0.2159989559999976,
-      "p_value": 0.9361945343300407,
-      "ci_low": -0.44659356464400135,
-      "ci_high": 0.4119115075018165,
+      "estimate": -0.017341028571092765,
+      "std_error": 0.21599895599999774,
+      "p_value": 0.9361945343300395,
+      "ci_low": -0.44659356464400196,
+      "ci_high": 0.41191150750181643,
       "n_obs": 92,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "60d153c12d02ab4f",
+      "repeat_of": 35
     },
     {
       "spec_id": 40,
@@ -1701,14 +1781,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.07441082615898177,
-      "std_error": 0.22239524514473483,
-      "p_value": 0.7387410408890918,
-      "ci_low": -0.36762380487672475,
-      "ci_high": 0.5164454571946883,
+      "estimate": 0.074410826158955,
+      "std_error": 0.22239524514473746,
+      "p_value": 0.7387410408891851,
+      "ci_low": -0.3676238048767568,
+      "ci_high": 0.5164454571946668,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "cbaa004a68bb91d5",
+      "repeat_of": null
     },
     {
       "spec_id": 41,
@@ -1725,7 +1807,9 @@
       "ci_high": 0.5545908948775045,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "769bd640b36a0cf4",
+      "repeat_of": null
     },
     {
       "spec_id": 42,
@@ -1735,14 +1819,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.007475461378956855,
+      "estimate": 0.007475461378956716,
       "std_error": 0.21893480019458886,
-      "p_value": 0.9728399873078579,
-      "ci_low": -0.4276811606158565,
-      "ci_high": 0.44263208337377014,
+      "p_value": 0.9728399873078584,
+      "ci_low": -0.4276811606158566,
+      "ci_high": 0.44263208337377,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "746e7bc4afc3d32d",
+      "repeat_of": null
     },
     {
       "spec_id": 43,
@@ -1759,7 +1845,9 @@
       "ci_high": 0.4395832899325379,
       "n_obs": 91,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "a762ae9b1c29084a",
+      "repeat_of": null
     },
     {
       "spec_id": 44,
@@ -1769,14 +1857,16 @@
         "controls": "damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": 0.0816730740118767,
-      "std_error": 0.22318958415265563,
-      "p_value": 0.7153115497987619,
-      "ci_low": -0.3620131348014497,
-      "ci_high": 0.5253592828252032,
+      "estimate": 0.08167307401187594,
+      "std_error": 0.22318958415265405,
+      "p_value": 0.7153115497987625,
+      "ci_low": -0.3620131348014473,
+      "ci_high": 0.5253592828251992,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "0f58ed2ab77d0e7d",
+      "repeat_of": null
     },
     {
       "spec_id": 45,
@@ -1786,14 +1876,16 @@
         "controls": "damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": 0.10344881363055124,
-      "std_error": 0.2316975844841727,
-      "p_value": 0.6563713194512024,
-      "ci_low": -0.35715074006849085,
-      "ci_high": 0.5640483673295933,
+      "estimate": 0.10344881363055228,
+      "std_error": 0.23169758448417263,
+      "p_value": 0.6563713194511991,
+      "ci_low": -0.3571507400684897,
+      "ci_high": 0.5640483673295943,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "de51e6a5227520f5",
+      "repeat_of": null
     },
     {
       "spec_id": 46,
@@ -1803,14 +1895,16 @@
         "controls": "log_damage+pressure",
         "level_x": "female_name=female"
       },
-      "estimate": -0.01042639157711769,
+      "estimate": -0.010426391577117862,
       "std_error": 0.21747197591374617,
-      "p_value": 0.9618723487730081,
-      "ci_low": -0.44274637139444195,
-      "ci_high": 0.4218935882402066,
+      "p_value": 0.9618723487730075,
+      "ci_low": -0.4427463713944422,
+      "ci_high": 0.4218935882402064,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "5dc4469df1f5cb31",
+      "repeat_of": null
     },
     {
       "spec_id": 47,
@@ -1820,29 +1914,33 @@
         "controls": "log_damage+wind",
         "level_x": "female_name=female"
       },
-      "estimate": -0.014345834494078983,
-      "std_error": 0.21857908466636647,
-      "p_value": 0.9478229530051963,
-      "ci_low": -0.44886667367076377,
-      "ci_high": 0.42017500468260577,
+      "estimate": -0.014345834494078596,
+      "std_error": 0.21857908466636655,
+      "p_value": 0.9478229530051977,
+      "ci_low": -0.44886667367076355,
+      "ci_high": 0.4201750046826063,
       "n_obs": 90,
       "error": null,
-      "valid": false
+      "valid": false,
+      "analysis_key": "057bf0b0bfacdcc4",
+      "repeat_of": null
     }
   ],
   "verdict": {
     "n_specs": 48,
     "n_ok": 48,
     "n_valid": 16,
-    "median_estimate": 0.11086169691666543,
+    "median_estimate": 0.11086169691665743,
     "share_same_sign": 1.0,
     "share_significant": 0.0,
     "alpha": 0.05,
     "permutation_p": 1.0,
     "label": "fragile",
-    "explanation": "0 of 16 analyses (0%) find a significant positive effect (median +0.111); 100% point in the same direction. A pattern this strong is not unlikely to arise by chance (p = 1.000). The result is fragile: it does not hold up across reasonable analyses."
+    "explanation": "0 of 16 analyses (0%) find a significant positive effect (median +0.111); 100% point in the same direction. A pattern this strong could arise by chance (p = 1.000). The result is fragile: it does not hold up across reasonable analyses.",
+    "n_repeats": 0
   },
   "reported_estimate": null,
   "cherry_pick": null,
-  "notes": ""
+  "notes": "",
+  "data_sha256": "7e8e5a7a2e2500f14fe7ad14036b297629992d7cfccf7a409d1ed956a56f444e"
 }

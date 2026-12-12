@@ -33,7 +33,7 @@ flowchart TB
         SPECS[specs.py]
         MOD[models.py - statsmodels]
         RUN[runner.py]
-        INF[inference.py - verdict + permutation]
+        INF[inference.py - verdict + luck check (bootstrap under the null)]
         GR[guardrails.py *novel*]
         BL[blind.py *novel*]
         CP[cherry.py *novel*]

@@ -129,11 +129,22 @@ class SpecResult:
     """Set when the model could not be fitted (too few rows, no variation...)."""
     valid: bool = True
     """False when causal guardrails flag this universe (bad control)."""
+    analysis_key: str | None = None
+    """Fingerprint of the analysis actually fitted: its rows, outcome, design and model
+    (D-18). Two universes with the same key are the same analysis reached by
+    different choices."""
+    repeat_of: int | None = None
+    """``spec_id`` of the first universe with the same ``analysis_key``, or None."""
 
     @property
     def ok(self) -> bool:
         """True when the model was fitted and gave an estimate."""
         return self.error is None and self.estimate is not None
+
+    @property
+    def counted(self) -> bool:
+        """Fitted, fair and not a repeat: the analyses the verdict counts (D-18)."""
+        return self.ok and self.valid and self.repeat_of is None
 
 
 class CausalRole(str, Enum):
@@ -181,10 +192,18 @@ class Verdict:
     """Share of valid universes significant (p < alpha) in the median's direction."""
     alpha: float
     permutation_p: float | None
-    """p-value of Simonsohn et al. (2020) permutation test, or None if not run."""
+    """p-value of the luck check (Simonsohn et al., 2020; bootstrap under the null
+    since v1.1, D-17), or None if not run. The name is kept for saved analyses."""
     label: Literal["consistent", "mixed", "fragile"]
     explanation: str
     """Plain-language sentence for the GUI and the report."""
+    n_repeats: int = 0
+    """Fair analyses that repeat another one exactly and are counted once (D-18)."""
+
+    @property
+    def n_left_out(self) -> int:
+        """Fitted analyses left out as unfair by the causal guardrails."""
+        return self.n_ok - self.n_valid - self.n_repeats
 
 
 @dataclass(frozen=True)

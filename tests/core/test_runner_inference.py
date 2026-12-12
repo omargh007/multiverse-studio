@@ -150,6 +150,7 @@ def test_permutation_cancel_stops_within_a_shuffle(real_run, monkeypatch):
             decisions,
             specs,
             results,
+            method="shuffle",
             n_permutations=5,
             cancel=cancel,
         )

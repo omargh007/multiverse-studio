@@ -52,9 +52,10 @@ def one_run(scenario: str, seed: int) -> list[dict]:
     given = {v: answers(v, scenario) for v in api.variables_to_assess(decisions)}
     marked = api.mark_validity(results, decisions, api.assess_controls(given))
     rows = []
+    # each distinct analysis counts once, as in the app (D-18)
     for guardrails, chosen in (
-        ("off", [r for r in marked if r.ok]),
-        ("on", [r for r in marked if r.ok and r.valid]),
+        ("off", [r for r in results if r.counted]),
+        ("on", [r for r in marked if r.counted]),
     ):
         estimate = np.array([r.estimate for r in chosen])
         rows.append(
@@ -134,6 +135,7 @@ def hurricane_figure() -> None:
 
 def fertility_figure() -> None:
     every = pd.read_csv("examples/fertility/results/all_analyses.csv")
+    every = every[~every.repeat]  # each distinct analysis once (D-18)
     colors = palette(False)
     figure = Figure(figsize=(6.4, 3.4), layout="constrained")
     axes = figure.subplots(1, 2, sharex=True, sharey=True)

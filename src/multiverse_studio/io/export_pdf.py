@@ -154,7 +154,7 @@ def _summary(page: _TextPages, s: Session) -> None:
     )
     if v.permutation_p is None:
         page.fact(
-            "Could it be luck? (permutation test)",
+            "Could it be luck? (luck check)",
             "Not checked",
             "The test was skipped, so the verdict relies on the share of significant analyses.",
         )
@@ -162,10 +162,10 @@ def _summary(page: _TextPages, s: Session) -> None:
         digits = 2 if s.n_permutations <= 100 else 3
         likely = "Unlikely" if v.permutation_p < 0.05 else "Possible"
         page.fact(
-            "Could it be luck? (permutation test)",
+            "Could it be luck? (luck check)",
             f"{likely} (p = {v.permutation_p:.{digits}f})",
-            f"How often shuffling {s.x} at random ({s.n_permutations} times) gave a pattern "
-            "at least this strong.",
+            f"How often data with the effect of {s.x} removed and the rows resampled "
+            f"({s.n_permutations} draws) gave a pattern at least this strong.",
         )
     page.fact(
         "Could not be fitted",
@@ -174,10 +174,17 @@ def _summary(page: _TextPages, s: Session) -> None:
     )
     page.fact(
         "Left out as unfair",
-        f"{v.n_ok - v.n_valid:,}",
+        f"{v.n_left_out:,}",
         "Analyses that keep equal or group by a variable that would distort the effect. "
         "They are not counted above.",
     )
+    if v.n_repeats:
+        page.fact(
+            "Repeats counted once",
+            f"{v.n_repeats:,}",
+            "Analyses that reached exactly the same rows and model as another through "
+            "different choices. Each distinct analysis is counted once.",
+        )
     if s.notes.strip():
         page.heading("Something changed after results were seen", size=12)
         page.write(s.notes.strip())

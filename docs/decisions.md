@@ -87,3 +87,19 @@ A column of whole numbers is read as a count and gets Poisson regression, but a 
 
 ## D-16: The user picks the columns to keep equal
 The "things to keep equal" list is no longer the first four usable columns in file order. The user chooses which columns go into it and in what order, up to six; the sets are still nested in that order. Choosing the order lets a key confounder further right in the file be offered, and lets an unfair column be left out of the chain, so fewer analyses are lost to one early unfair column. Rebuilding the sets after the fairness answers (bug 26, option b) is not done. Confirmed by the team.
+
+## D-17: Luck check by bootstrap under the null (version 1.1)
+The luck check now follows Simonsohn, Simmons and Nelson (2020) instead of shuffling the factor.
+
+- **How:** in each analysis's own rows, the effect of X is taken out of the outcome (y* = y − b·x for a linear model, with b that analysis's estimate). Each draw resamples the rows of the data with replacement, the same rows for every analysis, and fits every analysis again to y*. For logistic and Poisson outcomes, y* is drawn from the model fitted without X. The p-value is (1 + draws with at least as many significant analyses in the typical direction) / (1 + draws).
+- **Why:** shuffling X also breaks its link with the controls, so the shuffled data are not data without an effect, which is the null the method defines. The bootstrap keeps every link except the one under test (raised in the review of 9 December 2026).
+- **Check:** `examples/simulations/luck_check.py` (200 data sets of 200 rows, a control that causes Y with correlation 0.9 to X, 9 analyses, 100 draws): without an effect both checks gave p < 0.05 in 4 data sets (2%); with a small effect (0.15) the shuffle did in 20 and the bootstrap in 19. In this setting the shuffle was not misleading; the change is for fidelity to the published method. Results in `examples/simulations/results/luck_check.csv`. Unit tests cover a real effect, no effect, a correlated control, cancelling and the logistic and Poisson models.
+- The shuffle check stays available as `permutation_test(..., method="shuffle")` for comparison. The seed purpose is `null_bootstrap`, so a seed gives the same draws on every computer.
+
+## D-18: Repeated analyses count once (version 1.1)
+Different choices can lead to exactly the same analysis: two rules that pick the same people, an outlier rule that removes no row, or a column kept equal that is constant in the chosen group.
+
+- **Rule:** an analysis is identified by a SHA-256 fingerprint of the model family, the rows used, the outcome values and the predictor columns (sorted by name). Among analyses with the same fingerprint, the first fair one counts and the others are marked as repeats of it. If none is fair, nothing counts.
+- **Effect:** repeats are left out of the verdict, the luck check, the importance and cherry-pick checks and the curve; the app, the PDF and the methods text say how many there were. Planned analyses are not removed from the plan, so the fingerprint of the plan and the saved files keep every one.
+- **Why:** counting the same analysis twice gives it double weight. In the fertility case study it changed three of 30 labels, including the run with the original choices.
+

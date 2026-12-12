@@ -77,7 +77,7 @@ def test_full_run_with_guardrails(wb):
     run_to_end(wb)
     s = wb.session
     assert s.blind is not None and wb.plan_matches() is True
-    assert s.verdict is not None and s.verdict.n_valid == fair
+    assert s.verdict is not None and s.verdict.n_valid + s.verdict.n_repeats == fair
     assert len(s.results) == total and wb.progress.stage == "finished"
     assert wb.job is None and not wb.running
     assert wb.progress.done == total and wb.progress.current
@@ -591,7 +591,8 @@ def test_before_and_after_the_fairness_check(wb):
     run_to_end(wb)
     before, after = wb.before_after()
     assert after is wb.session.verdict
-    assert before.n_valid == after.n_ok > after.n_valid
+    # every fitted analysis counts before the check, each distinct one once (D-18)
+    assert before.n_valid + before.n_repeats == after.n_ok > after.n_valid
     # the collider trap: counting the unfair analyses makes the effect look real
     assert before.share_significant > after.share_significant
 

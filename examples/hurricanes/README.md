@@ -28,7 +28,9 @@ The choices below come from Table 1 of Simonsohn et al. and the hurricane exampl
 | Costliest storms dropped | none, 1 (Katrina), 2 (and Andrew), 3 (and Sandy) |
 | Storm strength kept equal | damage in dollars or its logarithm, each with minimum pressure or wind speed |
 
-That gives 3 × 4 × 4 = 48 analyses per run, with 500 shuffles for the luck check and seed 20261207.
+That gives 3 × 4 × 4 = 48 planned analyses per run, with 500 draws for the luck check (bootstrap under the null, D-17) and seed 20261207.
+
+Only 28 of them are distinct. Katrina is both the deadliest and the costliest storm, so, for example, dropping the deadliest storm and dropping the costliest one remove the same row: 7 of the 12 ways to drop storms give different data. Since version 1.1 the app finds such repeats and counts each distinct analysis once (D-18).
 
 ### Fairness answers
 - Names are given before a storm forms, so damage, pressure and wind come after the name and are not caused by it or by the deaths. They are kept.
@@ -40,16 +42,16 @@ The effect is the change in log(deaths + 1): per extra point of femininity (rati
 | Factor | Analyses counted | Number | Median effect | Positive | Significant | Luck check p | App's label |
 |---|---|---|---|---|---|---|---|
 | Rating | fair only | 16 | +0.020 | 16 | 0 | 1.000 | Fragile |
-| Rating | all, as the papers count | 48 | +0.014 | 48 | 0 | 1.000 | Fragile |
+| Rating | all, as the papers count | 28 | +0.014 | 28 | 0 | 1.000 | Fragile |
 | Female or male | fair only | 16 | +0.111 | 16 | 0 | 1.000 | Fragile |
-| Female or male | all, as the papers count | 48 | +0.081 | 42 | 0 | 1.000 | Fragile |
+| Female or male | all, as the papers count | 28 | +0.081 | 24 | 0 | 1.000 | Fragile |
 
 ![Specification curve, rating](results/rating_curve.png)
 
-- **None of the 96 analyses is significant** at p < 0.05. The smallest p-value is 0.33.
+- **None of the 96 planned analyses (56 distinct) is significant** at p < 0.05. The smallest p-value is 0.33.
 - **Estimates lean positive but are small.** A median of +0.014 per point is about 1.4% more in (deaths + 1).
 - **What moves the estimate most** among the fair analyses is how storm strength is measured: 49% of the variation for the rating and 85% for female or male.
-- A luck-check p of 1.000 follows from there being no significant analysis: every shuffle does at least as well as zero.
+- A luck-check p of 1.000 follows from there being no significant analysis: every draw does at least as well as zero.
 
 ## Compared with the published result
 Simonsohn et al. report 37 of 1,728 analyses significant, a median of 1.56 additional deaths, and joint tests of p = 0.54, 0.85 and 0.51: not robust. Our smaller set agrees in direction of conclusion: no robust evidence for the effect. The numbers are not comparable, because the analyses differ.

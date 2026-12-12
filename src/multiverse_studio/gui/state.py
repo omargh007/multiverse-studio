@@ -72,7 +72,7 @@ MODEL_NAMES = {
     "logistic": "Logistic regression",
     "poisson": "Poisson regression",
 }
-PERMUTATION_CHOICES = {"Skip": 0, "100 shuffles": 100, "200 shuffles": 200, "500 shuffles": 500}
+PERMUTATION_CHOICES = {"Skip": 0, "100 draws": 100, "200 draws": 200, "500 draws": 500}
 ALPHAS = (0.05, 0.01, 0.10)
 LIMITS = (250, 500, 1000, 2000)
 SECONDS_PER_FIT = 0.005
@@ -711,7 +711,7 @@ class Workbench:
         the fairness check left nothing out, so there is nothing to compare."""
         s = self.session
         v = s.verdict
-        if v is None or v.n_ok == v.n_valid or not s.results:
+        if v is None or v.n_left_out == 0 or not s.results:
             return None
         return api.summarize_without_guardrails(s.results, alpha=s.alpha), v
 

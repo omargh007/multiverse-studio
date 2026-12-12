@@ -69,8 +69,11 @@ def methods_paragraph(session: Session) -> str:
     text.append(
         f"Significance was assessed at alpha = {session.alpha:g}. "
         + (
-            f"Joint inference used a permutation test with {session.n_permutations} "
-            "permutations of the predictor."
+            "Joint inference used the bootstrap under the null of Simonsohn, Simmons and "
+            f"Nelson (2020) with {session.n_permutations} draws: in each specification the "
+            "estimated effect was removed from the outcome (for logistic and Poisson models, "
+            "outcomes were drawn from the model without the predictor), rows were resampled "
+            "with replacement and all specifications were estimated again."
             if session.n_permutations
             else ""
         )
@@ -96,22 +99,38 @@ def results_paragraph(session: Session) -> str:
     v = session.verdict
     if v is None:
         raise ValueError("Run the analysis first.")
-    excluded = v.n_ok - v.n_valid
+    excluded = v.n_left_out
     text = [f"Of {v.n_specs} specifications, {v.n_ok} could be estimated"]
-    text[0] += f" and {v.n_valid} were retained after excluding bad controls." if excluded else "."
+    if excluded and v.n_repeats:
+        text[0] += (
+            f"; after excluding bad controls and counting identical specifications once, "
+            f"{v.n_valid} were retained."
+        )
+    elif excluded:
+        text[0] += f" and {v.n_valid} were retained after excluding bad controls."
+    elif v.n_repeats:
+        text[0] += f"; counting identical specifications once, {v.n_valid} were retained."
+    else:
+        text[0] += "."
     text.append(
         f"The median estimate was {v.median_estimate:+.3g}; {v.share_same_sign:.0%} of "
         f"specifications had the same sign and {v.share_significant:.0%} were significant "
         f"in that direction (p < {v.alpha:g})."
     )
-    usable = [r for r in session.results if r.ok and r.valid]
+    usable = [r for r in session.results if r.counted]
     if mixes_scales(usable):
         text.append(
             f"The median is taken over the {len(comparable(usable))} specifications with the "
             "variables on their original scale, because log-scale estimates are in other units."
         )
     if v.permutation_p is not None:
-        text.append(f"The permutation test gave p = {v.permutation_p:.3f}.")
+        text.append(f"The bootstrap under the null gave p = {v.permutation_p:.3f}.")
+    if v.n_repeats:
+        text.append(
+            f"{v.n_repeats} specification{'s' if v.n_repeats != 1 else ''} reached the same "
+            "sample and model as another through different choices and "
+            f"{'were' if v.n_repeats != 1 else 'was'} counted once."
+        )
     text.append(
         {
             "consistent": "The association was consistent across specifications.",

@@ -15,7 +15,7 @@ from .types import CherryPickResult, SpecResult
 
 def against(results: Sequence[SpecResult], reported_estimate: float) -> tuple[int, int]:
     """(valid universes with the opposite sign to the reported effect, valid universes)."""
-    est = [r.estimate for r in results if r.ok and r.valid]
+    est = [r.estimate for r in results if r.counted]
     return sum(e * reported_estimate < 0 for e in est), len(est)
 
 
@@ -31,7 +31,7 @@ def cherry_pick_check(
     in the most favourable 5% of valid analyses.
     """
     # a reported effect is compared with analyses in the same units (D-14)
-    valid = [r for r in results if r.ok and r.valid]
+    valid = [r for r in results if r.counted]
     est = np.array([r.estimate for r in comparable(valid)], dtype=float)
     if est.size == 0:
         raise ValueError("There are no valid analyses to compare the reported result with.")

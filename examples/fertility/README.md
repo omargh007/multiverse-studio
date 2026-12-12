@@ -8,11 +8,10 @@ An **adapted re-analysis**, not a reproduction, of a well-known multiverse analy
 Multiverse Studio has no interaction terms, so we ask two separate questions: how does religiosity differ between high and low fertility **among single women**, and **among women in relationships**?
 
 ## Run it
-From the repository root (about 30 minutes together):
+From the repository root (about a minute):
 
 ```bash
-python examples/fertility/case.py              # about 20 minutes
-python examples/fertility/without_repeats.py   # about 10 minutes; see Repeats below
+python examples/fertility/case.py
 ```
 
 To look at a result in the app, start it from the repository root (`python -m multiverse_studio`), open **Your data > Reopen a saved analysis**, and choose `results/original_choices_single.msession` or `results/original_choices_partnered.msession`. Both also have a PDF report and a stand-alone script. `results/all_analyses.csv` lists every analysis and `results/runs.csv` every run.
@@ -30,7 +29,7 @@ The choices follow Table 1 of Steegen et al. They were written into `case.py` be
 
 - **Outcome:** religiosity, the mean of three items (1 to 9), linear regression.
 - That gives 210 analyses per group. The app asks about one factor column at a time, so each of the 15 pairs of fertility rule and dating is its own run: 30 runs of 12 or 18 analyses.
-- Each run has 500 shuffles for the luck check and seed 20261207.
+- Each run has 500 draws for the luck check (bootstrap under the null, D-17) and seed 20261207.
 
 ### Fairness answers
 - Cycle length and sureness about dates come before the fertility group and are not caused by it or by religiosity. They are kept.
@@ -41,12 +40,12 @@ The effect is religiosity at high fertility minus religiosity at low fertility.
 
 | Group | Analyses | Median effect | Positive | Negative | Significant positive | Significant negative |
 |---|---|---|---|---|---|---|
-| Single | 210 | -0.764 | 17 | 193 | 0 | 19 |
-| Partnered | 210 | +0.981 | 208 | 2 | 78 | 0 |
-| Single, repeats removed | 140 | -0.751 | 9 | 131 | 0 | 14 |
-| Partnered, repeats removed | 140 | +0.727 | 138 | 2 | 40 | 0 |
+| Single, each analysis once | 140 | -0.751 | 9 | 131 | 0 | 14 |
+| Partnered, each analysis once | 140 | +0.727 | 138 | 2 | 40 | 0 |
+| Single, all 210 as planned | 210 | -0.764 | 17 | 193 | 0 | 19 |
+| Partnered, all 210 as planned | 210 | +0.981 | 208 | 2 | 78 | 0 |
 
-**Repeats.** Within one group, two of the three relationship rules pick the same women: R2 and R3 for singles, R1 and R3 for partnered women. In the original interaction test all three differ; split by group, a third of the 210 analyses repeat another one. We noticed this after the run, so both counts are shown. The app does not warn about repeated analyses.
+**Repeats.** Within one group, two of the three relationship rules pick the same women: R2 and R3 for singles, R1 and R3 for partnered women. In the original interaction test all three differ; split by group, a third of the 210 analyses repeat another one. Since version 1.1 the app finds such repeats itself (D-18): it counts each distinct analysis once in the verdict and the luck check, shows it once on the curve and says how many repeats it found. The first two rows are what the app reports; the last two count every planned analysis, as version 1.0 did. `results/all_analyses.csv` marks each repeat.
 
 ![Specification curve, single women](results/single_curve.png)
 
@@ -55,25 +54,25 @@ The effect is religiosity at high fertility minus religiosity at low fertility.
 - **The direction is mostly stable.** Single women score lower at high fertility in most analyses, partnered women higher.
 - **Significance depends heavily on the choices.** The fertility rule matters:
 
-| Fertility rule | Single: significant, of 42 | Partnered: significant, of 42 |
+| Fertility rule | Single: significant, of 28 | Partnered: significant, of 28 |
 |---|---|---|
-| F1 | 7 | 18 |
-| F2 | 8 | 26 |
-| F3 | 0 | 20 |
-| F4 | 4 | 4 |
-| F5 | 0 | 10 |
+| F1 | 5 | 9 |
+| F2 | 6 | 13 |
+| F3 | 0 | 11 |
+| F4 | 3 | 2 |
+| F5 | 0 | 5 |
 
 - **The original choices on their own** (F1, NMO1, R1, everyone): single -0.88 (p = 0.058, 169 women), partnered +1.16 (p = 0.037, 134 women).
 
 ### The app's labels
 Each run is labelled consistent, mixed or fragile. None was mixed.
 
-| Group | Runs labelled consistent, as planned | Runs labelled consistent, repeats removed |
-|---|---|---|
-| Single | 2 of 15 | 1 of 15 |
-| Partnered | 8 of 15 | 6 of 15 |
+| Group | Runs labelled consistent |
+|---|---|
+| Single | 1 of 15 (F2 NMO1) |
+| Partnered | 6 of 15 |
 
-Three runs change from consistent to fragile when the repeats are removed: single F1 NMO1 (the run that contains the original choices; luck check p 0.040 to 0.068), partnered F1 NMO2 (0.034 to 0.056) and partnered F5 NMO2 (0.030 to 0.062). All three sit close to the 0.05 line, so counting some analyses twice was enough to decide the label.
+Version 1.0 counted the repeats and labelled 2 and 8 runs consistent. Three runs then sat just under the 0.05 line and changed to fragile once each analysis was counted once, among them single F1 NMO1, the run with the original choices (luck check p = 0.052 now). Counting some analyses twice was enough to decide those labels, which is why the app now finds repeats itself.
 
 ## Compared with the published results
 - The directions agree with Durante et al.
@@ -84,7 +83,6 @@ Three runs change from consistent to fragile when the repeats are removed: singl
 ## Differences and limits
 - Two simple effects instead of one interaction. Each uses only part of the sample, and a simple effect that is not significant says nothing about the interaction.
 - **No single test covers all 210 analyses.** Each luck check judges only its own run. With 30 checks and no correction, do not rely on one "consistent" run.
-- The luck check shuffles the fertility column across all 502 women, including those a given analysis leaves out.
 - The R package that supplies the data words some exclusion rules differently in its code. We follow the paper's text.
 - Cycle days below 1 or above 28 are set to 1 or 28. Two women with missing period dates keep the cycle day from the original processed data, as Steegen et al. did.
 - Only study 2 and only religiosity.

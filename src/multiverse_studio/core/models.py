@@ -6,6 +6,7 @@ subset -> missing values -> outliers -> transforms -> fit.
 
 from __future__ import annotations
 
+import hashlib
 import warnings
 from collections.abc import Sequence
 
@@ -146,6 +147,23 @@ def _design(
     return endog, exog
 
 
+def analysis_key(family: str, endog: pd.Series, exog: pd.DataFrame) -> str:
+    """Fingerprint of the analysis that is actually fitted (D-18).
+
+    Covers the model, the rows used (their positions), the outcome values and the
+    design columns (sorted by name, so the order of controls does not matter). Two
+    universes reached by different choices but fitting the same model to the same
+    numbers get the same key.
+    """
+    h = hashlib.sha256(family.encode())
+    h.update(np.asarray(endog.index).astype(str).astype("U").tobytes())
+    h.update(np.ascontiguousarray(endog.to_numpy(dtype=float)).tobytes())
+    for col in sorted(exog.columns, key=str):
+        h.update(str(col).encode())
+        h.update(np.ascontiguousarray(exog[col].to_numpy(dtype=float)).tobytes())
+    return h.hexdigest()[:16]
+
+
 def _error(spec: Spec, n: int, msg: str) -> SpecResult:
     return SpecResult(spec.id, dict(spec.choices), None, None, None, None, None, n, error=msg)
 
@@ -233,4 +251,5 @@ def fit_one(
 
     if not all(np.isfinite(v) for v in (est, se, p)):
         return _error(spec, n, "The model did not converge (non-finite estimate).")
-    return SpecResult(spec.id, dict(spec.choices), est, se, p, lo, hi, n)
+    key = analysis_key(family, endog, exog)
+    return SpecResult(spec.id, dict(spec.choices), est, se, p, lo, hi, n, analysis_key=key)

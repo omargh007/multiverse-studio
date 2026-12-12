@@ -22,7 +22,7 @@ def decision_importance(
 
     Uses valid, fitted universes. Decisions with a single option score 0.
     """
-    usable = [r for r in results if r.ok and r.valid]
+    usable = [r for r in results if r.counted]
     if not usable:
         return {d.id: 0.0 for d in decisions}
     est = np.array([r.estimate for r in usable], dtype=float)
@@ -57,7 +57,7 @@ def option_effects(
     """
     from .scale import comparable
 
-    usable = [r for r in results if r.ok and r.valid]
+    usable = [r for r in results if r.counted]
     if not usable:
         return []
     overall = float(np.median([r.estimate for r in comparable(usable)]))

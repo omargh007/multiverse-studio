@@ -496,7 +496,7 @@
       "n_permutations": 500
     },
     "sha256": "7cec52b7809c46387d7dcc63539db08bb89839aa63bcb42a5c8be8babda7121f",
-    "locked_at": "2026-11-28T20:47:38+00:00"
+    "locked_at": "2026-12-09T12:55:07+00:00"
   },
   "specs": [
     {
@@ -618,13 +618,15 @@
         "level_x": "fertility_F1_NMO1=high"
       },
       "estimate": -0.8825035561861158,
-      "std_error": 0.4614541540502086,
-      "p_value": 0.05753139457078594,
-      "ci_low": -1.793539090527393,
-      "ci_high": 0.028531978155161397,
+      "std_error": 0.4614541540502088,
+      "p_value": 0.05753139457078603,
+      "ci_low": -1.7935390905273931,
+      "ci_high": 0.02853197815516173,
       "n_obs": 169,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "26bbc4ab1112c60d",
+      "repeat_of": null
     },
     {
       "spec_id": 1,
@@ -641,7 +643,9 @@
       "ci_high": 0.3223852495037728,
       "n_obs": 109,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "debbebb949e30662",
+      "repeat_of": null
     },
     {
       "spec_id": 2,
@@ -651,14 +655,16 @@
         "certainty": "all",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": -0.9646464646422,
+      "estimate": -0.9646464646422005,
       "std_error": 0.4835196767938918,
-      "p_value": 0.04791131043431814,
-      "ci_low": -1.9203035535626654,
-      "ci_high": -0.00898937572173475,
+      "p_value": 0.047911310434318066,
+      "ci_low": -1.9203035535626656,
+      "ci_high": -0.008989375721735304,
       "n_obs": 147,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "fe315aa55fe79699",
+      "repeat_of": null
     },
     {
       "spec_id": 3,
@@ -670,12 +676,14 @@
       },
       "estimate": -0.8340136054340801,
       "std_error": 0.5666270576022513,
-      "p_value": 0.14428724985541805,
+      "p_value": 0.1442872498554181,
       "ci_low": -1.9586114644801498,
       "ci_high": 0.2905842536119896,
       "n_obs": 99,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "628c603fbd4be9d1",
+      "repeat_of": null
     },
     {
       "spec_id": 4,
@@ -692,7 +700,9 @@
       "ci_high": -0.07984944836972807,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "d91fa42312b149f8",
+      "repeat_of": null
     },
     {
       "spec_id": 5,
@@ -702,14 +712,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": -1.0622710622659333,
+      "estimate": -1.0622710622659326,
       "std_error": 0.7505820848747342,
-      "p_value": 0.16295262881074501,
-      "ci_low": -2.5684242048163592,
-      "ci_high": 0.4438820802844927,
+      "p_value": 0.16295262881074532,
+      "ci_low": -2.568424204816359,
+      "ci_high": 0.4438820802844934,
       "n_obs": 54,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "1bb3176c4934817d",
+      "repeat_of": null
     },
     {
       "spec_id": 6,
@@ -726,7 +738,9 @@
       "ci_high": -0.10463901248092111,
       "n_obs": 80,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "401fb7879b3ac70f",
+      "repeat_of": null
     },
     {
       "spec_id": 7,
@@ -736,14 +750,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": -1.267222222214001,
-      "std_error": 0.7556417651761015,
+      "estimate": -1.2672222222140004,
+      "std_error": 0.7556417651761013,
       "p_value": 0.10017932819701394,
-      "ci_low": -2.7873773750850384,
-      "ci_high": 0.25293293065703626,
+      "ci_low": -2.787377375085037,
+      "ci_high": 0.2529329306570365,
       "n_obs": 49,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "12a26648eedfe21b",
+      "repeat_of": null
     },
     {
       "spec_id": 8,
@@ -760,7 +776,9 @@
       "ci_high": -0.07984944836972807,
       "n_obs": 93,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "d91fa42312b149f8",
+      "repeat_of": 4
     },
     {
       "spec_id": 9,
@@ -770,14 +788,16 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": -1.0622710622659333,
+      "estimate": -1.0622710622659326,
       "std_error": 0.7505820848747342,
-      "p_value": 0.16295262881074501,
-      "ci_low": -2.5684242048163592,
-      "ci_high": 0.4438820802844927,
+      "p_value": 0.16295262881074532,
+      "ci_low": -2.568424204816359,
+      "ci_high": 0.4438820802844934,
       "n_obs": 54,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "1bb3176c4934817d",
+      "repeat_of": 5
     },
     {
       "spec_id": 10,
@@ -794,7 +814,9 @@
       "ci_high": -0.10463901248092111,
       "n_obs": 80,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "401fb7879b3ac70f",
+      "repeat_of": 6
     },
     {
       "spec_id": 11,
@@ -804,29 +826,33 @@
         "certainty": "sure",
         "level_x": "fertility_F1_NMO1=high"
       },
-      "estimate": -1.267222222214001,
-      "std_error": 0.7556417651761015,
+      "estimate": -1.2672222222140004,
+      "std_error": 0.7556417651761013,
       "p_value": 0.10017932819701394,
-      "ci_low": -2.7873773750850384,
-      "ci_high": 0.25293293065703626,
+      "ci_low": -2.787377375085037,
+      "ci_high": 0.2529329306570365,
       "n_obs": 49,
       "error": null,
-      "valid": true
+      "valid": true,
+      "analysis_key": "12a26648eedfe21b",
+      "repeat_of": 7
     }
   ],
   "verdict": {
     "n_specs": 12,
     "n_ok": 12,
-    "n_valid": 12,
-    "median_estimate": -1.164746642239967,
+    "n_valid": 8,
+    "median_estimate": -1.0134587634540666,
     "share_same_sign": 1.0,
-    "share_significant": 0.4166666666666667,
+    "share_significant": 0.375,
     "alpha": 0.05,
-    "permutation_p": 0.03992015968063872,
-    "label": "consistent",
-    "explanation": "5 of 12 analyses (42%) find a significant negative effect (median -1.16); 100% point in the same direction. A pattern this strong is unlikely to arise by chance (p = 0.040). The result is consistent across reasonable analyses."
+    "permutation_p": 0.05189620758483034,
+    "label": "fragile",
+    "explanation": "3 of 8 analyses (38%) find a significant negative effect (median -1.01); 100% point in the same direction. 4 further analyses reached the same rows and model through other choices and were counted once. A pattern this strong could arise by chance (p = 0.052). The result is fragile: it does not hold up across reasonable analyses.",
+    "n_repeats": 4
   },
   "reported_estimate": null,
   "cherry_pick": null,
-  "notes": ""
+  "notes": "",
+  "data_sha256": "7aec28a1c83cdd5d4785a6a2cdb545c1c9903aca7ea794997320d5fd5e1418a4"
 }

@@ -23,6 +23,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 
+from .runner import mark_repeats
 from .types import (
     CausalRole,
     ControlAssessment,
@@ -151,7 +152,8 @@ def mark_validity(
     assessment says ``keep=False``.
     """
     bad = {a.variable for a in assessments if not a.keep}
-    return [replace(r, valid=not (conditioned_on(r, decisions) & bad)) for r in results]
+    marked = [replace(r, valid=not (conditioned_on(r, decisions) & bad)) for r in results]
+    return mark_repeats(marked)  # a repeat should point at a fair copy (D-18)
 
 
 def variables_to_assess(decisions: Sequence[Decision]) -> list[str]:

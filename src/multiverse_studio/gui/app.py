@@ -680,7 +680,7 @@ def run_section(wb: Workbench) -> None:
     s, rev = wb.session, wb.revision
     with st.expander(
         f"Run settings · luck check {s.n_permutations or 'off'}"
-        f"{' shuffles' if s.n_permutations else ''} · α {s.alpha:.2f}"
+        f"{' draws' if s.n_permutations else ''} · α {s.alpha:.2f}"
     ):
         perm_labels = list(PERMUTATION_CHOICES)
         kp, ka, ks = f"perm_{rev}", f"alpha_{rev}", f"seed_{rev}"
@@ -693,13 +693,14 @@ def run_section(wb: Workbench) -> None:
             )
 
         st.selectbox(
-            "Luck check  ·  permutation test",
+            "Luck check  ·  bootstrap under the null",
             perm_labels,
             index=list(PERMUTATION_CHOICES.values()).index(s.n_permutations)
             if s.n_permutations in PERMUTATION_CHOICES.values()
             else 1,
             key=kp,
-            help="Shuffles the factor to see how often chance alone gives a pattern this strong.",
+            help="Removes the effect from your data, resamples the rows and runs every analysis "
+            "again, to see how often chance alone gives a pattern this strong.",
             on_change=options_changed,
         )
         st.selectbox(
@@ -844,8 +845,8 @@ def progress_view(wb: Workbench) -> None:
         if p.stage == "perm":
             head = "Luck check"
             value = p.perm_done / max(p.perm_total, 1)
-            text = f"{p.perm_done} of {p.perm_total} shuffles"
-            detail = "Shuffling the data to see how often chance alone gives a pattern this strong."
+            text = f"{p.perm_done} of {p.perm_total} draws"
+            detail = "Running every analysis on resampled data with the effect removed, to see how often chance alone gives a pattern this strong."
         else:
             head = "Running every analysis"
             value = p.done / max(p.total, 1)
@@ -919,7 +920,7 @@ def before_after_card(wb: Workbench) -> None:
             f'<span class="tabular">{v.median_estimate:+.3g}</span></div></div>'
         )
 
-    left_out = after.n_ok - after.n_valid
+    left_out = after.n_left_out
     if before.label != after.label:
         takeaway = (
             f"The {left_out:,} unfair analyses change the answer from "
@@ -979,7 +980,7 @@ def results_view(wb: Workbench) -> None:
         f"{same:,} of {v.n_valid:,} point the same way, and {n_sig:,} "
         f"{'is' if n_sig == 1 else 'are'} significant.{chance}"
     )
-    if api.mixes_scales([r for r in s.results if r.ok and r.valid]):
+    if api.mixes_scales([r for r in s.results if r.counted]):
         explain += (
             " The typical effect counts only analyses on the original scale: "
             "a log-scale effect is in other units."
@@ -996,11 +997,11 @@ def results_view(wb: Workbench) -> None:
         f'<dl class="ms-facts">'
         f"<div><dt>Typical effect · median</dt><dd>{v.median_estimate:+.3g}</dd></div>"
         f"<div><dt>Point the same way</dt><dd>{same:,} of {v.n_valid:,} ({v.share_same_sign:.0%})</dd></div>"
-        f"<div><dt>Could it be luck? · permutation test</dt><dd>{luck}</dd></div>"
+        f"<div><dt>Could it be luck? · luck check</dt><dd>{luck}</dd></div>"
         f"<div><dt>Could not be fitted</dt><dd>{v.n_specs - v.n_ok:,}</dd></div></dl></div>"
     )
     bad = [a for a in s.assessments if not a.keep]
-    left_out = v.n_ok - v.n_valid
+    left_out = v.n_left_out
     if bad and left_out:
         names = ", ".join(
             f"{a.variable} ({api.role_label(a, s.guardrails.get(a.variable))})" for a in bad
@@ -1010,6 +1011,15 @@ def results_view(wb: Workbench) -> None:
             f"{left_out:,} analyses left out as unfair.",
             f"They kept {names} equal or grouped by it, which would distort the effect. They're "
             "still shown as hollow dots on the chart.",
+        )
+    if v.n_repeats:
+        callout(
+            "info",
+            f"{v.n_repeats:,} {'analysis repeats' if v.n_repeats == 1 else 'analyses repeat'} "
+            "another one and counted once.",
+            "Different choices sometimes lead to exactly the same rows and model (for example, "
+            "two ways of picking a group that select the same people). Each distinct analysis "
+            "counts once in the verdict and appears once on the chart.",
         )
     if unchecked(s):
         callout("warning", "Not every comparison was checked.", unchecked_sentence(s))

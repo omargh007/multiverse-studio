@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 
+## [1.1.0] - Unreleased
+Changes after the review of 9 December 2026.
+
+### Changed
+- **Luck check:** now the bootstrap under the null of Simonsohn, Simmons and Nelson (2020) instead of shuffling the factor (D-17). The effect is removed from each analysis's own data, the rows are resampled, and every analysis is run again. Shuffling also breaks the link between the factor and the controls, so it does not test the null model the method defines. In a simulation with a correlated control both checks gave the same answers (`examples/simulations/luck_check.py`). Logistic and Poisson outcomes are drawn from the model without the factor. The old check is still available as `permutation_test(..., method="shuffle")`. The settings say "draws" instead of "shuffles". A linear run is also much faster: the fertility case study now takes about a minute instead of 30.
+- The two case studies were run again. Their results now count each distinct analysis once (see below).
+
+### Added
+- **Repeated analyses** are found and counted once (D-18). Two analyses repeat each other when different choices lead to the same rows and the same model. Each result carries a fingerprint (`SpecResult.analysis_key`); repeats point at the first fair copy (`repeat_of`) and stay out of the verdict, the luck check, the importance and cherry-pick checks and the curve. The app, the PDF report and the methods text say how many were found (`Verdict.n_repeats`). In the fertility case study a third of the planned analyses were repeats, in the hurricane study 20 of 48.
+- `examples/simulations/luck_check.py`: compares how often the shuffle and the bootstrap luck checks call an effect when there is none and when there is a small one.
+
+### Removed
+- `examples/fertility/without_repeats.py`: the app now removes the repeats itself.
+
 ## [1.0.0] - 2026-12-08
 First release.
 
