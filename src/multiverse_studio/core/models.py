@@ -1,7 +1,8 @@
 """Apply one universe's choices to the data and fit the model. Owner: A (Core).
 
 Processing order inside a universe is fixed (docs/decisions.md, D-4):
-subset -> missing values -> outliers -> transforms -> fit.
+subset -> missing values -> outliers -> transforms -> fit. A column the effect may
+depend on (D-20) is coded right after the subset, so rows it leaves out count as missing.
 """
 
 from __future__ import annotations
@@ -39,6 +40,19 @@ def _as_numeric(series: pd.Series) -> pd.Series:
     raise DataPrepError(f"'{series.name}' is not numeric and has {len(levels)} levels.")
 
 
+def moderator_of(decisions: Sequence[Decision], spec: Spec) -> Option | None:
+    """The chosen "does the effect depend on ..." option of a universe, if any (D-20)."""
+    return next(
+        (o for d, o in _picked(decisions, spec) if d.kind is DecisionKind.INTERACTION), None
+    )
+
+
+def tested_column(x: str, decisions: Sequence[Decision], spec: Spec) -> str:
+    """The design column whose coefficient is the result: X, or X times the moderator."""
+    m = moderator_of(decisions, spec)
+    return f"{x}:{m.params['column']}" if m else x
+
+
 def as_words(series: pd.Series) -> pd.Series:
     """Values as the words a level choice compares; a whole number loses its ".0"."""
     words = series.astype(str)
@@ -54,7 +68,9 @@ def prepare_data(
     for d, o in picked:
         if d.kind is DecisionKind.CONTROLS:
             controls = list(o.params.get("columns", []))
-    used = list(dict.fromkeys([y, x, *controls]))
+    moderator = moderator_of(decisions, spec)
+    z = moderator.params["column"] if moderator else None
+    used = list(dict.fromkeys([y, x, *controls, *([z] if z else [])]))
     missing_cols = [c for c in used if c not in df.columns]
     if missing_cols:
         raise DataPrepError(f"Column(s) not found: {', '.join(missing_cols)}.")
@@ -66,6 +82,13 @@ def prepare_data(
             col = o.params["column"]
             data = data[data[col].astype(str) == str(o.params["value"])]
     data = data.loc[:, used].copy()
+    if moderator is not None:
+        p = moderator.params
+        if "value" in p:  # 1 for the chosen word, 0 for the other, left out otherwise
+            words = as_words(data[z])
+            data[z] = np.where(words == p["value"], 1.0, np.where(words == p["other"], 0.0, np.nan))
+        else:
+            data[z] = _as_numeric(data[z])
 
     # 2. missing values
     method = "drop"
@@ -120,6 +143,13 @@ def prepare_data(
                 )
             data[col] = (words == o.params["value"]).astype(float)
 
+    if z is not None:
+        if data[z].nunique() < 2:
+            raise DataPrepError(
+                f"'{z}' has only one value in these rows, so the effect cannot differ with it."
+            )
+        data[tested_column(x, decisions, spec)] = _as_numeric(data[x]) * data[z]
+        controls = [*controls, z, tested_column(x, decisions, spec)]
     return data, controls
 
 
@@ -219,7 +249,8 @@ def fit_one(
     spec: Spec,
     alpha: float = 0.05,
 ) -> SpecResult:
-    """Fit one universe with statsmodels and return the coefficient of X.
+    """Fit one universe with statsmodels and return the coefficient of X (or, with a
+    moderator, of X times the moderator: how much the effect changes, D-20).
 
     linear -> OLS, logistic -> Logit, poisson -> Poisson GLM, negbin -> negative binomial
     (overdispersed counts). Categorical
@@ -243,6 +274,7 @@ def fit_one(
         why = f"Every row in one group of '{col}' has a count of 0, "
         return _error(spec, n, why + "so no effect can be estimated.")
 
+    target = tested_column(x, decisions, spec)
     unit = 1.0  # what one unit of the fitted factor column is, in units of X
     try:
         with warnings.catch_warnings():
@@ -258,11 +290,11 @@ def fit_one(
                     centre = exog.mean().where(spread > 0, 0.0)
                     spread = spread.where(spread > 0, 1.0)
                     res = sm.Logit(endog, (exog - centre) / spread).fit(disp=0, maxiter=200)
-                    unit = float(spread[x])
+                    unit = float(spread[target])
             elif family == "poisson":
                 res = sm.GLM(endog, exog, family=sm.families.Poisson()).fit()
             elif family == "negbin":
-                res = fit_negbin(endog, exog, x)
+                res = fit_negbin(endog, exog, target)
             else:
                 return _error(spec, n, f"Unknown model family '{family}'.")
         if family == "logistic" and not res.mle_retvals["converged"]:
@@ -272,10 +304,10 @@ def fit_one(
                 "The model did not converge. A group may always give the same answer, so "
                 "no sensible effect exists.",
             )
-        est = float(res.params[x]) / unit
-        se = float(res.bse[x]) / unit
-        p = float(res.pvalues[x])
-        lo, hi = (float(v) / unit for v in res.conf_int(alpha=alpha).loc[x])
+        est = float(res.params[target]) / unit
+        se = float(res.bse[target]) / unit
+        p = float(res.pvalues[target])
+        lo, hi = (float(v) / unit for v in res.conf_int(alpha=alpha).loc[target])
     except Exception as exc:  # statsmodels raises many types (separation, singular matrix...)
         return _error(spec, n, f"The model could not be fitted: {exc}")
 

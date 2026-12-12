@@ -137,6 +137,25 @@ def decisions(rule: str, nmo: str, group: str) -> list[Decision]:
     return [status, cycle, certainty, api.level_decision("x", column, "high", "low")]
 
 
+def interaction_decisions(rule: str, nmo: str) -> list[Decision]:
+    """The original test (D-20): does the effect of fertility differ between partnered and
+    single women? The relationship coding becomes the moderator; nobody is subset."""
+    moderator = Decision(
+        "moderator",
+        DecisionKind.INTERACTION,
+        "relationship status (partnered rather than single)",
+        tuple(
+            Option(
+                r,
+                f"Rule {r}",
+                {"column": f"status_{r}", "value": "partnered", "other": "single"},
+            )
+            for r in RELATIONSHIP
+        ),
+    )
+    return [*decisions(rule, nmo, "single")[1:], moderator]
+
+
 def fairness_answers(plan: list[Decision]) -> dict[str, GuardrailAnswers]:
     """(happens before fertility, caused by fertility, caused by religiosity,
     affects religiosity)."""

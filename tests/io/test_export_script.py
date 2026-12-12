@@ -69,3 +69,25 @@ def test_script_runs_from_any_folder_with_the_data_beside_it(tmp_path):
         [sys.executable, str(script)], capture_output=True, text=True, cwd=tmp_path, timeout=120
     )
     assert out.returncode == 0, out.stderr
+
+
+def test_exported_script_repeats_an_interaction(tmp_path):
+    """D-20: the moderator travels in the plan, so the script fits the same interaction."""
+    df = api.simulate("real_effect", n=150, seed=3)
+    df.to_csv(tmp_path / "students.csv", index=False)
+    decisions = [api.moderator_decision("has_job", "yes", "no")]
+    s = Session(
+        data_path=str(tmp_path / "students.csv"),
+        y="grade",
+        x="sleep_hours",
+        family="linear",
+        decisions=decisions,
+        n_permutations=0,
+    )
+    script = export_script(s, tmp_path / "reproduce.py")
+    out = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    (result,) = api.run_multiverse(
+        df, "grade", "sleep_hours", "linear", decisions, api.build_specs(decisions)
+    )
+    assert f"median {result.estimate:+.3g}" in out.stdout

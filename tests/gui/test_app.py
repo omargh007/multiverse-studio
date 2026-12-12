@@ -81,3 +81,27 @@ def test_two_word_factor_shows_the_choice_and_applies_it(at):
     assert wb.level_choices()[0].options[0].label == "drug compared with placebo"
     assert at.radio(key="level_x_1_group").value == "drug" and not at.exception
     assert any("drug compared with placebo" in c.value for c in at.caption)
+
+
+def test_effect_that_depends_on_another_column(at):
+    """D-20: the optional interaction question, through to the verdict's wording."""
+    at.radio[0].set_value("real_effect").run()
+    at.button(key="use_example_0").click().run()
+    wb: Workbench = at.session_state["wb"]
+    at.selectbox(key="q_y_1").set_value("grade").run()
+    at.selectbox(key="q_x_1").set_value("sleep_hours").run()
+    at.selectbox(key=f"moderator_{wb.revision}").set_value("has_job").run()
+    assert wb.moderator_column == "has_job" and not at.exception
+    assert any("grows when has_job = yes rather than no" in c.value for c in at.caption)
+    wb.set_limit(12)
+    at.run()
+    at.button(key=f"confirm_choices_{wb.revision}").click().run()
+    at.button(key=f"confirm_fair_{wb.revision}").click().run()
+    at.selectbox(key=f"perm_{wb.revision}").set_value("Skip").run()
+    at.button(key="run").click().run()
+    wb.job.wait(120)
+    at.run()
+    at.run()
+    assert not at.exception and wb.session.verdict is not None
+    page = " ".join(str(h.proto) for h in at.get("html"))
+    assert "change in the effect of" in page and "How the effect changes with" in page

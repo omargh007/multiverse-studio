@@ -26,7 +26,7 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-from .models import DataPrepError, _design, fit_negbin, fit_one, prepare_data
+from .models import DataPrepError, _design, fit_negbin, fit_one, prepare_data, tested_column
 from .runner import Cancelled, ProgressFn
 from .scale import comparable, mixes_scales
 from .seed import rng_for
@@ -274,7 +274,8 @@ class _NullAnalysis:
         self.family = family
         self.rows = data.index.to_numpy()  # positions in the reset data frame
         self.exog = exog.to_numpy(dtype=float)
-        self.col = list(exog.columns).index(x)
+        target = tested_column(x, decisions, spec)  # with a moderator, the null removes
+        self.col = list(exog.columns).index(target)  # only the interaction (D-20)
         x_values = self.exog[:, self.col]
         if family == "linear":
             # Simonsohn et al. (2020): y* = y - b x has the same residual structure
@@ -292,7 +293,7 @@ class _NullAnalysis:
                 # keeps each refit fast; columns other than X are standardised
                 self.exog = _standardised(self.exog, self.col)
                 without_x = np.delete(self.exog, self.col, axis=1)
-                names = [c for c in exog.columns if c != x]
+                names = [c for c in exog.columns if c != target]
                 frame = pd.DataFrame(without_x, columns=names)
                 null = fit_negbin(pd.Series(endog.to_numpy(dtype=float)), frame, "const")
                 self.alpha = float(null.params["alpha"])

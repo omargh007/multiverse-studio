@@ -253,6 +253,43 @@ def level_decision(role: str, column: str, one: str, zero: str) -> Decision:
     )
 
 
+def moderator_decision(column: str, one: str | None = None, zero: str | None = None) -> Decision:
+    """Ask whether the effect of X depends on ``column`` (an interaction, D-20).
+
+    The model then holds X, ``column`` and their product, and the estimate becomes
+    the product's coefficient: how much the effect of X changes. A column of two
+    words compares ``one`` (counted as 1) with ``zero``; rows holding any other
+    value are left out. A single option, like a level choice: a multiverse that
+    mixed an effect with a change in that effect would be meaningless.
+    """
+    if one is None:
+        option = Option(column, f"for each one-unit increase in {column}", {"column": column})
+    else:
+        option = Option(
+            f"{column}={one}",
+            f"{one} compared with {zero}",
+            {"column": column, "value": one, "other": zero},
+        )
+    return Decision(
+        id="moderator",
+        kind=DecisionKind.INTERACTION,
+        label=f"Does the effect depend on {column}?",
+        explanation=f"The result is how much the effect changes with {column} (an interaction).",
+        options=(option,),
+    )
+
+
+def moderator_candidates(
+    profile: DataProfile, y: str, x: str, df: pd.DataFrame | None = None
+) -> list[str]:
+    """Columns the effect may depend on: numbers and columns of two values."""
+    return [
+        c
+        for c in control_candidates(profile, y, x, df)
+        if profile.column(c).kind is not ColumnKind.CATEGORICAL or profile.column(c).n_unique == 2
+    ]
+
+
 def _levels(y: str, x: str, df: pd.DataFrame | None) -> list[Decision]:
     """A level choice for X or Y holding two words, or a Y holding two numbers but 0 and 1."""
     out: list[Decision] = []

@@ -66,3 +66,23 @@ def test_written_numbers_match_the_saved_results():
         row = f"| {label} | fair only | {v.n_valid} | {v.median_estimate:+.3f} |"
         assert row in text
         assert v.label == "fragile" and v.share_significant == 0
+
+
+def test_interaction_with_damage_is_significant_only_without_the_deadliest_storms():
+    """D-20: Jung et al.'s claim, tested directly. The saved run still verifies. With damage
+    in dollars, as in the original, every significant analysis drops Katrina and Audrey,
+    which selects storms by the outcome; with log(damage) one fair analysis of 16 is."""
+    saved = load_session(case.RESULTS / "rating_by_damage_negbin.msession")
+    assert api.verify_plan(saved, saved.blind), "the plan or the data file changed"
+    assert saved.decisions == [*case.decisions("femininity"), api.moderator_decision("damage")]
+    every = pd.read_csv(case.RESULTS / "interaction_analyses.csv")
+    distinct = every[~every.repeat]
+    significant = distinct[distinct.p_value < 0.05]
+    dollars = significant[~significant.run.str.contains("log_damage")]
+    assert len(dollars) == 4 and set(dollars.deaths) == {"drop2"} and not dollars.fair.any()
+    logged = significant[significant.run.str.contains("log_damage")]
+    assert logged.run.tolist() == ["female_or_male_by_log_damage_negbin"] and logged.fair.all()
+    original = distinct[distinct.run == "rating_by_damage_negbin"]
+    assert (original.p_value < 0.05).sum() == 2
+    summary = (case.RESULTS / "interaction_summary.md").read_text(encoding="utf-8")
+    assert summary.count("| fragile |") == 16

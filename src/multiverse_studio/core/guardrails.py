@@ -134,10 +134,11 @@ def controls_of(result: SpecResult, decisions: Sequence[Decision]) -> list[str]:
 
 
 def subsets_of(result: SpecResult, decisions: Sequence[Decision]) -> list[str]:
-    """Columns that one universe restricts to a single level (subset choices)."""
+    """Columns that one universe restricts to a single level (subset choices), or lets
+    the effect depend on (the model then adjusts for them too, D-20)."""
     cols = []
     for d in decisions:
-        if d.kind is DecisionKind.SUBSET and d.id in result.choices:
+        if d.kind in (DecisionKind.SUBSET, DecisionKind.INTERACTION) and d.id in result.choices:
             col = d.option(result.choices[d.id]).params.get("column")
             if col is not None:
                 cols.append(col)
@@ -184,6 +185,6 @@ def variables_to_assess(decisions: Sequence[Decision]) -> list[str]:
         if d.kind is DecisionKind.CONTROLS:
             for o in d.options:
                 out += o.params.get("columns", [])
-        elif d.kind is DecisionKind.SUBSET:
+        elif d.kind in (DecisionKind.SUBSET, DecisionKind.INTERACTION):
             out += [o.params["column"] for o in d.options if o.params.get("column")]
     return list(dict.fromkeys(out))

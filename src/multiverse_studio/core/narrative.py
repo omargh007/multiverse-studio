@@ -6,7 +6,7 @@ from .cherry import against
 from .guardrails import role_label, variables_to_assess
 from .scale import comparable, mixes_scales
 from .specs import count_specs
-from .types import CausalRole, Session
+from .types import CausalRole, DecisionKind, Session
 
 MODEL_NAMES = {
     "linear": "linear regression (OLS)",
@@ -28,10 +28,11 @@ def methods_paragraph(session: Session) -> str:
         raise ValueError("Pick an outcome and a factor first.")
     n_specs = len(session.specs) or count_specs(session.decisions)
     levels = {d.id: d.options[0].params for d in session.decisions if d.id.startswith("level_")}
+    moderator = next((d for d in session.decisions if d.kind is DecisionKind.INTERACTION), None)
     forks = [
         f"{d.label.lower()} ({len(d.options)} options)"
         for d in session.decisions
-        if d.id not in levels
+        if d.id not in levels and not (d is moderator and len(d.options) == 1)
     ]
     text = [
         "We conducted a specification curve (multiverse) analysis (Simonsohn, Simmons & "
@@ -42,6 +43,16 @@ def methods_paragraph(session: Session) -> str:
         text.append(f"The estimate compares {session.x} = {p['value']} with {p['other']}.")
     if p := levels.get("level_y"):
         text.append(f"The outcome {session.y} = {p['value']} was counted as 1, {p['other']} as 0.")
+    if moderator is not None:
+        p = moderator.options[0].params
+        coded = (
+            f" ({p['value']} = 1, {p['other']} = 0, other values excluded)" if "value" in p else ""
+        )
+        text.append(
+            f"Each model included {p['column']}{coded} and its product with {session.x}; the "
+            "reported estimate is the coefficient of that interaction, the change in the "
+            f"effect of {session.x} with {p['column']}."
+        )
     if forks:
         text.append(f"Specifications varied {_join(forks)}, giving {n_specs} specifications.")
     else:

@@ -55,6 +55,8 @@ Untick what you could not defend, then press **Use these choices**. Do not tick 
 
 Under **Things to keep equal**, the box **Columns to keep equal, in the order to add them** starts with the first four usable columns of your file. Replace them with the columns that could fake the effect for your question (up to six), and put the ones you are surest about first: the options are "Nothing", then the first column, then the first two, and so on. Leave out anything that is a result of your factor or of your outcome; the fairness step checks this too.
 
+**Does the effect depend on something else?** This optional question sits at the top of the choices, folded away. Open it to test a claim such as "the effect is larger for women" or "the effect grows with storm damage": pick the column the effect may depend on (a number, or a column of two values). Every analysis then reports **how much the effect grows** per unit of that column, or for one value rather than the other (an interaction), not the effect itself, and the verdict, the curve and the exports say so. The app asks the fairness questions about that column too. Leave it at "No, one effect for everyone" for an ordinary question.
+
 ### Fair comparisons
 For each variable, answer four questions: does it happen before the factor, could the factor cause it, could the outcome cause it, and could it affect the outcome? For the example, answer Yes, No, No, Yes for `study_hours` and `has_job`, Yes, No, No, No for `year`, and Not sure, No, No, No for `tiredness`.
 

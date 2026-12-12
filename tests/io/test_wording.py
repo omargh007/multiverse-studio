@@ -36,3 +36,22 @@ def test_listed():
         "a and b",
         "a, b and c",
     ]
+
+
+def test_unit_words_for_an_interaction():
+    from multiverse_studio.core import api
+    from multiverse_studio.core.types import Decision, DecisionKind, Option, Session
+    from multiverse_studio.io.wording import depends_on, unit_words
+
+    s = Session(y="grade", x="sleep", family="linear")
+    assert depends_on(s) is None
+    s.decisions = [api.moderator_decision("job", "yes", "no")]
+    assert unit_words(s) == (
+        "how much the effect grows when job = yes rather than no; the effect is the change in "
+        "grade for each one-unit increase in sleep"
+    )
+    s.decisions = [api.moderator_decision("hours")]
+    assert depends_on(s) == "for each one-unit increase in hours"
+    codings = tuple(Option(c, c, {"column": c, "value": "a", "other": "b"}) for c in "pq")
+    s.decisions = [Decision("moderator", DecisionKind.INTERACTION, "group", codings)]
+    assert depends_on(s) == "with group"

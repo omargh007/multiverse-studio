@@ -5,13 +5,14 @@ An **adapted re-analysis**, not a reproduction, of a well-known multiverse analy
 - Durante, Rae and Griskevicius (2013) reported that around ovulation single women were less religious, and women in relationships more religious.
 - Steegen, Tuerlinckx, Gelman and Vanpaemel (2016) built the data set in 210 reasonable ways. The key test, an interaction between fertility and relationship status, was significant in 88 of them.
 
-Multiverse Studio has no interaction terms, so we ask two separate questions: how does religiosity differ between high and low fertility **among single women**, and **among women in relationships**?
+We ask the question two ways. `case.py` asks two separate questions: how does religiosity differ between high and low fertility **among single women**, and **among women in relationships**? `interaction.py` (since version 1.2, D-20) asks the original one: is the effect of fertility different for women in relationships than for single women?
 
 ## Run it
 From the repository root (about a minute):
 
 ```bash
 python examples/fertility/case.py
+python examples/fertility/interaction.py    # after case.py, a few minutes
 ```
 
 To look at a result in the app, start it from the repository root (`python -m multiverse_studio`), open **Your data > Reopen a saved analysis**, and choose `results/original_choices_single.msession` or `results/original_choices_partnered.msession`. Both also have a PDF report and a stand-alone script. `results/all_analyses.csv` lists every analysis and `results/runs.csv` every run.
@@ -74,15 +75,25 @@ Each run is labelled consistent, mixed or fragile. None was mixed.
 
 Version 1.0 counted the repeats and labelled 2 and 8 runs consistent. Three runs then sat just under the 0.05 line and changed to fragile once each analysis was counted once, among them single F1 NMO1, the run with the original choices (luck check p = 0.052 now). Counting some analyses twice was enough to decide those labels, which is why the app now finds repeats itself.
 
+### The interaction (`interaction.py`)
+The relationship coding (R1, R2, R3) becomes the column the effect may depend on, so each of the 15 runs (fertility rule by next-period dating) holds 12 or 18 analyses, 210 in all, as in Steegen et al. No analysis repeats another. The estimate is how much higher the effect of high fertility is for partnered than for single women, in religiosity points. `results/interaction_summary.md` and `results/interaction_runs.csv` have the numbers; `results/original_choices_interaction.*` holds the run with the original choices.
+
+| Analyses | Median | Positive | Significant | Runs labelled consistent / mixed / fragile |
+|---|---|---|---|---|
+| 210 | +1.694 | 210 | 91 | 10 / 0 / 5 |
+
+- **The original choices** (F1, NMO1, R1, everyone, 303 women): +2.04, F(1, 299) = 8.21, p = 0.004, the published value, now from the app itself.
+- Every analysis points the same way. The fragile runs are fertility rules F5 (all three), F4 with the women's own estimate and F3 with the reported cycle length: the result depends on how the fertile window is defined.
+
 ## Compared with the published results
 - The directions agree with Durante et al.
-- We cannot run the interaction in the app. As a check on the data preparation, `statsmodels` alone gives F(1, 299) = 8.21, p = 0.004 for the original choices, the published value.
-- Over all 210 data sets our preparation gives a significant interaction in 91; Steegen et al. report 88. We read the rules from the paper's text and did not adjust them to close the gap.
+- The app reproduces the original interaction test (above). A separate check with `statsmodels` alone gives the same numbers.
+- Over all 210 data sets the interaction is significant in 91; Steegen et al. report 88. We read the rules from the paper's text and did not adjust them to close the gap.
 - We agree with Steegen et al. that whether the result is significant depends on choices that are all defensible.
 
 ## Differences and limits
-- Two simple effects instead of one interaction. Each uses only part of the sample, and a simple effect that is not significant says nothing about the interaction.
-- **No single test covers all 210 analyses.** Each luck check judges only its own run. With 30 checks and no correction, do not rely on one "consistent" run.
+- `case.py` gives two simple effects. Each uses only part of the sample, and a simple effect that is not significant says nothing about the interaction; `interaction.py` tests the interaction itself.
+- **No single test covers all 210 analyses.** Each luck check judges only its own run. With 30 (or 15) checks and no correction, do not rely on one "consistent" run.
 - The R package that supplies the data words some exclusion rules differently in its code. We follow the paper's text.
 - Cycle days below 1 or above 28 are set to 1 or 28. Two women with missing period dates keep the cycle day from the original processed data, as Steegen et al. did.
 - Only study 2 and only religiosity.

@@ -34,6 +34,8 @@ There is one global seed (`Session.seed`). It only affects random steps: specifi
 
 Outlier thresholds are computed *after* subsetting, because a first-year-only analysis should use first-year statistics.
 
+A column the effect may depend on (D-20) is coded to numbers right after the subset, so rows holding neither of its two chosen words count as missing in step 2. Its product with X is formed after the transforms, so a log scale for X carries into it.
+
 ## D-5: Size limit
 The default maximum is 1,000 universes. The GUI shows the count before Run. When the grid is larger, the user can either reduce choices or take a seeded random sample of 1,000 (D-3).
 
@@ -130,4 +132,15 @@ A fourth model family, `negbin`, for counts whose variance is far larger than th
 - **Checks:** simulated overdispersed counts (`tests/core/test_negbin.py`): the interval is wider than Poisson's, Poisson is significant far more often than negative binomial when there is no effect, and the luck check rejected 9% of 80 data sets without an effect and 74% with a small one (design as in `examples/simulations/luck_check.py`).
 - **Limit:** the luck check for count models (logistic, Poisson, negative binomial) assumes the model without X describes the outcome well. On the hurricane data the negative binomial luck check (p = 0.007) and shuffling the factor (p = 0.43) disagree, so the label for count models should be read together with the share of significant analyses. The interface suggests Poisson for counts as before; the reader picks negative binomial.
 - **Scope:** no change to the signatures in `core/api.py`; `ModelFamily` gains one value.
+
+## D-20: Does the effect depend on another column? Interaction terms (version 1.2)
+From Dr. Seif's review: the original fertility and hurricane claims rest on interactions, so the app should be able to test them.
+
+- **What it is:** an optional question in *Analysis choices*, "Does the effect depend on something else?". The user picks one column: a number, or a column of two values (the alphabetically last counts as 1, as in D-9). Each model then holds X, that column and their product, and **the estimate is the product's coefficient**: how much the effect of X grows per unit of the column, or for one value rather than the other. Every number on the page, the curve, the verdict, the luck check and the exports is about that change; the wording says so ("how much the effect grows when has_job = yes rather than no").
+- **Stored as a decision** (`DecisionKind.INTERACTION`, id `moderator`) with one option, like the level choices: a multiverse that mixed an effect with a change in an effect would be meaningless. Being a decision, it is part of the plan fingerprint, the script, the saved analysis and the JSON report with no new field; plans without it keep their fingerprint. A case study may give it several options that code the same column in different ways (the fertility relationship rules), which keeps the estimates on one scale. Two different columns are separate runs, because their estimates are in different units (the hurricane damage in dollars or its logarithm).
+- **Fairness:** the model adjusts for the column, so the fairness questions are asked about it and an interaction with a bad variable is unfair, like keeping it equal. Subset choices on the same column are dropped from the suggestions, since one group alone has nothing to compare.
+- **Luck check:** the null removes only the interaction (linear: y* = y - b (X times Z); count and yes/no models: outcomes drawn from the model without the product). A strong main effect of X with no interaction does not pass it (`tests/core/test_interaction.py`).
+- **Checks:** the estimates equal `statsmodels` formula fits (linear, logistic, Poisson; numeric and two-value columns, with controls). The fertility case study reproduces the published test through the app: F(1, 299) = 8.21, p = 0.004 for the original choices, and 91 of 210 data sets significant (Steegen et al.: 88).
+- **Kept simple on purpose:** one column, one product term. No three-way terms, no two moderators, no column of more than two words (pick two groups first). The question is folded away and answered "No" until opened.
+- **Scope:** `DecisionKind` gains one value (`core/types.py`); `api` gains `moderator_decision` and `moderator_candidates`. No existing signature changes.
 
