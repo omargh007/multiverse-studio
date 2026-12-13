@@ -100,7 +100,7 @@ ruff check src tests    # lint
 
 ## Cite
 
-See [CITATION.cff](CITATION.cff). Archived release v1.0.0: [10.5281/zenodo.24984745](https://doi.org/10.5281/zenodo.24984745).
+See [CITATION.cff](CITATION.cff). Archived release v1.2.0: [10.5281/zenodo.25152774](https://doi.org/10.5281/zenodo.25152774).
 
 ## License
 

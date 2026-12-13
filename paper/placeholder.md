@@ -6,7 +6,6 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 
 | Blank | Where | What to write |
 |---|---|---|
-| `ZENODO-DOI` | Reference `zenodo` | `\url{https://doi.org/10.5281/zenodo.NNN}` of the v1.2.0 release. Zenodo makes it when the release is published; v1.0.0 has 10.5281/zenodo.24984745. Put the same DOI in `CITATION.cff`. |
 
 ## Before submitting
 
