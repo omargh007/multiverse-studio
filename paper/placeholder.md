@@ -6,7 +6,7 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 
 | Blank | Where | What to write |
 |---|---|---|
-| `ZENODO-DOI` | Reference `zenodo` | `\url{https://doi.org/10.5281/zenodo.NNN}` of the v1.1.0 release. Zenodo makes it when the release is published; v1.0.0 has 10.5281/zenodo.24984745. Put the same DOI in `CITATION.cff`. |
+| `ZENODO-DOI` | Reference `zenodo` | `\url{https://doi.org/10.5281/zenodo.NNN}` of the v1.2.0 release. Zenodo makes it when the release is published; v1.0.0 has 10.5281/zenodo.24984745. Put the same DOI in `CITATION.cff`. |
 
 ## Before submitting
 
@@ -16,9 +16,9 @@ Every blank in `multiverse-studio.tex` is written `\ph{NAME}` and prints as **[N
 - [ ] Check every reference against its source, and every cell of the related-tools table against that tool's current documentation. A dash only means no such function was found.
 - [ ] Check again whether the Scatterize "Scatterverse" view has been released, and update the date in section 1.
 - [ ] If the app's number of luck-check draws or any behaviour described in section 2.2 or the limitations has changed, update the text.
-- [ ] Update the test count and coverage in section 2.3 from the CI run of the release (271 tests, 97.6% on 9 December).
-- [ ] Release v1.1.0 before submitting: the metadata links point to its tag.
-- [ ] Retake the interface screenshot (`docs/screenshots/guide/results.png`) with v1.1.0, cropped to the verdict and curve, at 300 dpi or more, then run `python paper/make_figures.py`.
+- [ ] Update the test count and coverage in section 2.3 from the CI run of the release (302 tests, 97.5% on 13 December).
+- [ ] Release v1.2.0 before submitting: the metadata links point to its tag.
+- [ ] Retake the interface screenshot (`docs/screenshots/guide/results.png`) with v1.2.0, cropped to the verdict and curve, at 300 dpi or more, then run `python paper/make_figures.py`.
 - [ ] If a case study or figure changed, run `python paper/make_figures.py` from the repository root and update the numbers.
 - [ ] Count the words: at most 4000, including abstract and captions. At most six figures.
 - [ ] Build the PDF and look at every page.

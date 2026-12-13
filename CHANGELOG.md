@@ -4,8 +4,8 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 
-## [Unreleased]
-Adds a field to `core/types.py` (`GuardrailAnswers.could_affect_y`, default "not sure").
+## [1.2.0] - 2026-12-13
+Adds a field and a value to `core/types.py` (`GuardrailAnswers.could_affect_y`, default "not sure"; `DecisionKind.INTERACTION`). Includes everything in 1.1.0 below, which was never published on its own.
 
 ### Added
 - **Does the effect depend on something else?** (interaction terms, D-20, from Dr. Seif's review). An optional question at the top of *Analysis choices*: pick a column (a number or two values) and every analysis estimates how much the effect of X grows with it, the X-by-column interaction. The verdict, the curve, the luck check (which removes only the interaction), the methods text, the PDF report and the script all follow. The column is asked about in the fairness step, so an interaction with a bad variable is unfair. Through the app, the fertility case study now reproduces the published interaction test (F(1, 299) = 8.21, p = 0.004; 91 of 210 data sets significant) (`examples/fertility/interaction.py`), and the hurricane study tests Jung et al.'s femininity-by-damage claim: no run is robust, and with damage in dollars the only significant analyses drop the two deadliest storms (`examples/hurricanes/interaction.py`). `DecisionKind.INTERACTION`, `api.moderator_decision`, `api.moderator_candidates`.

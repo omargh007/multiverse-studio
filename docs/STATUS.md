@@ -6,27 +6,26 @@
 New to the work? Read **Pick up here** first. Update this file when you finish a task: tick it off and move it to Done.
 
 ## Pick up here
-**12 December (evening).** `v1.1.0` is tagged but not released. `main` is 1.2.0.dev0: Imad's tasks 2 (interaction terms, #34) and 3 (common-cause rule, #33) are done and merged, and the study guides and demo follow them (#35). Task 1 needs participants.
+**13 December.** Decided: release **1.2.0** directly (it contains everything in 1.1.0, which is not published on its own). `main` is at 1.2.0 with the paper, links and test count updated (302 tests, 97.5%). The `v1.1.0` tag that Imad pushed is not used: do not publish a release from it.
 
 **What's next, in order:**
-1. **Omar:** release v1.1.0 from the existing tag (steps just below) and send the DOI.
-2. **Team:** confirm the two additions to `core/types.py` (CLAUDE.md rule 6): `GuardrailAnswers.could_affect_y` (task 3) and `DecisionKind.INTERACTION` (task 2).
-3. **Team decides:** submit the paper as it was at `v1.1.0`, or release 1.2.0 (tag on `main`) and submit the paper on `main`, which already describes both changes (exactly 4,000 words). Then follow *after the release* below.
-4. **Usability study (task 1):** on the 1.1.0 app, with real participants, after the instructor confirms in writing that it needs no ethics review. Details under task 1.
-5. **When 1.2.0 is released:** the slides (`presentation/source/build.js` lines 137, 138, 194, 208, plus the interaction results), the user-guide screenshots, and the paper's test count line (302 tests, 97.5% coverage on `main` now).
+1. **Omar:** release v1.2.0 (steps below) and get the DOI.
+2. **Team: confirmed 13 December (Omar, for the team)** the two additions to `core/types.py` (CLAUDE.md rule 6): `GuardrailAnswers.could_affect_y` (common-cause rule) and `DecisionKind.INTERACTION` (interaction terms). Both were tested and improved the results (see the tasks below).
+3. **Omar, after the release:** DOI into the paper, `CITATION.cff` and the README; rebuild the paper PDF, the slides and the zip; submit.
+4. **Usability study (task 1):** on the 1.1.0 app (the key and the Excel comparison are written for it), with real participants, after the instructor confirms in writing that it needs no ethics review. Course report and slides only.
+5. **Slides:** `presentation/source/build.js` lines 137, 138, 194, 208, plus the interaction results; the user-guide screenshots.
 
-### Omar: release v1.1.0 (nothing else needs doing first)
+### Omar: release v1.2.0 (nothing else needs doing first)
 1. Push everything and wait for CI (Windows, Linux, macOS) to go green.
 2. Check zenodo.org: *GitHub* page, the switch for `omargh007/multiverse-studio` is **On**.
-3. GitHub > *Releases* > *Draft a new release*: choose the **existing** tag `v1.1.0` (Imad pushed it on 12 December on `a730387`, your release commit; `main` has moved on to 1.2.0.dev0, so do not make a new tag on `main`), title `v1.1.0`, notes from the 1.1.0 section of `CHANGELOG.md`, *Publish*.
-4. Wait for the `release.yml` run to go green and check pypi.org/project/multiverse-studio shows 1.1.0.
-5. Open the v1.1.0 entry on Zenodo, copy its DOI (not the old 10.5281/zenodo.24984745) and send it to Imad.
+3. GitHub > *Releases* > *Draft a new release*: create a **new tag `v1.2.0` on `main`**, title `v1.2.0`, notes from the 1.2.0 section of `CHANGELOG.md`, *Publish*. Ignore the old `v1.1.0` tag.
+4. Wait for the `release.yml` run to go green and check pypi.org/project/multiverse-studio shows 1.2.0.
+5. Open the v1.2.0 entry on Zenodo, copy its DOI (not the old 10.5281/zenodo.24984745) and send it to Imad.
 
 ### Omar: after the release (needs the new DOI), then submit
-**Note (12 December, evening):** `main` now holds the common-cause rule (unreleased 1.2.0.dev0), and the paper on `main` describes it. Either release 1.2.0 the same way (tag on `main`) and use its DOI, or submit the paper as it was at `v1.1.0`. The team decides.
 1. Put the DOI in the paper (the `ZENODO-DOI` blank, reference 22; see `paper/placeholder.md`), the `doi:` line of `CITATION.cff` and the README line about the archived release.
 2. Rebuild the paper PDF from `paper/multiverse-studio.tex` (`tectonic multiverse-studio.tex` in a copy of `paper/`). Check that no `[ZENODO-DOI]` is left and that `pytest tests/docs` passes. The text is close to the 4,000-word limit, so cut something before adding anything.
-3. Rebuild the submission zip and the slides. Both still show 1.0.0 and the old numbers. The numbers now are: 280 tests, 97.5% coverage; collider 51% against 5% significant (8% in v1.1.0, before the common-cause rule); hurricanes 28 distinct of 48; fertility 140 distinct of 210 per group.
+3. Rebuild the submission zip and the slides. Both still show 1.0.0 and the old numbers. The numbers now are: 302 tests, 97.5% coverage; collider 51% against 5% significant (8% before the common-cause rule); hurricanes 28 distinct of 48; fertility 140 distinct of 210 per group.
 4. Retake the user guide screenshots in `docs/screenshots/guide/` if the app looks different (they show the 1.0 numbers). The paper's Figure 2 screenshot is already new (`docs/screenshots/paper-results.png`).
 5. Submit the paper. Update this file and tick things off.
 
