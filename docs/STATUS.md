@@ -8,6 +8,8 @@ New to the work? Read **Pick up here** first. Update this file when you finish a
 ## Pick up here
 **13 December.** Decided: release **1.2.0** directly (it contains everything in 1.1.0, which is not published on its own). `main` is at 1.2.0 with the paper, links and test count updated (302 tests, 97.5%). The `v1.1.0` tag that Imad pushed is not used: do not publish a release from it.
 
+**13 December, later (Dr. Sk's last two comments).** Done in the paper only: the *Usability study* subsection, its ethics sentence and the Brooke SUS reference were removed (the study stays a course-only task, item 4 below), and the Figure 2 caption now says the verdict counts analyses significant in the typical direction (none) and that the orange points are significant in the opposite direction. **Queued for 1.2.1 (Imad, optional):** make the app and PDF report say "N significant in the typical direction, M in the opposite direction" instead of "0 are significant" (`gui/app.py` near the verdict line, `io/export_pdf.py`, `core/inference.summarize`). Not done in 1.2.0 because the release is out and the paper screenshot shows the current wording.
+
 **What's next, in order:**
 1. **Omar:** release v1.2.0 (steps below) and get the DOI.
 2. **Team: confirmed 13 December (Omar, for the team)** the two additions to `core/types.py` (CLAUDE.md rule 6): `GuardrailAnswers.could_affect_y` (common-cause rule) and `DecisionKind.INTERACTION` (interaction terms). Both were tested and improved the results (see the tasks below).
