@@ -69,7 +69,7 @@ Last work (8 December): version 1.0.0 prepared with automatic PyPI publishing; t
 
    Afterwards: put the DOI in the paper (`ZENODO-DOI`), the `doi:` line of `CITATION.cff` and the README; fill `PYPI-RELEASE` in the paper; change the release line on slide 10 (`presentation/source/build.js`, then rebuild as its first lines say); move the `[1.0.0]` date in `CHANGELOG.md` to the release day. Optionally attach `dist/Multiverse Studio.zip` (build it with `packaging/multiverse-studio.spec`) to the release.
 2. **Paper, team checks** (`paper/placeholder.md`):
-   - Authors are alphabetical by family name; change the order if you agree on another. Imad Mahmoud is the corresponding author (imadmahm333@gmail.com, also the support address).
+   - Authors are alphabetical by family name; change the order if you agree on another. Omar AlGhadban is the corresponding author (omar.alghadban@lau.edu, also the support address; changed on 13 December from Imad's Gmail: the review asked for a university address, and Omar's LAU address is the one used to log in to Zenodo).
    - Each author checks their CRediT roles (drafted from Git) and adds *Writing - review and editing* after rewriting part of the paper. Git history is graded per person.
    - Read the declaration before the references, make it true, and delete its blank.
    - Rebuild the PDF (`paper/placeholder.md`, *Building the PDF*) and copy it to `multiverse-studio-paper-draft.pdf` beside the repository.
